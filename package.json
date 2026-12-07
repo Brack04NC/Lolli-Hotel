@@ -1,0 +1,12 @@
+{
+  "name": "lolli-palace-hotel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node --watch --watch-path=src --watch-path=public src/serve.mjs",
+    "start": "node src/serve.mjs"
+  }
+}
