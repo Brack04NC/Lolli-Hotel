@@ -1,0 +1,393 @@
+html[data-theme="brezza"] {
+  --paper: #f5faf7;
+  --white: #fffefa;
+  --stone: #e8f3ef;
+  --ink: #143d36;
+  --subtle: #3a6058;
+  --pine: #124a42;
+  --accent: #a53d30;
+  --accent-dark: #802c23;
+  --gold: #ffceae;
+  --gold-ink: #853c2e;
+  --rule: #cbded7;
+  --brezza-apricot: #efb995;
+  --brezza-breeze: #dbede8;
+  --brezza-radius: 1.2rem;
+  --brezza-shadow: 0 15px 34px rgb(18 74 66 / 10%);
+  --motion-feedback: 170ms;
+  --motion-reveal: 430ms;
+}
+
+html[data-theme="brezza"] :is(h1, h2, h3) {
+  font-family: var(--sans);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.06em;
+}
+
+html[data-theme="brezza"] h2 {
+  font-size: clamp(2.2rem, 3.8vw, 4.1rem);
+}
+
+html[data-theme="brezza"] h3 {
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+  letter-spacing: -.045em;
+}
+
+html[data-theme="brezza"] .site-header {
+  border-color: var(--rule);
+}
+
+html[data-theme="brezza"] .brand-mark {
+  border-color: #4a746b;
+}
+
+html[data-theme="brezza"] .button {
+  border-radius: 999px;
+}
+
+html[data-theme="brezza"] .button:hover {
+  background: #245c53;
+}
+
+html[data-theme="brezza"] .button-accent:hover {
+  background: var(--accent-dark);
+}
+
+html[data-theme="brezza"] .button-gold:hover {
+  background: #fbdbbc;
+}
+
+html[data-theme="brezza"] .language ul {
+  border-radius: .75rem;
+  box-shadow: var(--brezza-shadow);
+}
+
+html[data-theme="brezza"] .language li a {
+  border-radius: .5rem;
+}
+
+html[data-theme="brezza"] .hero {
+  background: linear-gradient(110deg, #e6f3ef, var(--paper) 68%);
+}
+
+html[data-theme="brezza"] .hero-grid {
+  grid-template-areas: "photo copy";
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  gap: clamp(1.7rem, 5vw, 5rem);
+  align-items: center;
+  padding-block: clamp(2rem, 5vw, 4.4rem);
+}
+
+html[data-theme="brezza"] .hero-inner {
+  grid-area: copy;
+  min-width: 0;
+  padding: 0;
+}
+
+html[data-theme="brezza"] .hero-message {
+  max-width: 41rem;
+}
+
+html[data-theme="brezza"] .hero-location {
+  gap: .55rem;
+  margin-bottom: clamp(.85rem, 2vw, 1.5rem);
+  font-size: .73rem;
+  letter-spacing: .13em;
+}
+
+html[data-theme="brezza"] .hero-location::before {
+  flex: 0 0 .58rem;
+  width: .58rem;
+  height: .58rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+html[data-theme="brezza"] .hero h1 {
+  font-size: clamp(2.9rem, 5.25vw, 5.5rem);
+  line-height: .96;
+  letter-spacing: -.075em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+html[data-theme="brezza"] .hero-line {
+  animation: brezza-title-in .55s var(--motion-out) both;
+}
+
+html[data-theme="brezza"] .hero-line + .hero-line {
+  animation-delay: .08s;
+}
+
+html[data-theme="brezza"] .hero h1 em {
+  color: #2c6b5d;
+  font-style: normal;
+}
+
+html[data-theme="brezza"] .hero-intro {
+  margin-top: 1.15rem;
+}
+
+html[data-theme="brezza"] .hero-media {
+  grid-area: photo;
+  isolation: isolate;
+  align-self: stretch;
+  min-width: 0;
+  min-height: clamp(29.5rem, 42vw, 40rem);
+  height: auto;
+  overflow: visible;
+  aspect-ratio: auto;
+  background: none;
+}
+
+html[data-theme="brezza"] .hero-media::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 39% -.65rem -.6rem;
+  height: 38%;
+  border-radius: calc(var(--brezza-radius) + .25rem);
+  background: var(--brezza-apricot);
+}
+
+html[data-theme="brezza"] .hero-image {
+  position: absolute;
+  inset: 0;
+  object-position: 63% center;
+  border-radius: var(--brezza-radius);
+  background: var(--brezza-breeze);
+  animation: brezza-photo-in .72s var(--motion-out) both;
+}
+
+html[data-theme="brezza"] .hero-detail {
+  position: absolute;
+  z-index: 1;
+  inset: auto -.75rem -.75rem auto;
+  width: clamp(7rem, 14vw, 12rem);
+  height: auto;
+  aspect-ratio: 1.16;
+  object-fit: cover;
+  border: .3rem solid var(--paper);
+  border-radius: .85rem;
+  box-shadow: var(--brezza-shadow);
+}
+
+@keyframes brezza-title-in {
+  from { opacity: .8; translate: 0 .16em; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes brezza-photo-in {
+  from { opacity: .84; translate: 0 .4rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+html[data-theme="brezza"] .booking-widget {
+  border-radius: 1rem;
+  box-shadow: var(--brezza-shadow);
+}
+
+html[data-theme="brezza"] .booking-field :is(input, select) {
+  border-radius: .55rem;
+  background: var(--stone);
+}
+
+html[data-theme="brezza"] .booking-submit {
+  color: var(--white);
+  background: var(--accent);
+}
+
+html[data-theme="brezza"] .booking-submit:hover {
+  background: var(--accent-dark);
+}
+
+html[data-theme="brezza"] .visit {
+  background: var(--white);
+}
+
+html[data-theme="brezza"] .visit-item > .icon {
+  width: 2.7rem;
+  height: 2.7rem;
+  padding: .68rem;
+  color: var(--ink);
+  background: var(--brezza-breeze);
+  border-radius: 50%;
+}
+
+html[data-theme="brezza"] .photo {
+  border-radius: var(--brezza-radius);
+}
+
+html[data-theme="brezza"] .room-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(.85rem, 2.2vw, 1.85rem);
+}
+
+html[data-theme="brezza"] .room {
+  grid-column: span 2;
+  grid-row: auto;
+  overflow: hidden;
+  border-color: var(--rule);
+  border-radius: var(--brezza-radius);
+}
+
+html[data-theme="brezza"] .room:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+html[data-theme="brezza"] .room:first-child .room-gallery,
+html[data-theme="brezza"] .room:first-child .photo {
+  flex: none;
+}
+
+html[data-theme="brezza"] .room .photo {
+  min-height: 0;
+  aspect-ratio: 1.38;
+  border-radius: 0;
+}
+
+html[data-theme="brezza"] .room:nth-child(-n + 2) .photo {
+  aspect-ratio: 1.62;
+}
+
+html[data-theme="brezza"] .room:first-child .photo img {
+  position: static;
+}
+
+html[data-theme="brezza"] .room:first-child h3 {
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+}
+
+html[data-theme="brezza"] .room:first-child .room-copy {
+  flex: 1;
+}
+
+html[data-theme="brezza"] :is(.photo-trigger, .gallery-control) {
+  border-radius: 50%;
+}
+
+html[data-theme="brezza"] .room-thumbnail {
+  border-radius: .55rem;
+}
+
+html[data-theme="brezza"] .room-index a {
+  padding-inline: .8rem;
+  background: var(--stone);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+html[data-theme="brezza"] .dining-section .eyebrow {
+  color: var(--gold);
+}
+
+html[data-theme="brezza"] .page-intro {
+  background: var(--stone);
+}
+
+html[data-theme="brezza"] .page-intro h1 {
+  max-width: 21ch;
+  font-size: clamp(2.55rem, 5.35vw, 6rem);
+}
+
+html[data-theme="brezza"] .room-detail h2,
+html[data-theme="brezza"] .information-grid h2 {
+  font-size: clamp(2rem, 3.65vw, 3.9rem);
+}
+
+html[data-theme="brezza"] .gallery-dialog {
+  border-radius: var(--brezza-radius);
+}
+
+html[data-theme="brezza"] .site-footer {
+  color: var(--white);
+  background: #113d36;
+}
+
+html[data-theme="brezza"] .footer-top h2 {
+  font-size: 1.55rem;
+  letter-spacing: -.045em;
+}
+
+@media (max-width: 960px) {
+  html[data-theme="brezza"] .hero-grid {
+    gap: clamp(1.3rem, 4vw, 2rem);
+  }
+
+  html[data-theme="brezza"] .hero h1 {
+    font-size: clamp(2.6rem, 5.35vw, 4.6rem);
+  }
+
+  html[data-theme="brezza"] .hero-media {
+    min-height: 26rem;
+  }
+
+  html[data-theme="brezza"] .room-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-theme="brezza"] .room,
+  html[data-theme="brezza"] .room:nth-child(-n + 2) {
+    grid-column: auto;
+  }
+
+  html[data-theme="brezza"] .room:last-child {
+    grid-column: span 2;
+  }
+
+  html[data-theme="brezza"] .room:last-child .photo {
+    aspect-ratio: 2.25;
+  }
+}
+
+@media (max-width: 700px) {
+  html[data-theme="brezza"] .hero-grid {
+    grid-template-areas: "copy" "photo";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.55rem;
+    padding-block: 1.65rem 2.25rem;
+  }
+
+  html[data-theme="brezza"] .hero h1 {
+    font-size: clamp(2.5rem, 9.6vw, 4.65rem);
+  }
+
+  html[data-theme="brezza"] .hero-media {
+    min-height: 0;
+    aspect-ratio: 1.22;
+  }
+
+  html[data-theme="brezza"] .hero-detail {
+    width: clamp(5.5rem, 28vw, 8rem);
+    inset-inline-end: -.3rem;
+  }
+
+  html[data-theme="brezza"] .room-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="brezza"] .room:last-child {
+    grid-column: auto;
+  }
+
+  html[data-theme="brezza"] .room:last-child .photo {
+    aspect-ratio: 1.38;
+  }
+
+  html[data-theme="brezza"] .room-index {
+    gap: .35rem;
+  }
+
+  html[data-theme="brezza"] .mobile-booking {
+    border-color: var(--rule);
+    background: var(--paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="brezza"] :is(.hero-image, .hero-line) {
+    animation: none;
+  }
+}

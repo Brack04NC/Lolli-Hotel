@@ -1,0 +1,304 @@
+html[data-theme="liberty"] {
+  --paper: #f8f1e4;
+  --white: #fffaf0;
+  --stone: #efe5d2;
+  --ink: #26352c;
+  --subtle: #4b554b;
+  --pine: #233e32;
+  --accent: #72562d;
+  --accent-dark: #523c21;
+  --gold: #e6c794;
+  --gold-ink: #745329;
+  --rule: #cec1a8;
+  --liberty-night: #14251e;
+  --liberty-deep: #20332a;
+  --liberty-ivory: #fff8eb;
+  --liberty-aged: #e5d7bd;
+  --liberty-brass: #b69a64;
+}
+
+html[data-theme="liberty"] .site-header {
+  color: var(--liberty-ivory);
+  background: var(--liberty-night);
+  border-color: #5e5946;
+}
+
+html[data-theme="liberty"] .brand-mark {
+  color: var(--gold);
+  border-color: var(--liberty-brass);
+}
+
+html[data-theme="liberty"] :is(.desktop-nav a:hover, .desktop-nav [aria-current]) {
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+}
+
+html[data-theme="liberty"] :is(.language ul, .mobile-menu nav) {
+  color: var(--liberty-ivory);
+  background: var(--liberty-deep);
+  border-color: #72674e;
+}
+
+html[data-theme="liberty"] :is(.language li a:hover, .language [aria-current]) {
+  background: #39483a;
+}
+
+html[data-theme="liberty"] .mobile-menu nav > a:not(.button, .text-link) {
+  border-color: #75684f;
+}
+
+html[data-theme="liberty"] :is(.header-book, .button-accent, .button-gold) {
+  color: #24261f;
+  background: var(--gold);
+  border-color: var(--liberty-brass);
+}
+
+html[data-theme="liberty"] :is(.header-book, .button-accent, .button-gold):hover {
+  background: #f1d8af;
+}
+
+html[data-theme="liberty"] :is(.site-header, .hero, .dining-section, .site-footer, .mobile-booking) :focus-visible,
+html[data-theme="liberty"] .room:first-child .room-copy :focus-visible {
+  outline-color: #f3d09a;
+}
+
+html[data-theme="liberty"] .hero {
+  color: var(--liberty-ivory);
+  background: linear-gradient(112deg, #203b30, var(--liberty-night) 76%);
+  border-color: #665c46;
+}
+
+html[data-theme="liberty"] .hero-grid {
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
+  gap: clamp(2.5rem, 7.5vw, 7.5rem);
+  padding-block: clamp(2.75rem, 5vw, 5.25rem);
+}
+
+html[data-theme="liberty"] .hero-inner {
+  min-width: 0;
+  padding-block: 0;
+}
+
+html[data-theme="liberty"] .hero-message {
+  animation: liberty-title-entry 690ms var(--motion-out) both;
+}
+
+html[data-theme="liberty"] .hero-location {
+  margin-bottom: clamp(.85rem, 1.65vw, 1.65rem);
+  color: var(--gold);
+  letter-spacing: .19em;
+}
+
+html[data-theme="liberty"] .hero h1 {
+  font-size: clamp(3.35rem, 6.38vw, 6.6rem);
+  letter-spacing: -.055em;
+  line-height: .88;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="liberty"] .hero-line {
+  animation: none;
+}
+
+html[data-theme="liberty"] .hero h1 em {
+  color: var(--gold);
+}
+
+html[data-theme="liberty"] .hero-intro {
+  max-width: 43ch;
+  margin-top: clamp(.9rem, 1.55vw, 1.6rem);
+  color: var(--liberty-aged);
+}
+
+html[data-theme="liberty"] .hero-inner > .text-link {
+  color: var(--gold);
+}
+
+html[data-theme="liberty"] .hero-media {
+  --arch-radius: 49% 49% .18rem .18rem / 32% 32% .18rem .18rem;
+  justify-self: end;
+  width: 100%;
+  max-width: 32rem;
+  height: clamp(440px, 42vw, 690px);
+  isolation: isolate;
+  background: #40463b;
+  border-radius: var(--arch-radius);
+  box-shadow: 0 1.35rem 3.5rem #080c09a6;
+}
+
+html[data-theme="liberty"] .hero-media::after {
+  position: absolute;
+  inset: clamp(.46rem, 1vw, .95rem);
+  border: 1px solid #f4d9a8;
+  border-radius: var(--arch-radius);
+  content: '';
+  pointer-events: none;
+}
+
+html[data-theme="liberty"] .hero-image {
+  object-position: 54% center;
+  animation: liberty-arch-reveal 960ms var(--motion-out) both;
+}
+
+@keyframes liberty-title-entry {
+  from { opacity: .8; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes liberty-arch-reveal {
+  from { opacity: .5; clip-path: inset(14% 0 0); transform: scale(1.055); }
+  to { opacity: 1; clip-path: inset(0); transform: scale(1); }
+}
+
+html[data-theme="liberty"] .hero .booking-widget {
+  max-width: 37rem;
+  margin-top: 1.35rem;
+  color: var(--liberty-ivory);
+  background: #293d32;
+  border-color: #847553;
+}
+
+html[data-theme="liberty"] :is(.booking-widget .booking-field input, .booking-widget .booking-field select) {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: #a79574;
+}
+
+html[data-theme="liberty"] .hero .booking-options {
+  color: var(--liberty-aged);
+}
+
+html[data-theme="liberty"] .visit {
+  background: #f2e7d3;
+}
+
+html[data-theme="liberty"] .visit-item > .icon {
+  color: var(--gold-ink);
+}
+
+html[data-theme="liberty"] .rooms-section {
+  background: linear-gradient(#efe3ce, #f8f1e4);
+}
+
+html[data-theme="liberty"] .room {
+  border-color: #cabb9d;
+  box-shadow: 0 .45rem 1.2rem #4c39100d;
+}
+
+html[data-theme="liberty"] .room-copy {
+  border-top: 1px solid #cabb9d;
+}
+
+html[data-theme="liberty"] .room:first-child .room-copy {
+  color: var(--liberty-ivory);
+  background: var(--liberty-deep);
+  border-color: var(--liberty-brass);
+}
+
+html[data-theme="liberty"] .room:first-child .room-copy p {
+  color: var(--liberty-aged);
+}
+
+html[data-theme="liberty"] .room:first-child .room-contact {
+  color: var(--gold);
+}
+
+html[data-theme="liberty"] :is(.photo-trigger, .gallery-control) {
+  border-color: #b6a486;
+}
+
+html[data-theme="liberty"] .dining-section {
+  background: #23372d;
+}
+
+html[data-theme="liberty"] .dining-section .photo {
+  border: 1px solid #b69a64;
+}
+
+html[data-theme="liberty"] .page-intro {
+  background: #efe2cb;
+  border-bottom: 1px solid var(--rule);
+}
+
+html[data-theme="liberty"] .page-intro + .prose,
+html[data-theme="liberty"] .page-intro + .not-found-actions {
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+}
+
+html[data-theme="liberty"] .room-detail .room-gallery {
+  padding: clamp(.3rem, .75vw, .65rem);
+  background: var(--white);
+  border: 1px solid var(--rule);
+}
+
+html[data-theme="liberty"] .room-detail + .room-detail {
+  border-color: #b4a585;
+}
+
+html[data-theme="liberty"] .fact-list li::before {
+  border-radius: 0;
+  rotate: 45deg;
+}
+
+html[data-theme="liberty"] .site-footer {
+  color: var(--liberty-ivory);
+  background: var(--liberty-night);
+  border-top: 1px solid #726347;
+}
+
+html[data-theme="liberty"] :is(.footer-top p, .footer-bottom) {
+  color: var(--liberty-aged);
+}
+
+html[data-theme="liberty"] .footer-bottom {
+  border-color: #766a50;
+}
+
+html[data-theme="liberty"] .mobile-booking {
+  background: var(--liberty-night);
+  border-color: #766a50;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-theme="liberty"] :is(.header-book, .button-accent, .button-gold) {
+    transition: background-color var(--motion-feedback) ease, box-shadow var(--motion-panel) ease, transform var(--motion-feedback) var(--motion-out);
+  }
+
+  html[data-theme="liberty"] :is(.header-book, .button-accent, .button-gold):hover {
+    box-shadow: 0 .35rem .8rem #151e173b, inset 0 0 0 1px #fff3d4;
+  }
+}
+
+@media (max-width: 960px) {
+  html[data-theme="liberty"] .hero-grid {
+    grid-template-columns: minmax(0, 1.11fr) minmax(0, .89fr);
+    gap: clamp(1.45rem, 4vw, 2.8rem);
+  }
+
+  html[data-theme="liberty"] .hero-media {
+    height: clamp(390px, 54vw, 500px);
+  }
+}
+
+@media (max-width: 700px) {
+  html[data-theme="liberty"] .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.85rem 2rem;
+  }
+
+  html[data-theme="liberty"] .hero h1 {
+    font-size: clamp(3rem, 10.35vw, 5rem);
+  }
+
+  html[data-theme="liberty"] .hero .booking-widget {
+    max-width: none;
+    margin-top: 1.1rem;
+  }
+
+  html[data-theme="liberty"] .hero-media {
+    justify-self: center;
+    width: min(100%, 30rem);
+    height: auto;
+    aspect-ratio: .95;
+  }
+}

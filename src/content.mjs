@@ -2,7 +2,6 @@ export const locales = {
   it: {
     languageName: 'Italiano',
     nav: { hotel: 'L’hotel', rooms: 'Camere', dining: 'Ristorante', location: 'Dove siamo' },
-    book: 'Prenota',
     hero: {
       eyebrow: 'Sanremo · Riviera dei Fiori',
       title1: 'Eleganza Liberty,',
@@ -10,7 +9,13 @@ export const locales = {
       description: 'Una villa storica nel cuore di Sanremo, a 50 metri dal mare. Ospitalità di famiglia dal 1938.',
       discover: 'Scopri l’hotel',
     },
-    booking: { action: 'Verifica disponibilità' },
+    booking: {
+      action: 'Verifica disponibilità',
+      arrival: 'Arrivo', departure: 'Partenza', adults: 'Adulti',
+      details: 'Gruppi, bambini o più camere?',
+      pastArrival: 'Scegli una data di arrivo da oggi in poi.',
+      departureBeforeArrival: 'Scegli una partenza successiva all’arrivo.',
+    },
     hotel: {
       eyebrow: 'Dal 1938',
       title: 'Una villa Liberty. Una storia di famiglia.',
@@ -54,13 +59,11 @@ export const locales = {
       menu: 'Menu',
       language: 'Lingua',
       skip: 'Vai al contenuto',
-      privacyText: 'Se scegli di scrivere alla reception, il tuo programma di posta apre un messaggio che puoi rivedere prima di inviarlo. Per informazioni sul trattamento dei dati, contatta l’hotel.',
     },
   },
   en: {
     languageName: 'English',
     nav: { hotel: 'The hotel', rooms: 'Rooms', dining: 'Dining', location: 'Location' },
-    book: 'Book your stay',
     hero: {
       eyebrow: 'Sanremo · Riviera dei Fiori',
       title1: 'Art Nouveau elegance,',
@@ -68,7 +71,13 @@ export const locales = {
       description: 'A historic villa in the heart of Sanremo, 50 metres from the sea. Family-run since 1938.',
       discover: 'Explore the hotel',
     },
-    booking: { action: 'Check availability' },
+    booking: {
+      action: 'Check availability',
+      arrival: 'Check-in', departure: 'Check-out', adults: 'Adults',
+      details: 'Groups, children or multiple rooms?',
+      pastArrival: 'Choose a check-in date from today onwards.',
+      departureBeforeArrival: 'Choose a check-out date after check-in.',
+    },
     hotel: {
       eyebrow: 'Since 1938',
       title: 'An Art Nouveau villa with a family story',
@@ -112,13 +121,11 @@ export const locales = {
       menu: 'Menu',
       language: 'Language',
       skip: 'Skip to content',
-      privacyText: 'If you email reception, your email app opens a draft you can review before sending. Contact the hotel for information about how it handles personal data.',
     },
   },
   fr: {
     languageName: 'Français',
     nav: { hotel: 'L’hôtel', rooms: 'Chambres', dining: 'Restaurant', location: 'Accès' },
-    book: 'Réserver',
     hero: {
       eyebrow: 'Sanremo · Riviera dei Fiori',
       title1: 'L’élégance Art nouveau,',
@@ -126,7 +133,13 @@ export const locales = {
       description: 'Une villa historique au cœur de Sanremo, à 50 mètres de la mer. Un hôtel familial depuis 1938.',
       discover: 'Découvrir l’hôtel',
     },
-    booking: { action: 'Voir les disponibilités' },
+    booking: {
+      action: 'Voir les disponibilités',
+      arrival: 'Arrivée', departure: 'Départ', adults: 'Adultes',
+      details: 'Groupes, enfants ou plusieurs chambres ?',
+      pastArrival: 'Choisissez une date d’arrivée à partir d’aujourd’hui.',
+      departureBeforeArrival: 'Choisissez une date de départ après l’arrivée.',
+    },
     hotel: {
       eyebrow: 'Depuis 1938',
       title: 'Une villa Art nouveau, une histoire de famille',
@@ -170,13 +183,11 @@ export const locales = {
       menu: 'Menu',
       language: 'Langue',
       skip: 'Aller au contenu',
-      privacyText: 'Si vous écrivez à la réception, votre messagerie ouvre un brouillon que vous pouvez relire avant l’envoi. Contactez l’hôtel pour en savoir plus sur le traitement de vos données.',
     },
   },
   ru: {
     languageName: 'Русский',
     nav: { hotel: 'Отель', rooms: 'Номера', dining: 'Ресторан', location: 'Как добраться' },
-    book: 'Забронировать',
     hero: {
       eyebrow: 'Сан-Ремо · Цветочная Ривьера',
       title1: 'Элегантность модерна',
@@ -184,7 +195,13 @@ export const locales = {
       description: 'Историческая вилла в центре Сан-Ремо, в 50 метрах от моря. Семейный отель с 1938 года.',
       discover: 'Об отеле',
     },
-    booking: { action: 'Проверить наличие мест' },
+    booking: {
+      action: 'Проверить наличие мест',
+      arrival: 'Заезд', departure: 'Выезд', adults: 'Взрослые',
+      details: 'Группы, дети или несколько номеров?',
+      pastArrival: 'Выберите дату заезда не раньше сегодняшнего дня.',
+      departureBeforeArrival: 'Выберите дату выезда после даты заезда.',
+    },
     hotel: {
       eyebrow: 'С 1938 года',
       title: 'Вилла в стиле модерн с семейной историей',
@@ -228,7 +245,97 @@ export const locales = {
       menu: 'Меню',
       language: 'Язык',
       skip: 'К основному содержанию',
-      privacyText: 'Если вы решите написать в отель, в почтовом приложении откроется черновик письма. Его можно проверить перед отправкой. Чтобы узнать, как обрабатываются персональные данные, свяжитесь с отелем.',
+    },
+  },
+};
+
+export const pageText = {
+  it: {
+    city: '18038 Sanremo (IM), Italia',
+    info: 'Parla con la reception', sea: 'A 50 metri dal mare', promenade: 'Passeggiata Imperatrice',
+    roomDetails: 'Scopri la camera', roomBooking: 'Scegli la camera su Ericsoft',
+    services: 'Servizi in hotel', roomAmenities: 'Dotazioni delle camere', faq: 'Domande frequenti',
+    diningDetails: 'Scopri il ristorante', diningContact: 'Contatta il ristorante',
+    locationDetails: 'Come arrivare', nearby: 'Nei dintorni', reviews: 'Leggi le recensioni su Google',
+    mapAlt: 'Mappa del centro di Sanremo con la posizione di Lolli Palace Hotel sulla Passeggiata Imperatrice',
+    home: 'Torna alla home', notFound: 'Pagina non trovata',
+    notFoundText: 'La pagina potrebbe essersi spostata. Dalla home puoi ritrovare camere, ristorante e indicazioni.',
+    gallery: { open: 'Ingrandisci la foto', close: 'Chiudi la galleria', previous: 'Foto precedente', next: 'Foto successiva' },
+    photos: {
+      hotel: 'La facciata Liberty di Lolli Palace Hotel',
+      dining: 'Tavoli del ristorante Liberty accanto alle vetrate al tramonto',
+      location: 'La Passeggiata Imperatrice con le palme accanto a Lolli Palace Hotel',
+    },
+    seo: {
+      rooms: 'Camere vista mare a Sanremo',
+      restaurant: 'Ristorante Liberty a Sanremo',
+      location: 'Come arrivare al Lolli Palace Hotel a Sanremo',
+    },
+  },
+  en: {
+    city: '18038 Sanremo (IM), Italy',
+    info: 'Call reception', sea: '50 metres from the sea', promenade: 'Imperatrice promenade',
+    roomDetails: 'Explore the room', roomBooking: 'Choose a room on Ericsoft',
+    services: 'Hotel services', roomAmenities: 'Room amenities', faq: 'Frequently asked questions',
+    diningDetails: 'Explore the restaurant', diningContact: 'Call the restaurant',
+    locationDetails: 'Getting here', nearby: 'Nearby', reviews: 'Read Google reviews',
+    mapAlt: 'Map of central Sanremo showing Lolli Palace Hotel on the Imperatrice promenade',
+    home: 'Back to the home page', notFound: 'Page not found',
+    notFoundText: 'This page may have moved. Visit the home page for rooms, dining and directions.',
+    gallery: { open: 'Enlarge photo', close: 'Close gallery', previous: 'Previous photo', next: 'Next photo' },
+    photos: {
+      hotel: 'The Art Nouveau façade of Lolli Palace Hotel',
+      dining: 'Tables at the Liberty Restaurant beside the windows at sunset',
+      location: 'The palm-lined Imperatrice promenade next to Lolli Palace Hotel',
+    },
+    seo: {
+      rooms: 'Sea-view hotel rooms in Sanremo',
+      restaurant: 'Liberty Restaurant in Sanremo',
+      location: 'Getting to Lolli Palace Hotel in Sanremo',
+    },
+  },
+  fr: {
+    city: '18038 Sanremo (IM), Italie',
+    info: 'Appeler la réception', sea: 'À 50 mètres de la mer', promenade: 'Promenade Imperatrice',
+    roomDetails: 'Découvrir la chambre', roomBooking: 'Choisir une chambre sur Ericsoft',
+    services: 'Services de l’hôtel', roomAmenities: 'Équipements des chambres', faq: 'Questions fréquentes',
+    diningDetails: 'Découvrir le restaurant', diningContact: 'Appeler le restaurant',
+    locationDetails: 'Comment venir', nearby: 'À proximité', reviews: 'Lire les avis sur Google',
+    mapAlt: 'Carte du centre de Sanremo indiquant le Lolli Palace Hotel sur la promenade de l’Impératrice',
+    home: 'Retour à l’accueil', notFound: 'Page introuvable',
+    notFoundText: 'Cette page a peut-être été déplacée. Retrouvez les chambres, le restaurant et l’accès depuis l’accueil.',
+    gallery: { open: 'Agrandir la photo', close: 'Fermer la galerie', previous: 'Photo précédente', next: 'Photo suivante' },
+    photos: {
+      hotel: 'La façade Art nouveau du Lolli Palace Hotel',
+      dining: 'Les tables du restaurant Liberty près des baies vitrées au coucher du soleil',
+      location: 'La promenade de l’Impératrice bordée de palmiers près du Lolli Palace Hotel',
+    },
+    seo: {
+      rooms: 'Chambres avec vue sur la mer à Sanremo',
+      restaurant: 'Restaurant Liberty à Sanremo',
+      location: 'Comment rejoindre le Lolli Palace Hotel à Sanremo',
+    },
+  },
+  ru: {
+    city: '18038 Сан-Ремо (IM), Италия',
+    info: 'Позвонить в отель', sea: 'В 50 метрах от моря', promenade: 'Променад Императриче',
+    roomDetails: 'Подробнее о номере', roomBooking: 'Выбрать номер в Ericsoft',
+    services: 'Услуги отеля', roomAmenities: 'Удобства в номерах', faq: 'Частые вопросы',
+    diningDetails: 'Подробнее о ресторане', diningContact: 'Позвонить в ресторан',
+    locationDetails: 'Как добраться', nearby: 'Поблизости', reviews: 'Читать отзывы в Google',
+    mapAlt: 'Карта центра Сан-Ремо с отелем Lolli Palace Hotel на променаде Императриче',
+    home: 'На главную', notFound: 'Страница не найдена',
+    notFoundText: 'Возможно, страница переместилась. На главной странице есть номера, ресторан и схема проезда.',
+    gallery: { open: 'Увеличить фото', close: 'Закрыть галерею', previous: 'Предыдущее фото', next: 'Следующее фото' },
+    photos: {
+      hotel: 'Фасад Lolli Palace Hotel в стиле модерн',
+      dining: 'Столики ресторана Liberty у панорамных окон на закате',
+      location: 'Пальмы на променаде Императриче рядом с Lolli Palace Hotel',
+    },
+    seo: {
+      rooms: 'Номера с видом на море в Сан-Ремо',
+      restaurant: 'Ресторан Liberty в Сан-Ремо',
+      location: 'Как добраться до Lolli Palace Hotel в Сан-Ремо',
     },
   },
 };

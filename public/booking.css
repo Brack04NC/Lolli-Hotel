@@ -1,0 +1,95 @@
+.booking-widget {
+  container-type: inline-size;
+  margin-block-start: 1.35rem;
+  padding: clamp(.85rem, 2vw, 1.2rem);
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--rule);
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  align-items: end;
+}
+
+.booking-field {
+  display: grid;
+  gap: .25rem;
+  min-width: 0;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.booking-field :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: .5rem .55rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 1rem/1.2 var(--sans);
+  color-scheme: light;
+}
+
+.booking-submit {
+  width: 100%;
+  min-height: 46px;
+  padding: .55rem .65rem;
+  font-family: var(--sans);
+  overflow-wrap: anywhere;
+}
+
+.booking-options {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: .25rem;
+  color: var(--subtle);
+  font-size: .84rem;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+.mobile-booking { display: none; }
+
+@container (min-width: 36rem) {
+  .booking-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .66fr) minmax(9rem, 1.3fr);
+  }
+}
+
+@media (max-width: 365px) {
+  .booking-field input[type='date'] { padding-inline: .25rem; }
+  .booking-field input[type='date']::-webkit-calendar-picker-indicator { margin-inline: 0; padding-inline: 0; }
+}
+
+@media (max-width: 680px) {
+  html:has(.mobile-booking) {
+    --mobile-booking-space: calc(72px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: var(--mobile-booking-space);
+  }
+
+  body:has(.mobile-booking) { padding-bottom: var(--mobile-booking-space); }
+
+  .mobile-booking {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    padding: .55rem var(--edge) calc(.55rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--rule);
+    background: var(--paper);
+  }
+
+  .mobile-booking .button {
+    width: 100%;
+    min-height: 48px;
+    text-align: center;
+  }
+}

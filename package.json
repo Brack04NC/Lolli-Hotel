@@ -3,10 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node src/build.mjs",
+    "build:review": "node src/build.mjs --review",
     "dev": "node --watch --watch-path=src --watch-path=public src/serve.mjs",
+    "review": "node src/serve.mjs --review",
     "start": "node src/serve.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "parse5": "8.1.1",
+    "sharp": "0.35.6"
   }
 }

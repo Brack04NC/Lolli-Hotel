@@ -1,0 +1,263 @@
+html[data-theme="riviera"] {
+  --paper: #fbf9f1;
+  --white: #fffdf7;
+  --stone: #e8f3f5;
+  --ink: #102d46;
+  --subtle: #40596c;
+  --pine: #173f65;
+  --accent: #176580;
+  --accent-dark: #0e4b66;
+  --gold: #c8eeec;
+  --gold-ink: #225979;
+  --rule: #c6d9df;
+}
+
+html[data-theme="riviera"] .site-header {
+  background: var(--white);
+  border-bottom-color: var(--rule);
+}
+
+html[data-theme="riviera"] .brand-mark { border-color: #41829c; }
+html[data-theme="riviera"] .button { border-radius: .45rem; }
+html[data-theme="riviera"] .button:not(.button-accent, .button-gold):hover { background: #225a80; }
+html[data-theme="riviera"] .button-gold { color: #143853; }
+html[data-theme="riviera"] .button-gold:hover { background: #def7f4; }
+html[data-theme="riviera"] :focus-visible { outline-color: #1b6c8c; }
+
+html[data-theme="riviera"] :is(.hero-message, .site-footer, .dining-section) :focus-visible {
+  outline-color: var(--gold);
+}
+
+html[data-theme="riviera"] .hero {
+  background: var(--paper);
+  border-bottom: 0;
+}
+
+html[data-theme="riviera"] .hero-grid {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  padding: 0 0 1.25rem;
+  isolation: isolate;
+}
+
+html[data-theme="riviera"] .hero-inner { display: contents; }
+
+html[data-theme="riviera"] .hero-media {
+  grid-area: 1 / 1;
+  height: auto;
+  aspect-ratio: auto;
+  isolation: isolate;
+  background: #103653;
+}
+
+html[data-theme="riviera"] .hero-image {
+  position: absolute;
+  inset: 0;
+  object-position: 55% 54%;
+  animation: none;
+}
+
+html[data-theme="riviera"] .hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #082238ef, #0b2b47c9 33%, #0b2b477d 60%, #0b2b4712 91%),
+    linear-gradient(0deg, #092a4961, transparent 38%);
+}
+
+html[data-theme="riviera"] .hero-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #176580;
+  opacity: 0;
+  animation: riviera-waterline 720ms var(--motion-out) both;
+}
+
+html[data-theme="riviera"] .hero-message {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100% - 2 * var(--edge), 1312px);
+  min-width: 0;
+  margin-inline: auto;
+  min-height: clamp(470px, 42vw, 630px);
+  padding-block: clamp(4rem, 8vw, 7.6rem) clamp(5rem, 8vw, 8rem);
+  color: var(--white);
+  animation: riviera-message 560ms var(--motion-out) both;
+}
+
+html[data-theme="riviera"] .hero-location {
+  margin-bottom: clamp(.85rem, 1.8vw, 1.55rem);
+  color: var(--gold);
+}
+
+html[data-theme="riviera"] .hero h1 {
+  max-width: min(100%, 880px);
+  font-size: clamp(3.55rem, 7.6vw, 7.5rem);
+  line-height: .87;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="riviera"] .hero-line { animation: none; }
+html[data-theme="riviera"] .hero h1 em { color: #c5eef0; }
+
+html[data-theme="riviera"] .hero-intro {
+  max-width: 43ch;
+  margin-top: clamp(1.05rem, 2.4vw, 1.8rem);
+  color: #f0f9f9;
+}
+
+html[data-theme="riviera"] .hero-inner > .booking-widget {
+  grid-area: 2 / 1;
+  position: relative;
+  z-index: 2;
+  width: min(100% - 2 * var(--edge), 1080px);
+  margin: clamp(-2.75rem, -2.95vw, -1.25rem) auto 0;
+  box-shadow: 0 11px 30px #153d5b14;
+}
+
+html[data-theme="riviera"] .booking-widget {
+  border-radius: .8rem;
+}
+
+html[data-theme="riviera"] .booking-field :is(input, select) {
+  border-radius: .35rem;
+  background: #f2f8f8;
+}
+
+html[data-theme="riviera"] .hero-inner > .text-link {
+  grid-area: 3 / 1;
+  justify-self: center;
+  margin-top: .65rem;
+}
+
+html[data-theme="riviera"] .visit {
+  background: var(--stone);
+  border-block: 1px solid var(--rule);
+}
+
+html[data-theme="riviera"] .visit-item > .icon { color: var(--accent); }
+
+html[data-theme="riviera"] .section-copy .text-link,
+html[data-theme="riviera"] .room-contact,
+html[data-theme="riviera"] .room-index a { color: var(--accent-dark); }
+
+html[data-theme="riviera"] :is(.heritage-photo, .location-section .photo, .dining-section .photo, .local-map img) {
+  border-radius: .9rem;
+}
+
+html[data-theme="riviera"] .rooms-section {
+  background: linear-gradient(160deg, #edf7f8, #e0eef4);
+}
+
+html[data-theme="riviera"] .room {
+  overflow: hidden;
+  border-color: #c9dce2;
+  border-radius: .75rem;
+}
+
+html[data-theme="riviera"] .room:first-child .room-copy { flex: 1; }
+html[data-theme="riviera"] .room-copy { padding: clamp(1rem, 2.4vw, 1.65rem); }
+
+html[data-theme="riviera"] :is(.photo-trigger, .gallery-control) {
+  border-radius: .5rem;
+}
+
+html[data-theme="riviera"] .dining-section { background: #164366; }
+html[data-theme="riviera"] .dining-section :is(p:not(.eyebrow), .fact-list) { color: #e3f1f3; }
+html[data-theme="riviera"] .dining-section .text-link { color: var(--white); }
+
+html[data-theme="riviera"] .page-intro {
+  background: linear-gradient(105deg, #e4f2f5, #f8f8ef 92%);
+  border-bottom: 1px solid var(--rule);
+}
+
+html[data-theme="riviera"] .room-index { column-gap: .85rem; }
+
+html[data-theme="riviera"] .room-index a {
+  padding-inline: .75rem;
+  border-radius: .4rem;
+  background: #eaf3f6;
+}
+
+html[data-theme="riviera"] .room-detail .photo,
+html[data-theme="riviera"] .room-thumbnail,
+html[data-theme="riviera"] .gallery-dialog { border-radius: .55rem; }
+html[data-theme="riviera"] .gallery-dialog::backdrop { background: #082640dd; }
+html[data-theme="riviera"] .gallery-image { background: #133853; }
+
+html[data-theme="riviera"] .site-footer { background: #112e48; }
+html[data-theme="riviera"] .site-footer :is(.footer-top p, .footer-bottom) { color: #dcebf0; }
+html[data-theme="riviera"] .site-footer .brand-mark { border-color: #85b5c6; }
+
+html[data-theme="riviera"] [data-reveal].is-in-view {
+  animation: riviera-section 520ms var(--motion-out);
+}
+
+@keyframes riviera-waterline {
+  from { opacity: .24; clip-path: inset(0); }
+  to { opacity: 0; clip-path: inset(0 0 100%); }
+}
+
+@keyframes riviera-message {
+  from { opacity: .9; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes riviera-section {
+  from { opacity: .89; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (min-width: 701px) {
+  html[data-theme="riviera"] .room-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  html[data-theme="riviera"] .room { grid-column: span 2; }
+  html[data-theme="riviera"] .room:nth-child(-n + 2) { grid-column: span 3; }
+  html[data-theme="riviera"] .room:first-child { grid-row: auto; }
+  html[data-theme="riviera"] .room:first-child .room-gallery { display: block; flex: 0 1 auto; }
+  html[data-theme="riviera"] .room:first-child .photo { min-height: 0; }
+  html[data-theme="riviera"] .room:first-child .photo img { position: static; }
+  html[data-theme="riviera"] .room:nth-child(-n + 2) .photo { aspect-ratio: 1.65; }
+  html[data-theme="riviera"] .room:nth-child(-n + 2) h3 { font-size: clamp(2.1rem, 3.25vw, 3.35rem); }
+}
+
+@media (max-width: 700px) {
+  html[data-theme="riviera"] .hero-grid { padding-bottom: .85rem; }
+
+  html[data-theme="riviera"] .hero-message {
+    min-height: clamp(330px, 79vw, 440px);
+    padding-block: clamp(3rem, 10vw, 4.7rem) 3.7rem;
+  }
+
+  html[data-theme="riviera"] .hero h1 {
+    font-size: clamp(2.82rem, 12.1vw, 5.45rem);
+    line-height: .88;
+    text-wrap: wrap;
+  }
+
+  html[data-theme="riviera"][lang="ru"] .hero h1 { font-size: clamp(2.5rem, 10.6vw, 5rem); }
+  html[data-theme="riviera"] .hero-image { object-position: 63% center; }
+
+  html[data-theme="riviera"] .hero-media::after {
+    background: linear-gradient(125deg, #08243ceb, #0b2b47be 52%, #0b2b4748);
+  }
+
+  html[data-theme="riviera"] .hero-inner > .booking-widget { margin-top: -1.25rem; }
+  html[data-theme="riviera"] .room-index { column-gap: .5rem; }
+}
+
+@media (max-width: 365px) {
+  html[data-theme="riviera"] .hero-message {
+    min-height: 0;
+    padding-block: 2.25rem;
+  }
+}

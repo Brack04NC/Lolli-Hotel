@@ -24,75 +24,81 @@ if (typeof gallery?.showModal === 'function') {
   const image = gallery.querySelector('[data-gallery-image]');
   const title = gallery.querySelector('#gallery-title');
   const position = gallery.querySelector('[data-gallery-position]');
+  const status = gallery.querySelector('[data-gallery-status]');
   const previous = gallery.querySelector('[data-gallery-previous]');
   const next = gallery.querySelector('[data-gallery-next]');
-  const rooms = [...document.querySelectorAll('.room')].map((room) => ({
-    image: room.querySelector('img'),
-    title: room.querySelector('h3')?.textContent.trim(),
-    button: room.querySelector('[data-gallery-open]'),
-  })).filter((room) => room.image && room.title && room.button);
+  const groups = new Map([...document.querySelectorAll('template[data-room-gallery]')].map(template => [
+    template.dataset.roomGallery,
+    {
+      title: template.dataset.title,
+      photos: [...template.content.querySelectorAll('a')].map(link => ({
+        src: link.getAttribute('href'),
+        alt: link.textContent,
+      })),
+    },
+  ]));
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let group;
+  let activeIndex = 0;
+  let opener;
+  let imageAnimation;
 
-  if (image && title && position && previous && next && rooms.length) {
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let activeIndex = 0;
-    let opener;
-    let imageAnimation;
+  function showPhoto(index) {
+    activeIndex = (index + group.photos.length) % group.photos.length;
+    const photo = group.photos[activeIndex];
+    const count = `${activeIndex + 1} / ${group.photos.length}`;
+    imageAnimation?.cancel();
+    image.alt = photo.alt;
+    image.src = photo.src;
+    position.textContent = count;
+    status.textContent = `${count} · ${photo.alt}`;
 
-    function showRoom(index) {
-      activeIndex = index;
-      const room = rooms[index];
-      imageAnimation?.cancel();
-      title.textContent = room.title;
-      image.alt = room.image.alt || room.title;
-      image.src = room.image.currentSrc || room.image.src;
-      position.textContent = `${index + 1} / ${rooms.length}`;
-
-      if (!motionPreference.matches && typeof image.animate === 'function') {
-        imageAnimation = image.animate(
-          [{ opacity: 0.75, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 200, easing: 'ease-out' },
-        );
-      }
+    if (!motionPreference.matches && typeof image.animate === 'function') {
+      imageAnimation = image.animate(
+        [{ opacity: 0.75, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 200, easing: 'ease-out' },
+      );
     }
-
-    function stepRoom(direction) {
-      showRoom((activeIndex + direction + rooms.length) % rooms.length);
-    }
-
-    rooms.forEach(({ button }, index) => {
-      button.addEventListener('click', () => {
-        if (gallery.open) return;
-        opener = button;
-        showRoom(index);
-        gallery.showModal();
-      });
-      button.hidden = false;
-    });
-
-    previous.hidden = rooms.length < 2;
-    next.hidden = rooms.length < 2;
-    previous.addEventListener('click', () => stepRoom(-1));
-    next.addEventListener('click', () => stepRoom(1));
-
-    gallery.addEventListener('keydown', (event) => {
-      if (!gallery.open || rooms.length < 2 || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-        event.preventDefault();
-        stepRoom(event.key === 'ArrowLeft' ? -1 : 1);
-      }
-    });
-
-    gallery.addEventListener('close', () => {
-      if (gallery.open) return;
-      imageAnimation?.cancel();
-      opener?.focus();
-      opener = undefined;
-    });
-
-    motionPreference.addEventListener('change', (event) => {
-      if (event.matches) imageAnimation?.cancel();
-    });
   }
+
+  document.querySelectorAll('[data-gallery-open]').forEach(trigger => {
+    trigger.addEventListener('click', event => {
+      if (gallery.open || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const selected = groups.get(trigger.dataset.galleryOpen);
+      if (!selected?.photos.length) return;
+      event.preventDefault();
+
+      group = selected;
+      opener = trigger;
+      title.textContent = group.title;
+      showPhoto(Number(trigger.dataset.galleryStart));
+      gallery.showModal();
+    });
+  });
+
+  previous.addEventListener('click', () => showPhoto(activeIndex - 1));
+  next.addEventListener('click', () => showPhoto(activeIndex + 1));
+
+  gallery.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showPhoto(activeIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+
+  gallery.addEventListener('close', () => {
+    if (gallery.open) return;
+    imageAnimation?.cancel();
+    if (document.activeElement === document.body || gallery.contains(document.activeElement)) {
+      opener?.focus();
+    }
+    opener = undefined;
+  });
+
+  motionPreference.addEventListener('change', event => {
+    if (event.matches) imageAnimation?.cancel();
+  });
 }
 
 if ('IntersectionObserver' in window) {

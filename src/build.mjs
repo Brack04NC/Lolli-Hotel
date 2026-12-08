@@ -1,76 +1,25 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { locales } from './content.mjs';
+import { prepareAssets } from './assets.mjs';
+import { bookingHref, renderBooking, renderMobileBooking } from './booking.mjs';
+import { validateSite } from './check-build.mjs';
+import { locales, pageText } from './content.mjs';
+import { details, hotel } from './hotel.mjs';
+import { privacyTexts } from './privacy.mjs';
+import { proposalPath, proposals } from './proposals.mjs';
+import { renderReview, renderReviewBar } from './review.mjs';
+import { heroPhotos, roomPhotos } from './room-photos.mjs';
+import { paths, routeFor } from './routes.mjs';
 
 export const output = fileURLToPath(new URL('../dist/', import.meta.url));
-const site = 'https://www.lollihotel.it';
-const address = 'Largo Nuvoloni 1';
-const email = 'info@lollihotel.it';
-const phone = '+39 0184 531496';
-const tel = '+390184531496';
-const directions = 'https://www.google.com/maps/search/?api=1&query=Lolli+Palace+Hotel%2C+Largo+Nuvoloni+1%2C+Sanremo';
-const pathFor = (language) => language === 'it' ? '/' : `/${language}/`;
-const languages = Object.keys(locales);
-const roomPhotos = ['room-front', 'room-partial', 'room-side', 'room-economy', 'room-family'];
+export const reviewOutput = fileURLToPath(new URL('../dist-review/', import.meta.url));
 
-const labels = {
-  it: {
-    info: 'Chiedi informazioni', location: 'Nel centro di Sanremo', sea: 'A 50 metri dal mare',
-    promenade: 'Passeggiata Imperatrice', dining: 'Contatta il ristorante',
-    city: '18038 Sanremo (IM), Italia',
-    roomAction: 'Informazioni sulla camera',
-    reservation: 'Prenota il tuo soggiorno',
-    gallery: { open: 'Ingrandisci la foto', close: 'Chiudi la galleria', previous: 'Foto precedente', next: 'Foto successiva' },
-    photos: {
-      hero: 'Il solarium di Lolli Palace Hotel affacciato sul mare e sulla costa di Sanremo',
-      hotel: 'La facciata Liberty di Lolli Palace Hotel',
-      dining: 'Tavoli del ristorante Liberty accanto alle vetrate al tramonto',
-      location: 'La Passeggiata Imperatrice con le palme accanto a Lolli Palace Hotel',
-    },
-  },
-  en: {
-    info: 'Ask a question', location: 'In central Sanremo', sea: '50 metres from the sea',
-    promenade: 'Imperatrice promenade', dining: 'Contact the restaurant',
-    city: '18038 Sanremo (IM), Italy',
-    roomAction: 'Ask about this room',
-    reservation: 'Book your stay',
-    gallery: { open: 'Enlarge photo', close: 'Close gallery', previous: 'Previous photo', next: 'Next photo' },
-    photos: {
-      hero: 'The Lolli Palace Hotel sun terrace overlooking the sea and the Sanremo coast',
-      hotel: 'The Art Nouveau façade of Lolli Palace Hotel',
-      dining: 'Tables at the Liberty Restaurant beside the windows at sunset',
-      location: 'The palm-lined Imperatrice promenade next to Lolli Palace Hotel',
-    },
-  },
-  fr: {
-    info: 'Demander un renseignement', location: 'Au centre de Sanremo', sea: 'À 50 mètres de la mer',
-    promenade: 'Promenade Imperatrice', dining: 'Contacter le restaurant',
-    city: '18038 Sanremo (IM), Italie',
-    roomAction: 'Se renseigner sur cette chambre',
-    reservation: 'Réserver votre séjour',
-    gallery: { open: 'Agrandir la photo', close: 'Fermer la galerie', previous: 'Photo précédente', next: 'Photo suivante' },
-    photos: {
-      hero: 'La terrasse du Lolli Palace Hotel donnant sur la mer et le littoral de Sanremo',
-      hotel: 'La façade Art nouveau du Lolli Palace Hotel',
-      dining: 'Les tables du restaurant Liberty près des baies vitrées au coucher du soleil',
-      location: 'La promenade de l’Impératrice bordée de palmiers près du Lolli Palace Hotel',
-    },
-  },
-  ru: {
-    info: 'Задать вопрос', location: 'В центре Сан-Ремо', sea: 'В 50 метрах от моря',
-    promenade: 'Променад Императриче', dining: 'Связаться с рестораном',
-    city: '18038 Сан-Ремо (IM), Италия',
-    roomAction: 'Узнать об этом номере',
-    reservation: 'Забронировать номер',
-    gallery: { open: 'Увеличить фото', close: 'Закрыть галерею', previous: 'Предыдущее фото', next: 'Следующее фото' },
-    photos: {
-      hero: 'Солнечная терраса Lolli Palace Hotel с видом на море и побережье Сан-Ремо',
-      hotel: 'Фасад Lolli Palace Hotel в стиле модерн',
-      dining: 'Столики ресторана Liberty у панорамных окон на закате',
-      location: 'Пальмы на променаде Императриче рядом с Lolli Palace Hotel',
-    },
-  },
-};
+const languages = Object.keys(locales);
+const roomIds = ['room-front', 'room-partial', 'room-side', 'room-economy', 'room-family'];
+const ogLocales = { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', ru: 'ru_RU' };
+const lastModified = '2026-12-08';
+const reviews = 'https://www.google.com/maps/search/?api=1&query=Lolli+Palace+Hotel%2C+Largo+Nuvoloni+1%2C+Sanremo';
 
 const glyphs = {
   arrow: '<path d="M3 8h10M9 4l4 4-4 4"/>',
@@ -100,21 +49,6 @@ function link(href, label, style = 'text-link', glyph = 'arrow') {
   return `<a class="${style}" href="${escape(href)}">${escape(label)}${icon(glyph)}</a>`;
 }
 
-function mail(subject) {
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
-}
-
-function photo(name, alt, extra = '', galleryLabel) {
-  const image = `<img src="/images/${name}.webp" width="756" height="504" alt="${escape(alt)}" loading="lazy" decoding="async">`;
-  return `<div class="photo ${extra}"${galleryLabel ? '' : ' data-reveal'}>
-    ${name === 'room-front' ? `<picture>
-      <source media="(min-width: 961px)" srcset="/images/room-front-large.webp">
-      ${image}
-    </picture>` : image}
-    ${galleryLabel ? `<button type="button" class="photo-trigger" data-gallery-open hidden aria-label="${escape(galleryLabel + ' · ' + alt)}">${icon('expand')}</button>` : ''}
-  </div>`;
-}
-
 function wordmark(home) {
   return `<a class="brand" href="${home}">
     <span class="brand-mark" aria-hidden="true">LP</span>
@@ -122,215 +56,496 @@ function wordmark(home) {
   </a>`;
 }
 
-function render(language, t) {
-  const l = labels[language];
-  const home = pathFor(language);
-  const canonical = site + home;
-  const booking = `https://booking.ericsoft.com/BookingEngine/Book?idh=BA91AD31DDA75363&lang=${language}`;
-  const sections = Object.entries(t.nav).map(([id, name]) => `<a href="#${id}">${escape(name)}</a>`).join('');
-  const languageMenu = `<details class="language" data-disclosure>
-    <summary aria-label="${language.toUpperCase()} · ${escape(t.ui.language)}: ${t.languageName}">${language.toUpperCase()}${icon('chevron')}</summary>
-    <ul>${languages.map(code => `<li><a href="${pathFor(code)}" hreflang="${code}" lang="${code}"${code === language ? ' aria-current="page"' : ''}>${locales[code].languageName}</a></li>`).join('')}</ul>
-  </details>`;
-  const structured = JSON.stringify({
+function media(assets) {
+  function url(path) {
+    if (!assets.urls[path]) throw new Error(`Missing asset ${path}`);
+    return assets.urls[path];
+  }
+
+  const imagePath = file => file.startsWith('/') ? file : '/images/' + file;
+
+  function image(photo, {
+    alt, eager = false, sizes = '(min-width: 1000px) 48vw, 92vw', className = '',
+  }) {
+    const path = imagePath(photo.file);
+    const { width, height } = assets.photos[path];
+    const sources = photo.sources?.map(({ file }) => {
+      const source = imagePath(file);
+      return `${url(source)} ${assets.photos[source].width}w`;
+    });
+    return `<img${className ? ` class="${className}"` : ''} src="${url(path)}"${sources ? ` srcset="${sources.join(', ')}" sizes="${sizes}"` : ''} width="${width}" height="${height}" alt="${escape(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+  }
+
+  return { url, image };
+}
+
+function photo(m, name, alt, extra = '') {
+  return `<div class="photo ${extra}" data-reveal>${m.image({ file: name + '.webp' }, { alt })}</div>`;
+}
+
+function roomPhoto(m, language, index, detailsPage) {
+  const group = roomPhotos[index];
+  const [cover, ...others] = group;
+  const { gallery } = pageText[language];
+  const open = (photoInfo, position, className, content) => {
+    const label = `${gallery.open} · ${photoInfo.alt[language]}`;
+    return `<a class="${className}" href="${m.url('/images/' + photoInfo.file)}" data-gallery-open="${roomIds[index]}" data-gallery-start="${position}" aria-label="${escape(label)}">${content}</a>`;
+  };
+
+  return `<div class="room-gallery">
+    <div class="photo room-photo">
+      ${m.image(cover, { alt: cover.alt[language], sizes: '(min-width: 1000px) 45vw, (min-width: 701px) 45vw, 92vw' })}
+      ${open(cover, 0, 'photo-trigger', icon('expand'))}
+    </div>
+    ${detailsPage ? `<div class="room-thumbnails">
+      ${others.map((image, i) => {
+        const thumbnail = image.file.replace('.webp', '-thumb.webp');
+        return open(image, i + 1, 'room-thumbnail', m.image({
+          file: thumbnail, sources: [{ file: thumbnail }, { file: image.file }],
+        }, { alt: image.alt[language], sizes: '(min-width: 1000px) 15vw, 30vw' }));
+      }).join('')}
+    </div>` : ''}
+  </div>`;
+}
+
+function galleryMarkup(m, language) {
+  const t = locales[language];
+  const { gallery } = pageText[language];
+  return `${roomPhotos.map((group, index) => `<template data-room-gallery="${roomIds[index]}" data-title="${escape(t.rooms.items[index].name)}">
+    ${group.map((photo) => `<a href="${m.url('/images/' + photo.file)}">${escape(photo.alt[language])}</a>`).join('')}
+  </template>`).join('')}
+  <dialog class="gallery-dialog" id="room-gallery" aria-labelledby="gallery-title">
+    <div class="gallery-toolbar">
+      <h2 id="gallery-title">${escape(t.rooms.eyebrow)}</h2>
+      <form method="dialog">
+        <button type="submit" class="gallery-control" aria-label="${escape(gallery.close)}" autofocus>${icon('close')}</button>
+      </form>
+    </div>
+    <img class="gallery-image" data-gallery-image src="${m.url('/images/' + roomPhotos[0][0].file)}" alt="" loading="lazy">
+    <div class="gallery-controls">
+      <button type="button" class="gallery-control" data-gallery-previous aria-label="${escape(gallery.previous)}">${icon('left')}</button>
+      <span class="gallery-position" data-gallery-position aria-hidden="true"></span>
+      <button type="button" class="gallery-control" data-gallery-next aria-label="${escape(gallery.next)}">${icon('arrow')}</button>
+    </div>
+    <p class="visually-hidden" data-gallery-status aria-live="polite"></p>
+  </dialog>`;
+}
+
+function streetAddress(l) {
+  return `<address>${escape(hotel.address)}<br>${escape(l.city)}</address>`;
+}
+
+function list(items, className = 'fact-list') {
+  return `<ul class="${className}">${items.map(item => `<li>${escape(item)}</li>`).join('')}</ul>`;
+}
+
+function intro(title, text, eyebrow = '') {
+  return `<section class="page-intro"><div class="wrap page-intro-inner">
+    ${eyebrow ? `<p class="eyebrow">${escape(eyebrow)}</p>` : ''}
+    <h1>${escape(title)}</h1>
+    <p>${escape(text)}</p>
+  </div></section>`;
+}
+
+function homePage(language, m, routes, theme) {
+  const t = locales[language];
+  const l = pageText[language];
+  const d = details[language];
+  const hero = theme?.hero ?? heroPhotos;
+  return `<section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-inner">
+        <div class="hero-message">
+          <p class="eyebrow hero-location">${escape(t.hero.eyebrow)}</p>
+          <h1 id="hero-title"><span class="hero-line">${escape(t.hero.title1)}</span> <em class="hero-line">${escape(t.hero.title2)}</em></h1>
+          <p class="hero-intro">${escape(t.hero.description)}</p>
+        </div>
+        ${renderBooking(language)}
+        ${link('#hotel', t.hero.discover, 'text-link', 'down')}
+      </div>
+      <div class="hero-media">
+        ${m.image(hero, {
+          alt: hero.alt[language], eager: true, className: 'hero-image',
+          sizes: theme?.heroSizes ?? '(min-width: 1000px) 54vw, (min-width: 701px) 48vw, 92vw',
+        })}
+        ${theme?.heroDetail ? m.image(theme.heroDetail, {
+          alt: theme.heroDetail.alt[language], className: 'hero-detail',
+        }) : ''}
+      </div>
+    </div>
+  </section>
+  <div class="visit"><div class="wrap visit-grid">
+    <a class="visit-item" href="${routes.location}">${icon('pin')}<span><strong>${escape(l.locationDetails)}</strong><small>${escape(hotel.address)}</small></span></a>
+    <a class="visit-item" href="${routes.location}">${icon('sea')}<span><strong>${escape(l.sea)}</strong><small>${escape(l.promenade)}</small></span></a>
+    <a class="visit-item" href="tel:${hotel.tel}">${icon('phone')}<span><strong>${escape(l.info)}</strong><small>${escape(hotel.phone)}</small></span></a>
+  </div></div>
+  <section id="hotel" class="section" aria-labelledby="hotel-title">
+    <div class="wrap split hotel-split">
+      <div class="section-copy" data-reveal>
+        <p class="eyebrow">${escape(t.hotel.eyebrow)}</p>
+        <h2 id="hotel-title">${escape(t.hotel.title)}</h2>
+        <p>${escape(t.hotel.description)}</p>
+        <p>${escape(t.hotel.detail)}</p>
+        <h3 class="fact-heading">${escape(l.services)}</h3>
+        ${list(d.services)}
+        ${link(reviews, l.reviews, 'text-link', 'external')}
+      </div>
+      ${photo(m, 'hotel', l.photos.hotel, 'heritage-photo')}
+    </div>
+  </section>
+  <section id="rooms" class="section rooms-section" aria-labelledby="rooms-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">${escape(t.rooms.eyebrow)}</p>
+          <h2 id="rooms-title">${escape(t.rooms.title)}</h2>
+        </div>
+        <div>
+          <p>${escape(t.rooms.description)}</p>
+          ${link(routes.rooms, t.rooms.link)}
+        </div>
+      </div>
+      <ul class="room-grid">
+        ${t.rooms.items.map((room, index) => `<li class="room" data-reveal>
+          ${roomPhoto(m, language, index, false)}
+          <div class="room-copy">
+            <h3>${escape(room.name)}</h3>
+            <p>${escape(room.description)}</p>
+            <a class="room-contact text-link" href="${routes.rooms}#${roomIds[index]}" aria-label="${escape(l.roomDetails + ' · ' + room.name)}">${escape(l.roomDetails)}${icon('arrow')}</a>
+          </div>
+        </li>`).join('')}
+      </ul>
+    </div>
+  </section>
+  <section id="dining" class="section dining-section" aria-labelledby="dining-title">
+    <div class="wrap split">
+      ${photo(m, 'dining', l.photos.dining)}
+      <div class="section-copy" data-reveal>
+        <p class="eyebrow">${escape(t.dining.eyebrow)}</p>
+        <h2 id="dining-title">${escape(t.dining.title)}</h2>
+        <p>${escape(t.dining.description)}</p>
+        ${link(routes.restaurant, l.diningDetails)}
+      </div>
+    </div>
+  </section>
+  <section id="location" class="section location-section" aria-labelledby="location-title">
+    <div class="wrap split">
+      <div class="section-copy" data-reveal>
+        <p class="eyebrow">${escape(t.location.eyebrow)}</p>
+        <h2 id="location-title">${escape(t.location.title)}</h2>
+        <p>${escape(t.location.description)}</p>
+        ${streetAddress(l)}
+        ${link(routes.location, l.locationDetails)}
+      </div>
+      ${photo(m, 'location', l.photos.location)}
+    </div>
+  </section>`;
+}
+
+function roomsPage(language, m) {
+  const t = locales[language];
+  const l = pageText[language];
+  const d = details[language];
+  return `${intro(l.seo.rooms, t.rooms.description, t.rooms.eyebrow)}
+  <div class="wrap dedicated-booking">
+    ${renderBooking(language)}
+    <p>${escape(l.roomBooking)}</p>
+  </div>
+  <nav class="wrap room-index" aria-label="${escape(t.rooms.eyebrow)}">
+    ${t.rooms.items.map((room, index) => `<a href="#${roomIds[index]}">${escape(room.name)}</a>`).join('')}
+  </nav>
+  <div class="wrap detail-rooms">
+    ${t.rooms.items.map((room, index) => `<article id="${roomIds[index]}" class="room-detail" data-reveal>
+      ${roomPhoto(m, language, index, true)}
+      <div class="section-copy">
+        <h2>${escape(room.name)}</h2>
+        <p>${escape(room.description)}</p>
+        ${list(d.roomFacts[index])}
+        ${link('#availability', t.booking.action, 'button')}
+      </div>
+    </article>`).join('')}
+  </div>
+  <section class="section detail-information"><div class="wrap information-grid">
+    <div>
+      <h2>${escape(l.roomAmenities)}</h2>
+      ${list(d.roomAmenities)}
+    </div>
+    <div id="faq">
+      <h2>${escape(l.faq)}</h2>
+      <div class="faq-list">
+        ${d.faq.map(({ question, answer }) => `<details>
+          <summary>${escape(question)}${icon('chevron')}</summary>
+          <p>${escape(answer)}</p>
+        </details>`).join('')}
+      </div>
+    </div>
+  </div></section>`;
+}
+
+function restaurantPage(language, m) {
+  const t = locales[language];
+  const l = pageText[language];
+  return `${intro(l.seo.restaurant, t.dining.description, t.dining.eyebrow)}
+  <section class="section dining-section page-feature"><div class="wrap split">
+    ${photo(m, 'dining', l.photos.dining)}
+    <div class="section-copy" data-reveal>
+      <h2>${escape(t.dining.title)}</h2>
+      ${list(details[language].dining)}
+      ${link('tel:' + hotel.tel, `${l.diningContact} · ${hotel.phone}`, 'button button-gold', 'phone')}
+    </div>
+  </div></section>`;
+}
+
+function locationPage(language, m) {
+  const t = locales[language];
+  const l = pageText[language];
+  const d = details[language];
+  return `${intro(l.locationDetails, t.location.description, t.location.eyebrow)}
+  <section class="section page-feature"><div class="wrap split">
+    <div class="section-copy" data-reveal>
+      <h2>${escape(t.location.title)}</h2>
+      ${streetAddress(l)}
+      ${link(hotel.directions, t.location.link, 'button', 'external')}
+      ${d.arrivals.map(({ label, description }) => `<div class="arrival">
+        <h3>${escape(label)}</h3>
+        <p>${escape(description)}</p>
+      </div>`).join('')}
+    </div>
+    <figure class="local-map">
+      <a href="${escape(hotel.directions)}" aria-label="${escape(t.location.link)}">${m.image({ file: 'sanremo-map.webp' }, { alt: l.mapAlt })}</a>
+      <figcaption>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></figcaption>
+    </figure>
+  </div></section>
+  <section class="section nearby-section"><div class="wrap">
+    <h2>${escape(l.nearby)}</h2>
+    <dl class="distances">
+      ${d.distances.map(({ label, distance }) => `<div><dt>${escape(label)}</dt><dd>${escape(distance)}</dd></div>`).join('')}
+    </dl>
+  </div></section>`;
+}
+
+function privacyPage(language) {
+  const { title, intro: copy, sections, officialUrl, officialLabel } = privacyTexts[language];
+  return `${intro(title, copy)}
+  <div class="wrap prose">
+    ${sections.map(({ heading, paragraphs }) => `<section>
+      <h2>${escape(heading)}</h2>
+      ${paragraphs.map(p => `<p>${escape(p)}</p>`).join('')}
+    </section>`).join('')}
+    ${link(officialUrl, officialLabel, 'text-link', 'external')}
+  </div>`;
+}
+
+function notFoundPage(language) {
+  const l = pageText[language];
+  return `${intro(l.notFound, l.notFoundText)}
+  <div class="wrap not-found-actions">${link(routeFor(language, 'home'), l.home, 'button')}</div>`;
+}
+
+function metadata(language, page) {
+  const t = locales[language];
+  const l = pageText[language];
+  const p = privacyTexts[language];
+  const titles = { ...l.seo, privacy: p.title, notFound: l.notFound };
+  const summaries = {
+    rooms: t.rooms.description, restaurant: t.dining.description, location: t.location.description,
+    privacy: p.intro, notFound: l.notFoundText,
+  };
+  return page === 'home' ? t.meta : {
+    title: `${titles[page]} | ${hotel.name}`,
+    description: summaries[page],
+  };
+}
+
+function hotelSchema(m, language) {
+  return {
     '@context': 'https://schema.org',
     '@type': 'Hotel',
-    '@id': site + '/#hotel',
-    name: 'Lolli Palace Hotel',
-    url: canonical,
-    image: site + '/images/hotel.webp',
-    description: t.meta.description,
+    '@id': hotel.site + '/#hotel',
+    name: hotel.name,
+    url: hotel.site + routeFor(language, 'home'),
+    description: locales[language].meta.description,
+    image: ['hotel.webp', 'dining.webp', ...roomPhotos.map(([cover]) => cover.file)]
+      .map(file => hotel.site + m.url('/images/' + file)),
     address: {
-      '@type': 'PostalAddress', streetAddress: address, addressLocality: 'Sanremo',
-      postalCode: '18038', addressRegion: 'Liguria', addressCountry: 'IT',
+      '@type': 'PostalAddress', streetAddress: hotel.address, addressLocality: hotel.city,
+      postalCode: hotel.postalCode, addressRegion: hotel.region, addressCountry: hotel.country,
     },
-    telephone: tel,
-    email,
+    telephone: hotel.tel,
+    email: hotel.email,
+    geo: hotel.geo && { '@type': 'GeoCoordinates', ...hotel.geo },
+    starRating: { '@type': 'Rating', ratingValue: hotel.rating },
+    checkinTime: hotel.checkinTime,
+    checkoutTime: hotel.checkoutTime,
+    sameAs: hotel.sameAs,
+    amenityFeature: hotel.amenities,
     availableLanguage: languages,
-  });
+  };
+}
+
+function render(language, page, m, { review = false, theme } = {}) {
+  const t = locales[language];
+  const l = pageText[language];
+  const localizedPath = (code, pane) => {
+    const route = routeFor(code, pane);
+    return theme ? proposalPath(theme, route) : route;
+  };
+  const r = Object.fromEntries(Object.keys(paths[language]).map(pane => [pane, localizedPath(language, pane)]));
+  const meta = metadata(language, page);
+  const canonical = !review && page !== 'notFound' && hotel.site + r[page];
+  const booking = (page === 'home' || page === 'rooms') ? '#availability' : bookingHref(language);
+  const hasGallery = page === 'home' || page === 'rooms';
+  const panes = { home: homePage, rooms: roomsPage, restaurant: restaurantPage, location: locationPage, privacy: privacyPage, notFound: notFoundPage };
+  const navigation = [
+    [r.home + '#hotel', t.nav.hotel, 'hotel'], [r.rooms, t.nav.rooms, 'rooms'],
+    [r.restaurant, t.nav.dining, 'restaurant'], [r.location, t.nav.location, 'location'],
+  ].map(([href, label, key]) => `<a href="${href}"${page === key ? ' aria-current="page"' : ''}>${escape(label)}</a>`).join('');
+  const languageMenu = `<details class="language" data-disclosure>
+    <summary aria-label="${language.toUpperCase()} · ${escape(t.ui.language)}: ${t.languageName}">${language.toUpperCase()}${icon('chevron')}</summary>
+    <ul>${languages.map(code => `<li><a href="${localizedPath(code, page === 'notFound' ? 'home' : page)}" hreflang="${code}" lang="${code}"${code === language ? ' aria-current="page"' : ''}>${locales[code].languageName}</a></li>`).join('')}</ul>
+  </details>`;
+  const comparisons = theme && proposals.map(proposal => ({
+    name: proposal.name,
+    href: proposalPath(proposal, routeFor(language, page)),
+    current: proposal.key === theme.key,
+  }));
+  const social = hotel.site + m.url('/social.jpg');
+  const socialAlt = escape(heroPhotos.alt[language]);
+  const font = language === 'ru' ? '/fonts/cormorant-normal-cyrillic.woff2' : '/fonts/cormorant-normal.woff2';
 
   return `<!doctype html>
-<html lang="${language}" data-type="place" data-motion>
+<html lang="${language}"${theme ? ` data-theme="${theme.key}"` : ''}>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escape(t.meta.title)}</title>
-  <meta name="description" content="${escape(t.meta.description)}">
-  <meta name="theme-color" content="#f8f6ef">
-  <meta name="page-type" content="place">
-  <meta name="page-kind" content="place">
-  <meta name="site-kind" content="other">
-  <link rel="canonical" href="${canonical}">
-  ${languages.map(code => `<link rel="alternate" hreflang="${code}" href="${site + pathFor(code)}">`).join('\n  ')}
-  <link rel="alternate" hreflang="x-default" href="${site}/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${escape(theme ? `${theme.name} · ${meta.title}` : meta.title)}</title>
+  <meta name="description" content="${escape(meta.description)}">
+  <meta name="theme-color" content="${theme?.palette[2] ?? '#f8f6ef'}">
+  ${canonical ? `<link rel="canonical" href="${canonical}">
+  ${languages.map(code => `<link rel="alternate" hreflang="${code}" href="${hotel.site + routeFor(code, page)}">`).join('\n  ')}
+  <link rel="alternate" hreflang="x-default" href="${hotel.site + routeFor('it', page)}">` : `<meta name="robots" content="${review ? 'noindex, nofollow' : 'noindex'}">`}
   <meta property="og:type" content="website">
-  <meta property="og:title" content="${escape(t.meta.title)}">
-  <meta property="og:description" content="${escape(t.meta.description)}">
-  <meta property="og:url" content="${canonical}">
-  <meta property="og:site_name" content="Lolli Palace Hotel">
-  <meta property="og:image" content="${site}/images/hero-1280.webp">
-  <meta property="og:image:alt" content="${escape(l.photos.hero)}">
-  <link rel="icon" href="/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <script type="application/ld+json">${structured}</script>
-  <script src="/site.js" defer></script>
+  <meta property="og:title" content="${escape(meta.title)}">
+  <meta property="og:description" content="${escape(meta.description)}">
+  ${canonical ? `<meta property="og:url" content="${canonical}">` : ''}
+  <meta property="og:site_name" content="${hotel.name}">
+  <meta property="og:locale" content="${ogLocales[language]}">
+  ${languages.filter(code => code !== language).map(code => `<meta property="og:locale:alternate" content="${ogLocales[code]}">`).join('\n  ')}
+  <meta property="og:image" content="${social}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${socialAlt}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${social}">
+  <meta name="twitter:image:alt" content="${socialAlt}">
+  <link rel="icon" href="${m.url('/mark.svg')}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="${m.url('/apple-touch-icon.png')}">
+  <link rel="manifest" href="${m.url('/site.webmanifest')}">
+  <link rel="preload" href="${m.url(font)}" as="font" type="font/woff2" crossorigin>
+  ${language === 'ru' ? '' : `<link rel="preload" href="${m.url('/fonts/dm-sans-regular.woff2')}" as="font" type="font/woff2" crossorigin>`}
+  <link rel="stylesheet" href="${m.url('/styles.css')}">
+  <link rel="stylesheet" href="${m.url('/booking.css')}">
+  ${theme ? `<link rel="stylesheet" href="${m.url(`/themes/${theme.key}.css`)}">
+  <link rel="stylesheet" href="${m.url('/themes/review.css')}">` : ''}
+  ${page === 'home' && !review ? `<script type="application/ld+json">${JSON.stringify(hotelSchema(m, language)).replaceAll('<', '\\u003c')}</script>` : ''}
+  <script src="${m.url('/site.js')}" defer></script>
+  ${hasGallery ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}
 </head>
 <body>
   <a class="skip" href="#main">${escape(t.ui.skip)}</a>
+  ${theme ? renderReviewBar(theme, comparisons, language) : ''}
   <header class="site-header">
     <div class="wrap header-inner">
-      ${wordmark(home)}
-      <nav class="desktop-nav" aria-label="${escape(t.ui.menu)}">${sections}</nav>
+      ${wordmark(r.home)}
+      <nav class="desktop-nav" aria-label="${escape(t.ui.menu)}">${navigation}</nav>
       <div class="header-actions">
         ${languageMenu}
-        ${link(booking, t.book, 'button header-book', 'external')}
+        ${link(booking, t.booking.action, 'button header-book', page === 'home' || page === 'rooms' ? 'down' : 'arrow')}
         <details class="mobile-menu" data-disclosure>
           <summary aria-label="${escape(t.ui.menu)}">${icon('menu')}${icon('close')}</summary>
-          <nav aria-label="${escape(t.ui.menu)}">${sections}${link('#contact', t.footer.contact, 'text-link')}${link(booking, t.booking.action, 'button', 'external')}</nav>
+          <nav aria-label="${escape(t.ui.menu)}">${navigation}${link(r.home + '#contact', t.footer.contact)}</nav>
         </details>
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title" data-enter>
-      <div class="wrap hero-grid">
-        <div class="hero-inner">
-          <p class="eyebrow hero-location">${escape(t.hero.eyebrow)}</p>
-          <h1 id="hero-title"><span class="hero-line">${escape(t.hero.title1)}</span> <em class="hero-line">${escape(t.hero.title2)}</em></h1>
-          <p class="hero-intro">${escape(t.hero.description)}</p>
-          <div class="hero-actions">
-            ${link(booking, t.booking.action, 'button button-accent', 'external')}
-            ${link('#hotel', t.hero.discover, 'text-link', 'down')}
-          </div>
-        </div>
-        <div class="hero-media">
-          <img class="hero-image" src="/images/hero-1280.webp" srcset="/images/hero-768.webp 768w, /images/hero-1280.webp 1280w, /images/hero-1536.webp 1536w" sizes="(min-width: 1000px) 54vw, (min-width: 701px) 48vw, 92vw" width="1536" height="1024" fetchpriority="high" alt="${escape(l.photos.hero)}">
-        </div>
-      </div>
-    </section>
-    <div class="visit">
-      <div class="wrap visit-grid">
-        <a class="visit-item" href="#location">${icon('pin')}<span><strong>${escape(l.location)}</strong><small>${address}</small></span></a>
-        <a class="visit-item" href="#location">${icon('sea')}<span><strong>${escape(l.sea)}</strong><small>${escape(l.promenade)}</small></span></a>
-        <a class="visit-item" href="#contact">${icon('phone')}<span><strong>${escape(l.info)}</strong><small>${phone}</small></span></a>
-      </div>
-    </div>
-    <section id="hotel" class="section" aria-labelledby="hotel-title">
-      <div class="wrap split hotel-split">
-        <div class="section-copy" data-reveal>
-          <p class="eyebrow">${escape(t.hotel.eyebrow)}</p>
-          <h2 id="hotel-title">${escape(t.hotel.title)}</h2>
-          <p>${escape(t.hotel.description)}</p>
-          <p>${escape(t.hotel.detail)}</p>
-          ${link('#rooms', t.rooms.link)}
-        </div>
-        ${photo('hotel', l.photos.hotel, 'heritage-photo')}
-      </div>
-    </section>
-    <section id="rooms" class="section rooms-section" aria-labelledby="rooms-title">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">${escape(t.rooms.eyebrow)}</p>
-            <h2 id="rooms-title">${escape(t.rooms.title)}</h2>
-          </div>
-          <p>${escape(t.rooms.description)}</p>
-        </div>
-        <ul class="room-grid">
-          ${t.rooms.items.map((room, index) => `<li class="room" data-reveal>
-            ${photo(roomPhotos[index], room.name, 'room-photo', l.gallery.open)}
-            <div class="room-copy">
-              <h3>${escape(room.name)}</h3>
-              <p>${escape(room.description)}</p>
-              <a class="room-contact text-link" href="${mail(room.name + ' · Lolli Palace Hotel')}" aria-label="${escape(l.roomAction + ' — ' + room.name)}">${escape(l.roomAction)}${icon('external')}</a>
-            </div>
-          </li>`).join('')}
-        </ul>
-      </div>
-    </section>
-    <section id="dining" class="section dining-section" aria-labelledby="dining-title">
-      <div class="wrap split">
-        ${photo('dining', l.photos.dining)}
-        <div class="section-copy" data-reveal>
-          <p class="eyebrow">${escape(t.dining.eyebrow)}</p>
-          <h2 id="dining-title">${escape(t.dining.title)}</h2>
-          <p>${escape(t.dining.description)}</p>
-          ${link(mail(t.dining.eyebrow), l.dining, 'text-link', 'external')}
-        </div>
-      </div>
-    </section>
-    <section id="location" class="section location-section" aria-labelledby="location-title">
-      <div class="wrap split">
-        <div class="section-copy" data-reveal>
-          <p class="eyebrow">${escape(t.location.eyebrow)}</p>
-          <h2 id="location-title">${escape(t.location.title)}</h2>
-          <p>${escape(t.location.description)}</p>
-          <address>${address}<br>${escape(l.city)}</address>
-          ${link(directions, t.location.link, 'text-link', 'external')}
-        </div>
-        ${photo('location', l.photos.location)}
-      </div>
-    </section>
-  </main>
+  <main id="main" tabindex="-1">${panes[page](language, m, r, theme)}</main>
   <footer id="contact" class="site-footer">
     <div class="wrap">
       <div class="footer-top">
         <div>
-          ${wordmark(home)}
+          ${wordmark(r.home)}
           <p>${escape(t.footer.tagline)}</p>
         </div>
         <div>
           <h2>${escape(t.footer.contact)}</h2>
-          <address>${address}<br>${escape(l.city)}</address>
-          <a href="tel:${tel}">${phone}</a>
-          <a href="mailto:${email}">${email}</a>
+          ${streetAddress(l)}
+          <a href="tel:${hotel.tel}">${escape(hotel.phone)}</a>
+          <a href="mailto:${hotel.email}">${escape(hotel.email)}</a>
         </div>
         <div class="footer-reservation">
-          <h2>${escape(l.reservation)}</h2>
-          ${link(booking, t.booking.action, 'button button-gold', 'external')}
+          ${link(booking, t.booking.action, 'button button-gold')}
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© Lolli Palace Hotel</p>
-        <details class="privacy">
-          <summary>${escape(t.footer.privacy)}</summary>
-          <p>${escape(t.ui.privacyText)}</p>
-        </details>
+        <p>© ${hotel.name} · ${escape(hotel.legalName)} · P. IVA ${hotel.vat} · CIN ${hotel.cin}</p>
+        <a href="${r.privacy}">${escape(t.footer.privacy)}</a>
       </div>
     </div>
   </footer>
-  <dialog class="gallery-dialog" id="room-gallery" aria-labelledby="gallery-title">
-    <div class="gallery-toolbar">
-      <h2 id="gallery-title" aria-live="polite">${escape(t.rooms.eyebrow)}</h2>
-      <form method="dialog">
-        <button type="submit" class="gallery-control" aria-label="${escape(l.gallery.close)}" autofocus>${icon('close')}</button>
-      </form>
-    </div>
-    <img class="gallery-image" data-gallery-image src="/images/room-front.webp" width="756" height="504" alt="" loading="lazy">
-    <div class="gallery-controls">
-      <button type="button" class="gallery-control" data-gallery-previous aria-label="${escape(l.gallery.previous)}">${icon('left')}</button>
-      <span class="gallery-position" data-gallery-position aria-hidden="true"></span>
-      <button type="button" class="gallery-control" data-gallery-next aria-label="${escape(l.gallery.next)}">${icon('arrow')}</button>
-    </div>
-  </dialog>
+  ${renderMobileBooking(language, booking)}
+  ${hasGallery ? galleryMarkup(m, language) : ''}
 </body>
 </html>`;
 }
 
-export async function build() {
-  await mkdir(output, { recursive: true });
-  await cp(new URL('../public/', import.meta.url), output, { recursive: true });
-  await Promise.all(Object.entries(locales).map(async ([language, t]) => {
-    const directory = output + pathFor(language).slice(1);
-    await mkdir(directory, { recursive: true });
-    await writeFile(directory + 'index.html', render(language, t));
+function sitemap() {
+  const entries = languages.flatMap(language => Object.keys(paths[language]).map(page => {
+    const alternate = languages.map(code => `<xhtml:link rel="alternate" hreflang="${code}" href="${hotel.site + routeFor(code, page)}"/>`).join('');
+    return `  <url><loc>${hotel.site + routeFor(language, page)}</loc><lastmod>${lastModified}</lastmod>${alternate}<xhtml:link rel="alternate" hreflang="x-default" href="${hotel.site + routeFor('it', page)}"/></url>`;
   }));
-  const urls = languages.map(code => `<url><loc>${site + pathFor(code)}</loc></url>`).join('\n');
-  await writeFile(output + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-  await writeFile(output + 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
+</urlset>
+`;
+}
+
+export async function build({ review = false } = {}) {
+  const directory = review ? reviewOutput : output;
+  await mkdir(directory, { recursive: true });
+  const assets = await prepareAssets(new URL('../public/', import.meta.url), directory, { review });
+  const m = media(assets);
+  const documents = new Map();
+  for (const language of languages) {
+    for (const [page, route] of Object.entries(paths[language])) {
+      documents.set(route, render(language, page, m, { review }));
+      if (review) {
+        for (const theme of proposals) {
+          documents.set(proposalPath(theme, route), render(language, page, m, { review, theme }));
+        }
+      }
+    }
+    documents.set(routeFor(language, 'home') + '404.html', render(language, 'notFound', m, { review }));
+  }
+  if (review) documents.set('/proposte/', renderReview(m, proposals));
+  await validateSite(documents, new Set(Object.values(assets.urls)), hotel.site);
+  await Promise.all([...documents].map(async ([route, html]) => {
+    const filename = join(directory, route, route.endsWith('/') ? 'index.html' : '');
+    await mkdir(dirname(filename), { recursive: true });
+    await writeFile(filename, html);
+  }));
+  if (review) {
+    await writeFile(join(directory, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  } else {
+    await writeFile(join(directory, 'sitemap.xml'), sitemap());
+    await writeFile(join(directory, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${hotel.site}/sitemap.xml\n`);
+  }
+  return documents.size;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  await build();
-  console.log(`Generated ${languages.length} localized pages in dist/`);
+  const review = process.argv.includes('--review');
+  const pages = await build({ review });
+  console.log(`Generated and validated ${pages} documents in ${review ? 'dist-review/' : 'dist/'}`);
 }

@@ -3,49 +3,33 @@
 Sito statico in italiano, inglese, francese e russo. Richiede Node.js 22 o successivo.
 
 ```sh
+npm ci
 npm run dev
 npm run build
 ```
 
-Il server di sviluppo ricompila i file al salvataggio e ascolta sulla porta 3000. La build genera `dist/`, con le quattro home, i metadati localizzati, la sitemap e gli asset. `npm start` compila e serve la stessa build. La porta si può impostare con `PORT`.
+`npm run dev` ricompila al salvataggio e ascolta sulla porta 3000. `npm start` compila e serve il sito, con porta impostabile tramite `PORT`. La build in `dist/` comprende le pagine dedicate a camere, ristorante, arrivo e privacy, le 404 localizzate, la sitemap e gli asset. Il controllo incluso segnala HTML malformato, ID duplicati e link interni mancanti.
 
-- `src/content.mjs` contiene i testi delle quattro lingue.
-- `src/build.mjs` genera le pagine e i metadati.
-- `public/images/` contiene le fotografie del sito ufficiale, ritagliate e ottimizzate in WebP.
-- Le richieste informazioni aprono il programma di posta o il telefono. La selezione di date e ospiti avviene su Ericsoft.
+## Proposte grafiche
 
-## Fonti delle fotografie
+`npm run review` avvia il sito di confronto. Apri il percorso `/proposte/` e usa la barra in cima per confrontare la stessa pagina tra **Riviera Blu**, **Palazzo Liberty** e **Brezza**. Ogni proposta conserva le quattro lingue, la galleria e il collegamento a Ericsoft.
 
-| Asset | Originale su lollihotel.it |
-| --- | --- |
-| `hero-*.webp` | [Solarium](https://www.lollihotel.it/wp-content/uploads/2016/05/solarium-inizio.jpg) |
-| `hotel.webp` | [Facciata](https://www.lollihotel.it/wp-content/uploads/2016/07/lolli-hotel-sanremo-facciata-esterni-passeggiata-3.jpg) |
-| `dining.webp` | [Ristorante Liberty](https://www.lollihotel.it/wp-content/uploads/2016/04/sala-spazi-ristorante-liberti-lolli-hotel-sanremo-1.jpg) |
-| `location.webp` | [Passeggiata Imperatrice](https://www.lollihotel.it/wp-content/uploads/2016/07/lolli-hotel-sanremo-facciata-esterni-passeggiata-2.jpg) |
-| `room-front*.webp` | [Superior vista mare frontale](https://www.lollihotel.it/wp-content/uploads/2026/04/Lolly-131-scaled.jpg) |
-| `room-partial.webp` | [Superior vista mare parziale](https://www.lollihotel.it/wp-content/uploads/2026/04/Lolly-120-scaled.jpg) |
-| `room-side.webp` | [Vista mare laterale](https://www.lollihotel.it/wp-content/uploads/2026/04/Lolly-70-scaled.jpg) |
-| `room-economy.webp` | [Economy](https://www.lollihotel.it/wp-content/uploads/2026/04/ECO-Lolly-2-scaled.jpg) |
-| `room-family.webp` | [Suite Familiare Chiesa Russa](https://www.lollihotel.it/wp-content/uploads/2021/04/room_full_139579_25_28_394106311df18f75d11b3df28670f29c.jpg) |
+`npm run build:review` genera `dist-review/` con le proposte e la pagina di confronto. L’anteprima è marcata `noindex` e rimane separata da `dist/`, che usa il tema di partenza.
 
-## Verifica Ericsoft
+- `src/content.mjs`, `src/hotel.mjs` e `src/privacy.mjs` contengono i testi localizzati, i dati dell’hotel e l’informativa.
+- `src/room-photos.mjs` associa le foto ufficiali alle camere, con testi alternativi in quattro lingue. La facciata in testata proviene dall’[originale del sito ufficiale](https://www.lollihotel.it/wp-content/uploads/2016/07/facciata-lolli-hotel-sanremo.jpg). Le gallerie delle camere provengono dalle schede ufficiali elencate in `src/hotel.mjs`. La mappa usa dati [OpenStreetMap](https://www.openstreetmap.org/copyright).
+- Le proposte usano la facciata, le camere e la [foto ufficiale del solarium](https://www.lollihotel.it/wp-content/uploads/2016/05/solarium-inizio.jpg). Le palette e le animazioni risiedono in `public/themes/`.
+- `src/assets.mjs` legge le dimensioni intrinseche delle immagini, genera JPG social e icone, produce asset con hash e minifica CSS e JavaScript.
+- `src/routes.mjs` mappa i percorsi WordPress verificati alle corrispondenti pagine localizzate. `src/serve.mjs` applica questi redirect, le risposte 404, la compressione, la CSP e la cache immutabile per gli asset con hash.
 
-L’8 dicembre 2026 le quattro lingue hanno mostrato le stesse tre offerte per il soggiorno del 28–29 dicembre 2026, una camera e due adulti. Le interfacce francese e russa mostrano ancora alcune stringhe in altre lingue. La prova si è fermata ai risultati di ricerca.
+## Disponibilità e contatti
 
-## Design e movimento
+Il widget Ericsoft passa date, lingua e numero di adulti da uno a cinque. Per gruppi, bambini o più camere rimanda alla ricerca completa. Le categorie si scelgono su Ericsoft. Per il ristorante si può chiamare direttamente la struttura. Il sito rende visibili i contatti e collega le recensioni su Google Maps.
 
-DoubleN Graphic Design & Social Studio ha guidato la composizione editoriale. DoubleN Project Manager ha coordinato implementazione e verifica. La testata affianca testo e fotografia su desktop e dà priorità alla disponibilità su mobile. La galleria usa le foto ufficiali delle cinque tipologie di camera.
-
-| Interazione | Movimento | Con movimento ridotto |
-| --- | --- | --- |
-| Apertura della testata | Ingresso del titolo e lieve assestamento della foto | Testo e foto visibili direttamente |
-| Sezioni | Ingresso una sola volta al primo passaggio in vista | Contenuto statico |
-| Galleria | Apertura del dialogo e transizione breve al cambio foto | Dialogo e cambio foto immediati |
-
-La galleria supporta pulsanti, frecce da tastiera ed Escape e restituisce il focus al controllo di apertura. Foto, testi e link Ericsoft sono accessibili anche con JavaScript disattivato. La build è pronta per revisione dopo i controlli in Chromium delle quattro lingue da 320 a 1440 px.
+La prova dell’8 dicembre 2026 per una camera e due adulti dal 28 al 29 dicembre ha mostrato le stesse tre offerte in tutte e quattro le lingue. La prova si è fermata ai risultati di ricerca.
 
 ## Prima della pubblicazione
 
-Verificare con la reception i dati delle camere e dei servizi, quindi aggiungere i dati societari e l’informativa approvati.
+Verificare con la struttura i dati commerciali che richiedono conferma, tra cui prezzi da pubblicare, configurazioni dei letti, check-in e check-out, condizioni per gli animali e orari stagionali. L’informativa inclusa descrive il sito statico e i servizi collegati. La struttura deve confermare fornitore di hosting, conservazione dei registri, trattamento tramite Ericsoft e l’eventuale contatto DPO.
 
-Definire i redirect dalle pagine del sito attuale dopo aver verificato le destinazioni per lingua. I due audit forniti sono la fonte per i testi e per il collegamento al motore di prenotazione.
+Per usare un hosting statico, riprodurre le regole di redirect, CSP, cache e 404 del server Node. Aggiornare `lastModified` in `src/build.mjs` quando cambia il contenuto indicizzato.
