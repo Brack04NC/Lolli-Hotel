@@ -6,7 +6,7 @@ function elements(root) {
   return [root, ...[...(root.childNodes ?? []), ...(root.content ? [root.content] : [])].flatMap(elements)];
 }
 
-export async function validateSite(documents, assets, origin) {
+export async function validateSite(documents, assets, origin, { indexedPages, review }) {
   const failures = [];
   const pages = new Map();
 
@@ -26,6 +26,24 @@ export async function validateSite(documents, assets, origin) {
       if (tagName === 'img' && !Object.hasOwn(attr, 'alt')) failures.push(`${path} image without alt`);
     }
     if (tags.filter(tag => tag.tagName === 'h1').length !== 1) failures.push(`${path} must have one h1`);
+    const canonicals = tags.filter(({ tagName, attr }) => tagName === 'link' && attr.rel === 'canonical');
+    const alternates = tags.filter(({ tagName, attr }) => tagName === 'link' && attr.rel === 'alternate' && attr.hreflang);
+    const robots = tags.filter(({ tagName, attr }) => tagName === 'meta' && attr.name === 'robots');
+    const expected = indexedPages.get(path);
+    if (expected) {
+      if (canonicals.length !== 1 || canonicals[0].attr.href !== origin + path || robots.length) {
+        failures.push(`${path} has inconsistent indexing directives`);
+      }
+      if (alternates.length !== expected.length || expected.some(([lang, url]) =>
+        !alternates.some(({ attr }) => attr.hreflang === lang && attr.href === url))) {
+        failures.push(`${path} HTML language alternates do not match the sitemap`);
+      }
+    } else {
+      const expectedRobots = review ? /^noindex,\s*nofollow$/ : /^noindex$/;
+      if (canonicals.length || alternates.length || robots.length !== 1 || !expectedRobots.test(robots[0].attr.content)) {
+        failures.push(`${path} must stay outside the index`);
+      }
+    }
     pages.set(path, { tags, ids });
   }
 

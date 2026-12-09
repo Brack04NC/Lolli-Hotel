@@ -1,5 +1,6 @@
 dist/
 dist-review/
+dist-themes/
 dist-pages/
 .wrangler/
 node_modules/

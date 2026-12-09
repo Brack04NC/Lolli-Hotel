@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { apacheRedirects } from './apache-redirects.mjs';
 import { prepareAssets } from './assets.mjs';
 import { bookingHref, renderBooking } from './booking.mjs';
 import { validateSite } from './check-build.mjs';
@@ -24,7 +25,6 @@ export const reviewOutput = fileURLToPath(new URL('../dist-review/', import.meta
 const languages = Object.keys(locales);
 const roomIds = ['room-front', 'room-partial', 'room-side', 'room-economy', 'room-family'];
 const ogLocales = { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', ru: 'ru_RU' };
-const lastModified = '2026-12-09';
 const reviews = 'https://www.google.com/maps/search/?api=1&query=Lolli+Palace+Hotel%2C+Largo+Nuvoloni+1%2C+Sanremo';
 const experienceDirectory = ['breakfast', 'solarium', 'family', 'offers'];
 const relatedExperiences = {
@@ -654,22 +654,29 @@ function hotelSchema(m, language) {
     checkoutTime: hotel.checkoutTime,
     sameAs: hotel.sameAs,
     amenityFeature: hotel.amenities,
-    availableLanguage: languages,
   };
 }
 
-function render(language, page, m, { reviewThemes = [], proposal } = {}) {
+function languageAlternates(page) {
+  const url = code => hotel.site + routeFor(code, page);
+  return [...languages.map(code => [code, url(code)]), ['x-default', url('it')]];
+}
+
+function isIndexable(page) {
+  return page !== 'notFound' && !noIndexPages.has(page);
+}
+
+function render(language, page, m, { review = false, reviewThemes = [], proposal } = {}) {
   const t = locales[language];
   const l = pageText[language];
-  const review = Boolean(proposal);
   const theme = proposal?.key === baselineProposal.key ? undefined : proposal;
   const localizedPath = (code, pane) => {
     const route = routeFor(code, pane);
-    return theme ? proposalPath(theme, route) : route;
+    return review ? proposalPath(proposal, route) : route;
   };
   const r = Object.fromEntries(Object.keys(paths[language]).map(pane => [pane, localizedPath(language, pane)]));
   const meta = metadata(language, page);
-  const canonical = !review && page !== 'notFound' && !noIndexPages.has(page) && hotel.site + r[page];
+  const canonical = !review && isIndexable(page) && hotel.site + r[page];
   const hasBookingForm = ['home', 'rooms', 'offers', 'contact'].includes(page);
   const booking = hasBookingForm ? '#availability' : bookingHref(language);
   const isExperience = Object.hasOwn(experiencePhotos, page);
@@ -702,12 +709,11 @@ function render(language, page, m, { reviewThemes = [], proposal } = {}) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>${escape(theme ? `${theme.name} · ${meta.title}` : meta.title)}</title>
+  <title>${escape(review && theme ? `${theme.name} · ${meta.title}` : meta.title)}</title>
   <meta name="description" content="${escape(meta.description)}">
   <meta name="theme-color" content="${theme?.palette[2] ?? '#f8f6ef'}">
   ${canonical ? `<link rel="canonical" href="${canonical}">
-  ${languages.map(code => `<link rel="alternate" hreflang="${code}" href="${hotel.site + routeFor(code, page)}">`).join('\n  ')}
-  <link rel="alternate" hreflang="x-default" href="${hotel.site + routeFor('it', page)}">` : `<meta name="robots" content="${review ? 'noindex, nofollow' : 'noindex'}">`}
+  ${languageAlternates(page).map(([code, url]) => `<link rel="alternate" hreflang="${code}" href="${url}">`).join('\n  ')}` : `<meta name="robots" content="${review ? 'noindex, nofollow' : 'noindex'}">`}
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escape(meta.title)}">
   <meta property="og:description" content="${escape(meta.description)}">
@@ -794,11 +800,15 @@ function render(language, page, m, { reviewThemes = [], proposal } = {}) {
 </html>`;
 }
 
-function sitemap() {
-  const entries = languages.flatMap(language => Object.keys(paths[language]).filter(page => !noIndexPages.has(page)).map(page => {
-    const alternate = languages.map(code => `<xhtml:link rel="alternate" hreflang="${code}" href="${hotel.site + routeFor(code, page)}"/>`).join('');
-    return `  <url><loc>${hotel.site + routeFor(language, page)}</loc><lastmod>${lastModified}</lastmod>${alternate}<xhtml:link rel="alternate" hreflang="x-default" href="${hotel.site + routeFor('it', page)}"/></url>`;
-  }));
+function sitemap(indexedPages) {
+  const entries = [...indexedPages].map(([route, alternates]) => {
+    const alternate = alternates
+      .map(([code, url]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${escape(url)}"/>`).join('\n');
+    return `  <url>
+    <loc>${escape(hotel.site + route)}</loc>
+${alternate}
+  </url>`;
+  });
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries.join('\n')}
@@ -806,9 +816,24 @@ ${entries.join('\n')}
 `;
 }
 
-export async function build({ review = false, directory = review ? reviewOutput : output } = {}) {
+function productionTheme(key) {
+  const theme = [baselineProposal, ...proposals, droneProposal].find(proposal => proposal.key === key);
+  if (!theme) throw new Error(`Unknown theme "${key}". Choose base, riviera, liberty, brezza or drone.`);
+  return theme;
+}
+
+function buildDirectory(review, themeKey) {
+  if (review) return reviewOutput;
+  return themeKey === baselineProposal.key ? output : join(output, '../dist-themes', themeKey);
+}
+
+export async function build({ review = false, themeKey = baselineProposal.key, directory } = {}) {
+  const selected = productionTheme(themeKey);
+  if (review && selected !== baselineProposal) throw new Error('Review builds always include all themes.');
+  const theme = selected === baselineProposal ? undefined : selected;
+  directory ??= buildDirectory(review, themeKey);
   await mkdir(directory, { recursive: true });
-  const assets = await prepareAssets(new URL('../public/', import.meta.url), directory, { review });
+  const assets = await prepareAssets(new URL('../public/', import.meta.url), directory, { review, theme });
   const m = media(assets);
   const reviewThemes = review ? [
     ...proposals,
@@ -816,21 +841,23 @@ export async function build({ review = false, directory = review ? reviewOutput 
     baselineProposal,
   ] : [];
   const documents = new Map();
+  const indexedPages = new Map();
   for (const language of languages) {
     for (const [page, route] of Object.entries(paths[language])) {
       if (review) {
         for (const proposal of reviewThemes) {
-          documents.set(proposalPath(proposal, route), render(language, page, m, { reviewThemes, proposal }));
+          documents.set(proposalPath(proposal, route), render(language, page, m, { review, reviewThemes, proposal }));
         }
       } else {
-        documents.set(route, render(language, page, m));
+        documents.set(route, render(language, page, m, { proposal: theme }));
+        if (isIndexable(page)) indexedPages.set(route, languageAlternates(page));
       }
     }
     documents.set(routeFor(language, 'home') + '404.html', render(language, 'notFound', m,
-      review ? { reviewThemes, proposal: baselineProposal } : undefined));
+      review ? { review, reviewThemes, proposal: baselineProposal } : { proposal: theme }));
   }
   if (review) documents.set('/proposte/', renderReview(m, reviewThemes));
-  await validateSite(documents, new Set(Object.values(assets.urls)), review ? 'http://localhost' : hotel.site);
+  await validateSite(documents, new Set(Object.values(assets.urls)), review ? 'http://localhost' : hotel.site, { indexedPages, review });
   await Promise.all([...documents].map(async ([route, html]) => {
     const filename = join(directory, route, route.endsWith('/') ? 'index.html' : '');
     await mkdir(dirname(filename), { recursive: true });
@@ -839,14 +866,18 @@ export async function build({ review = false, directory = review ? reviewOutput 
   if (review) {
     await writeFile(join(directory, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   } else {
-    await writeFile(join(directory, 'sitemap.xml'), sitemap());
-    await writeFile(join(directory, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${hotel.site}/sitemap.xml\n`);
+    await Promise.all([
+      writeFile(join(directory, 'sitemap.xml'), sitemap(indexedPages)),
+      writeFile(join(directory, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${hotel.site}/sitemap.xml\n`),
+      writeFile(join(directory, '.htaccess'), apacheRedirects()),
+    ]);
   }
   return documents.size;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const review = process.argv.includes('--review');
-  const pages = await build({ review });
-  console.log(`Generated and validated ${pages} documents in ${review ? 'dist-review/' : 'dist/'}`);
+  const themeKey = process.argv.find(arg => arg.startsWith('--theme='))?.slice('--theme='.length);
+  const pages = await build({ review, themeKey });
+  console.log(`Generated and validated ${pages} documents in ${buildDirectory(review, themeKey ?? baselineProposal.key)}`);
 }

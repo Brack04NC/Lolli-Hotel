@@ -49,4 +49,16 @@ La prova dell’8 dicembre 2026 per una camera e due adulti dal 28 al 29 dicembr
 
 Verificare con la struttura i dati commerciali che richiedono conferma, tra cui prezzi da pubblicare, configurazioni dei letti, check-in e check-out, condizioni per gli animali e orari stagionali. L’informativa inclusa descrive il sito statico e i servizi collegati. La struttura deve confermare fornitore di hosting, conservazione dei registri, trattamento tramite Ericsoft e l’eventuale contatto DPO.
 
-Per usare un hosting statico, riprodurre le regole di redirect, CSP, cache e 404 del server Node. Aggiornare `lastModified` in `src/build.mjs` quando cambia il contenuto indicizzato.
+## Build per il dominio ufficiale
+
+Per generare il solo tema scelto, con le pagine alle radici delle quattro lingue:
+
+```sh
+npm run build -- --theme=liberty
+```
+
+I temi disponibili sono `base`, `riviera`, `liberty`, `brezza` e `drone`. La versione di partenza si trova in `dist/`. Gli altri temi vengono generati in `dist-themes/<tema>/`. Ogni build comprende 35 pagine per lingua. `sitemap.xml` elenca 100 URL canonici su `www.lollihotel.it`, con i riferimenti alle traduzioni e `x-default` in italiano. Le tre pagine per gli ospiti e le sette offerte storiche restano disponibili con `noindex`.
+
+Pubblicare i file del tema scelto nella document root del dominio ufficiale. Su Apache 2.4, la build include un file nascosto `.htaccess` con i redirect 301 dai percorsi WordPress e le 404 localizzate. Le regole preservano la lingua richiesta e i parametri di campagna. Verificare che siano attivi `mod_rewrite` e `AllowOverride FileInfo Indexes` e collaudare la configurazione sul piano Host.it prima del passaggio. Configurare anche CSP e cache secondo le impostazioni del nuovo hosting.
+
+Dopo il cambio dominio, verificare che `robots.txt` dichiari la nuova `sitemap.xml`, controllare canonical e redirect su HTTPS e inviare la sitemap dalla proprietà autorizzata in Search Console.

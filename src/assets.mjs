@@ -56,12 +56,22 @@ function rewriteAssetUrls(css, urls) {
   });
 }
 
-export async function prepareAssets(publicDir, outDir, { review = false } = {}) {
+export async function prepareAssets(publicDir, outDir, { review = false, theme } = {}) {
   const source = publicDir instanceof URL ? fileURLToPath(publicDir) : publicDir;
   const output = outDir instanceof URL ? fileURLToPath(outDir) : outDir;
   const urls = {};
   const photos = {};
-  const files = (await publicFiles(source)).filter(path => review || !path.startsWith('/themes/')).sort();
+  const themedFiles = new Set(theme ? [
+    '/themes/availability.css',
+    theme.film?.stylesheet ?? `/themes/${theme.key}.css`,
+    theme.film?.file,
+    theme.film?.script,
+    theme.hero.file,
+    ...(theme.hero.sources ?? []).map(({ file }) => file),
+  ] : []);
+  const files = (await publicFiles(source))
+    .filter(path => review || !path.startsWith('/themes/') || themedFiles.has(path))
+    .sort();
 
   async function emit(path, bytes, hashed) {
     const target = hashed ? fingerprint(path, bytes) : path;
