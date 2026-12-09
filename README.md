@@ -28,7 +28,7 @@ Il form Ericsoft compare dopo la fascia dei contatti in **Riviera Blu**, dopo la
 
 ## Pubblicazione delle anteprime su Cloudflare Pages
 
-La destinazione è l’account DoubleN (`003dc0301b12224687c74d92ffc73d8c`), con il progetto Pages Direct Upload `lolli-hotel` e il ramo di produzione `main`. Le cinque proposte si aprono da <https://lolli-hotel.pages.dev/proposte/>. La build è statica, genera `dist-pages/` con le proposte, aggiunge il file `_headers` di Pages e disabilita l’indicizzazione. Non richiede variabili di runtime, Functions, D1 o R2. L’MP4 da 5,8 MB mantiene la durata del filmato e la risoluzione di 1440 × 810 per agevolare il trasferimento tramite il proxy.
+La destinazione è l’account DoubleN (`003dc0301b12224687c74d92ffc73d8c`), con il progetto Pages Direct Upload `lolli-hotel` e il ramo di produzione `main`. Le cinque proposte si aprono da <https://lolli-hotel.pages.dev/proposte/>. La build è statica, genera `dist-pages/` con le proposte, aggiunge il file `_headers` di Pages e disabilita l’indicizzazione. Le Pages Functions in `functions/` gestiscono i redirect con parametri di lingua e la ricezione del modulo. Configurare il servizio di invio con le variabili server descritte in [Ricezione dei preventivi](docs/enquiry-service.md). L’MP4 da 5,8 MB mantiene la durata del filmato e la risoluzione di 1440 × 810 per agevolare il trasferimento tramite il proxy.
 
 ```sh
 npm ci
@@ -37,7 +37,7 @@ CLOUDFLARE_ACCOUNT_ID=003dc0301b12224687c74d92ffc73d8c \
   npx wrangler@4.172.1 pages deploy dist-pages --project-name lolli-hotel --branch main
 ```
 
-Il deploy richiede un’identità Wrangler autorizzata per **Cloudflare Pages: Edit** su DoubleN. In CI, configura `CLOUDFLARE_API_TOKEN` come secret dell’ambiente. Prima del primo deploy verifica sull’account il nome, il ramo e l’eventuale progetto già presente. Per ricontrollare il risultato, apri `/proposte/` sull’URL indicato dal deploy e verifica la home di ciascuna proposta, il selettore lingua e il video. Una futura migrazione del dominio ufficiale richiede anche il porting dei redirect WordPress dal server Node.
+Il deploy richiede un’identità Wrangler autorizzata per **Cloudflare Pages: Edit** su DoubleN. In CI, configura `CLOUDFLARE_API_TOKEN` come secret dell’ambiente. Prima del primo deploy verifica sull’account il nome, il ramo e l’eventuale progetto già presente. Per ricontrollare il risultato, apri `/proposte/` sull’URL indicato dal deploy e verifica la home di ciascuna proposta, il selettore lingua e il video. La build per Host.it comprende i redirect Apache dai vecchi percorsi WordPress.
 
 ## Disponibilità e contatti
 
@@ -57,8 +57,30 @@ Per generare il solo tema scelto, con le pagine alle radici delle quattro lingue
 npm run build -- --theme=liberty
 ```
 
-I temi disponibili sono `base`, `riviera`, `liberty`, `brezza` e `drone`. La versione di partenza si trova in `dist/`. Gli altri temi vengono generati in `dist-themes/<tema>/`. Ogni build comprende 35 pagine per lingua. `sitemap.xml` elenca 100 URL canonici su `www.lollihotel.it`, con i riferimenti alle traduzioni e `x-default` in italiano. Le tre pagine per gli ospiti e le sette offerte storiche restano disponibili con `noindex`.
+I temi disponibili sono `base`, `riviera`, `liberty`, `brezza` e `drone`. La versione di partenza si trova in `dist/`. Gli altri temi vengono generati in `dist-themes/<tema>/`. Ogni build comprende 36 pagine per lingua, inclusa la conferma della richiesta. `sitemap.xml` elenca 100 URL canonici su `www.lollihotel.it`, con i riferimenti alle traduzioni e `x-default` in italiano. Le tre pagine per gli ospiti, le sette offerte storiche e la conferma della richiesta sono disponibili con `noindex` e sono escluse dalla sitemap.
 
 Pubblicare i file del tema scelto nella document root del dominio ufficiale. Su Apache 2.4, la build include un file nascosto `.htaccess` con i redirect 301 dai percorsi WordPress e le 404 localizzate. Le regole preservano la lingua richiesta e i parametri di campagna. Verificare che siano attivi `mod_rewrite` e `AllowOverride FileInfo Indexes` e collaudare la configurazione sul piano Host.it prima del passaggio. Configurare anche CSP e cache secondo le impostazioni del nuovo hosting.
 
 Dopo il cambio dominio, verificare che `robots.txt` dichiari la nuova `sitemap.xml`, controllare canonical e redirect su HTTPS e inviare la sitemap dalla proprietà autorizzata in Search Console.
+
+## Richieste preventivo
+
+La pagina Contatti contiene un modulo indipendente da WordPress in tutte le lingue e in tutti i temi. La conferma si apre dopo l’accettazione del servizio. Telefono, email, WhatsApp e ricerca Ericsoft sono disponibili nella stessa pagina. Configurazione del mittente, del destinatario e della chiave lato server in [Ricezione dei preventivi](docs/enquiry-service.md).
+
+Per il test del backend con ricevitore isolato:
+
+```sh
+node --test server/enquiry.test.mjs
+```
+
+Per costruire tutte le varianti e il confronto:
+
+```sh
+npm run build
+npm run build -- --theme=riviera
+npm run build -- --theme=liberty
+npm run build -- --theme=brezza
+npm run build -- --theme=drone
+npm run build:pages
+npm run build:review
+```

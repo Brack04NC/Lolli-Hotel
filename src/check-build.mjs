@@ -29,6 +29,20 @@ export async function validateSite(documents, assets, origin, { indexedPages, re
     const canonicals = tags.filter(({ tagName, attr }) => tagName === 'link' && attr.rel === 'canonical');
     const alternates = tags.filter(({ tagName, attr }) => tagName === 'link' && attr.rel === 'alternate' && attr.hreflang);
     const robots = tags.filter(({ tagName, attr }) => tagName === 'meta' && attr.name === 'robots');
+    for (const { tagName, attr } of tags) {
+      if (!['a', 'img', 'script', 'form', 'video', 'source'].includes(tagName)) continue;
+      for (const name of ['href', 'src', 'action', 'poster', 'data-film-source']) {
+        const target = attr[name];
+        if (!target) continue;
+        const url = new URL(target, origin + path);
+        if (/^(https?:)?\/\//i.test(target) && ['www.lollihotel.it', 'lollihotel.it'].includes(url.hostname)) {
+          failures.push(`${path} depends on an absolute official-site resource: ${target}`);
+        }
+        if (url.pathname.includes('/wp-content/') || url.pathname.includes('/wp-admin/')) {
+          failures.push(`${path} depends on a WordPress resource: ${target}`);
+        }
+      }
+    }
     const expected = indexedPages.get(path);
     if (expected) {
       if (canonicals.length !== 1 || canonicals[0].attr.href !== origin + path || robots.length) {

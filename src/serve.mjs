@@ -6,6 +6,7 @@ import { pipeline } from 'node:stream';
 import { constants, createBrotliCompress, createGzip } from 'node:zlib';
 import { build, output, reviewOutput } from './build.mjs';
 import { securityHeaders } from './headers.mjs';
+import { handleEnquiryNode } from './enquiry-server.mjs';
 import { languageForRequest, legacyTarget, routeFor } from './routes.mjs';
 
 const port = Number(process.env.PORT ?? 3000);
@@ -151,6 +152,10 @@ createServer(async (request, response) => {
   for (const [name, value] of Object.entries(securityHeaders)) response.setHeader(name, value);
   if (review) response.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
+  if (request.url?.split('?')[0] === '/api/enquiry') {
+    await handleEnquiryNode(request, response);
+    return;
+  }
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
@@ -170,7 +175,7 @@ createServer(async (request, response) => {
 
     try {
       let file = resolve(root, '.' + pathname);
-      if ((file !== root && !file.startsWith(root + sep)) || page404.test(pathname)) {
+      if ((file !== root && !file.startsWith(root + sep)) || page404.test(pathname) || extname(file) === '.php') {
         await notFound(request, response, url);
         return;
       }

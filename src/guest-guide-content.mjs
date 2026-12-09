@@ -127,7 +127,6 @@ export const guestContent = {
       source: sources.contactIt,
       links: [
         { label: 'Scrivi su WhatsApp', href: whatsApp },
-        { label: 'Modulo sul sito ufficiale', href: sources.contactIt },
       ],
     },
   },
@@ -242,7 +241,6 @@ export const guestContent = {
       source: sources.contactEn,
       links: [
         { label: 'Message us on WhatsApp', href: whatsApp },
-        { label: 'Form on the official website', href: sources.contactEn },
       ],
     },
   },
@@ -357,7 +355,6 @@ export const guestContent = {
       source: sources.contactFr,
       links: [
         { label: 'Nous écrire sur WhatsApp', href: whatsApp },
-        { label: 'Formulaire sur le site officiel', href: sources.contactFr },
       ],
     },
   },
@@ -472,7 +469,6 @@ export const guestContent = {
       source: sources.contactRu,
       links: [
         { label: 'Написать в WhatsApp', href: whatsApp },
-        { label: 'Форма на официальном сайте', href: sources.contactRu },
       ],
     },
   },

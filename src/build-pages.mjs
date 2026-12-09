@@ -37,12 +37,12 @@ const headerRules = [
 ];
 await writeFile(join(directory, '_headers'), headerRules.join('\n') + '\n');
 
-const aliases = legacyAliases();
-await Promise.all([...new Set(aliases.map(({ target }) => target))]
-  .map(target => access(join(directory, target, 'index.html'))));
-const redirects = aliases.flatMap(({ path, target }) => {
-  return [path, path.slice(0, -1)].filter(source => source !== target).map(source => `${source} ${target} 301`);
-});
-await writeFile(join(directory, '_redirects'), redirects.join('\n') + '\n');
+// Query-aware WordPress redirects are handled by functions/_middleware.js.
+// Pages static redirects run before Functions and cannot select a language from ?lang=.
+await writeFile(join(directory, '_routes.json'), JSON.stringify({
+  version: 1,
+  include: ['/', '/api/enquiry', ...legacyAliases().map(({ path }) => path.slice(0, -1) + '*')],
+  exclude: [],
+}, null, 2) + '\n');
 
 console.log(`Generated and validated ${pages} documents in dist-pages/`);

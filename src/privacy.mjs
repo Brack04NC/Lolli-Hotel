@@ -32,6 +32,7 @@ export const privacyTexts = {
         heading: 'Contatti e collegamenti esterni',
         paragraphs: [
           'Se contatti l’hotel, i recapiti e il contenuto che condividi servono a rispondere alla richiesta. Per una richiesta relativa al soggiorno si applica l’articolo 6, paragrafo 1, lettera b del GDPR. Per le domande generali, la base è il legittimo interesse a rispondere, ai sensi della lettera f.',
+          'Il modulo di richiesta preventivo raccoglie nome, e-mail, eventuale telefono, date del soggiorno, numero di adulti e bambini, lingua e messaggio. Il server del sito li trasmette al servizio di recapito configurato per consegnare la richiesta al personale dell’hotel, che usa questi dati per preparare una risposta e seguire la richiesta.',
           'I collegamenti a mappe, recensioni e altri servizi esterni si attivano quando li selezioni. I loro gestori descrivono nelle proprie informative come trattano i dati e come gestiscono eventuali trasferimenti internazionali.',
         ],
       },
@@ -79,6 +80,7 @@ export const privacyTexts = {
         heading: 'Contact and external links',
         paragraphs: [
           'If you contact the hotel, it uses the contact details and information you share to respond. Requests about a stay fall under Article 6(1)(b) of the GDPR. For general enquiries, the legal basis is the legitimate interest in responding under Article 6(1)(f).',
+          'The quotation request form collects your name, email, optional telephone number, stay dates, numbers of adults and children, language and message. The website server sends these details to the configured delivery provider so hotel staff can receive the enquiry, prepare a reply and follow up on your request.',
           'Links to maps, reviews and other external services open when you select them. Their providers explain how they handle data and any international transfers in their own notices.',
         ],
       },
@@ -126,6 +128,7 @@ export const privacyTexts = {
         heading: 'Contact et liens externes',
         paragraphs: [
           'Si vous contactez l’hôtel, il utilise les coordonnées et le contenu que vous partagez pour vous répondre. L’article 6, paragraphe 1, point b du RGPD s’applique aux demandes concernant un séjour. Pour les questions générales, l’hôtel répond sur la base de son intérêt légitime, selon le point f.',
+          'Le formulaire de demande de devis recueille votre nom, votre e-mail, un numéro de téléphone facultatif, les dates de séjour, le nombre d’adultes et d’enfants, la langue et le message. Le serveur du site transmet ces informations au prestataire d’envoi configuré pour que le personnel de l’hôtel reçoive la demande, prépare une réponse et en assure le suivi.',
           'Les liens vers les cartes, les avis et les autres services externes s’ouvrent lorsque vous les sélectionnez. Chaque prestataire décrit dans sa propre politique le traitement des données et les éventuels transferts internationaux.',
         ],
       },
@@ -173,6 +176,7 @@ export const privacyTexts = {
         heading: 'Обращения и внешние ссылки',
         paragraphs: [
           'Если вы обращаетесь в отель, он использует указанные вами контактные данные и содержание обращения, чтобы ответить. Обращения по поводу проживания обрабатываются в соответствии с пунктом 1(b) статьи 6 GDPR. Для общих вопросов основанием является законный интерес в предоставлении ответа согласно пункту 1(f).',
+          'Форма запроса стоимости проживания собирает имя, адрес электронной почты, необязательный номер телефона, даты проживания, число взрослых и детей, язык и текст сообщения. Сервер сайта передаёт эти сведения настроенному поставщику услуг доставки сообщений, чтобы сотрудники отеля получили обращение, подготовили ответ и обработали запрос.',
           'Карты, отзывы и другие внешние сервисы открываются при переходе по соответствующим ссылкам. Поставщики этих услуг описывают порядок обработки и возможной международной передачи данных в своих политиках конфиденциальности.',
         ],
       },

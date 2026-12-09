@@ -1,12 +1,11 @@
 import { libertyMenuCopy } from './liberty-menu-copy.mjs';
 
 const menuSource = 'https://www.lollihotel.it/menu-ristorante-liberty-hotel-lolli-sanremo-3/';
-const menuLink = menuSource + '#menu';
 const lastMinuteSource = 'https://www.lollihotel.it/last-minute-hotel-albergo-sanremo/';
 
 function menuPage(language, title) {
-  const { description, intro, sourceLabel } = libertyMenuCopy[language];
-  return { title, description, intro, source: menuSource, links: [{ label: sourceLabel, href: menuLink }] };
+  const { description, intro } = libertyMenuCopy[language];
+  return { title, description, intro, source: menuSource };
 }
 
 export const diningOfferContent = {

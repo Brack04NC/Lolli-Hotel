@@ -2,6 +2,7 @@ import { locales, pageText } from './content.mjs';
 import { diningOfferContent } from './dining-offer-content.mjs';
 import { experienceCopy } from './experiences-content.mjs';
 import { guestContent } from './guest-guide-content.mjs';
+import { enquiryConfirmation } from './enquiry.mjs';
 import { hotel, details } from './hotel.mjs';
 import { guideContent } from './hotel-guide-content.mjs';
 
@@ -19,6 +20,7 @@ export const detailRelations = {
   menu: { parent: 'restaurant', related: ['breakfast', 'contact'] },
   lastMinute: { parent: 'offers', related: ['rooms', 'contact'] },
   contact: { parent: 'home', related: ['location', 'services', 'privacy'] },
+  enquiryThanks: { parent: 'contact', related: ['rooms', 'location', 'contact'] },
   qr: { parent: 'welcome', related: ['welcomeQr', 'safeQr'] },
   welcomeQr: { parent: 'qr', related: ['safeQr', 'services', 'contact'] },
   safeQr: { parent: 'qr', related: ['welcomeQr', 'contact'] },
@@ -32,7 +34,7 @@ export const detailLabels = {
   ru: { related: 'Смотрите также', gallery: 'Фотографии номера', email: 'Написать в отель', call: 'Позвонить в отель', cookies: 'Файлы cookie' },
 };
 
-export const noIndexPages = new Set(['qr', 'welcomeQr', 'safeQr', ...offerPages]);
+export const noIndexPages = new Set(['qr', 'welcomeQr', 'safeQr', 'enquiryThanks', ...offerPages]);
 
 export const detailPages = Object.fromEntries(Object.entries(locales).map(([lang, t]) => {
   const { hotel: introduction, rooms } = t;
@@ -60,6 +62,7 @@ export const detailPages = Object.fromEntries(Object.entries(locales).map(([lang
     ...guideContent[lang],
     ...diningOfferContent[lang],
     ...guestContent[lang],
+    enquiryThanks: enquiryConfirmation[lang],
     ...Object.fromEntries(roomEntries),
     ...Object.fromEntries(offerEntries),
     overview: {

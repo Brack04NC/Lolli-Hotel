@@ -34,6 +34,7 @@ export function apacheRedirects() {
       '</If>',
     ]),
     'RewriteEngine On',
+    'RewriteRule ^api/enquiry/?$ api/enquiry.php [END]',
     'RewriteCond %{REQUEST_METHOD} !^(?:GET|HEAD)$',
     'RewriteRule ^ - [END]',
     '',

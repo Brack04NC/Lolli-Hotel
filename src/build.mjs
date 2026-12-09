@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { apacheRedirects } from './apache-redirects.mjs';
@@ -9,6 +9,7 @@ import { locales, pageText } from './content.mjs';
 import { detailLabels, detailPages, detailRelations, noIndexPages, offerPages, roomPages } from './detail-content.mjs';
 import { experienceCopy } from './experiences-content.mjs';
 import { experiencePhotos } from './experience-photos.mjs';
+import { renderEnquiry } from './enquiry.mjs';
 import { guidePhotos } from './guide-photos.mjs';
 import { details, hotel } from './hotel.mjs';
 import { libertyMenuCopy } from './liberty-menu-copy.mjs';
@@ -559,7 +560,7 @@ function detailPage(language, m, routes, page, localizedPath, review) {
   const booking = isRoom ? routes.rooms + '#availability' : isOffer || page === 'lastMinute' ? routes.offers + '#availability' : '#availability';
   const bookingAction = isRoom || isOffer || page === 'lastMinute' || page === 'contact';
   const contactActions = ['contact', 'welcome'].includes(page);
-  const referenceLinks = (detail.links ?? []).filter(({ href }) => review || new URL(href).origin !== hotel.site);
+  const referenceLinks = detail.links ?? [];
   const relatedLinks = related.map(key => ({ href: routes[key], label: pageLabel(language, key) }));
 
   return `<article class="detail-page">
@@ -590,6 +591,7 @@ function detailPage(language, m, routes, page, localizedPath, review) {
           ${items.length ? list(items) : ''}
         </section>`).join('')}
         ${referenceLinks.length ? detailDirectory(referenceLinks) : ''}
+        ${page === 'contact' ? renderEnquiry(language, routes) : ''}
         ${isRoom ? `<section class="detail-section">
           <h2>${escape(gallery)}</h2>
           <div class="room-thumbnails">
@@ -699,7 +701,8 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
     href: proposalPath(candidate, routeFor(language, page === 'notFound' ? 'home' : page)),
     current: candidate.key === proposal?.key,
   }));
-  const social = hotel.site + m.url('/social.jpg');
+  const socialOrigin = review ? 'https://lolli-hotel.pages.dev' : hotel.site;
+  const social = socialOrigin + m.url('/social.jpg');
   const socialAlt = escape(heroPhotos.alt[language]);
   const font = language === 'ru' ? '/fonts/cormorant-normal-cyrillic.woff2' : '/fonts/cormorant-normal.woff2';
   const schema = canonical && (page === 'home' ? hotelSchema(m, language) : isDetail && breadcrumbSchema(language, page));
@@ -736,6 +739,8 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   ${language === 'ru' ? '' : `<link rel="preload" href="${m.url('/fonts/dm-sans-regular.woff2')}" as="font" type="font/woff2" crossorigin>`}
   <link rel="stylesheet" href="${m.url('/styles.css')}">
   ${hasBookingForm ? `<link rel="stylesheet" href="${m.url('/booking.css')}">` : ''}
+  ${page === 'contact' ? `<link rel="stylesheet" href="${m.url('/enquiry.css')}">
+  <script src="${m.url('/enquiry.js')}" defer></script>` : ''}
   ${page === 'home' || isExperience ? `<link rel="stylesheet" href="${m.url('/experiences.css')}">` : ''}
   ${isDetail || page === 'location' ? `<link rel="stylesheet" href="${m.url('/details.css')}">` : ''}
   ${review ? `<link rel="stylesheet" href="${m.url('/themes/review.css')}">
@@ -857,7 +862,7 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
       review ? { review, reviewThemes, proposal: baselineProposal } : { proposal: theme }));
   }
   if (review) documents.set('/proposte/', renderReview(m, reviewThemes));
-  await validateSite(documents, new Set(Object.values(assets.urls)), review ? 'http://localhost' : hotel.site, { indexedPages, review });
+  await validateSite(documents, new Set([...Object.values(assets.urls), '/api/enquiry']), review ? 'http://localhost' : hotel.site, { indexedPages, review });
   await Promise.all([...documents].map(async ([route, html]) => {
     const filename = join(directory, route, route.endsWith('/') ? 'index.html' : '');
     await mkdir(dirname(filename), { recursive: true });
@@ -866,10 +871,12 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
   if (review) {
     await writeFile(join(directory, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   } else {
+    await mkdir(join(directory, 'api'), { recursive: true });
     await Promise.all([
       writeFile(join(directory, 'sitemap.xml'), sitemap(indexedPages)),
       writeFile(join(directory, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${hotel.site}/sitemap.xml\n`),
       writeFile(join(directory, '.htaccess'), apacheRedirects()),
+      copyFile(new URL('../server/enquiry.php', import.meta.url), join(directory, 'api/enquiry.php')),
     ]);
   }
   return documents.size;

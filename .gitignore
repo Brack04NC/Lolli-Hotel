@@ -5,3 +5,6 @@ dist-pages/
 .wrangler/
 node_modules/
 .taste-skill/
+.dev.vars*
+.env*
+lolli-enquiry-config.php
