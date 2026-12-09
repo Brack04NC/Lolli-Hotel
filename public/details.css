@@ -145,6 +145,137 @@
   text-underline-offset: .2em;
 }
 
+.liberty-menu-body:has(> .detail-aside) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.liberty-menu-body {
+  max-width: 62rem;
+}
+
+.liberty-menu-body .detail-content {
+  max-width: none;
+}
+
+.liberty-menu-body .detail-aside {
+  width: min(100%, 30rem);
+}
+
+.liberty-set-menu,
+.liberty-course {
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--detail-radius, 0);
+  background: var(--white);
+}
+
+.liberty-set-menu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: baseline;
+  gap: .35rem .8rem;
+  background: var(--stone);
+}
+
+.liberty-set-menu p {
+  grid-column: 1 / -1;
+}
+
+.liberty-set-menu h3,
+.liberty-course-heading h3 {
+  font-size: clamp(1.55rem, 3vw, 2.45rem);
+  hyphens: auto;
+}
+
+.liberty-courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: .85rem;
+}
+
+.liberty-course {
+  display: grid;
+  align-content: start;
+  gap: .8rem;
+}
+
+.liberty-course-heading,
+.liberty-wines > li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .7rem;
+}
+
+.liberty-course-heading h3,
+.liberty-wines > li > div {
+  min-width: 0;
+}
+
+.liberty-price {
+  color: var(--ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.liberty-course ul.liberty-dishes,
+.liberty-wine-region ul.liberty-wines {
+  padding: 0;
+  list-style: none;
+}
+
+.liberty-dishes > li,
+.liberty-wines > li {
+  padding-block: .45rem;
+  border-top: 1px solid var(--rule);
+}
+
+.liberty-menu-notes {
+  display: grid;
+  gap: .35rem;
+}
+
+.liberty-wine-category {
+  border: 1px solid var(--rule);
+  border-radius: var(--detail-radius, 0);
+  background: var(--white);
+}
+
+.liberty-wine-category > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  min-height: 48px;
+  padding: .65rem 1rem;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+
+.liberty-wine-category > summary::-webkit-details-marker { display: none; }
+.liberty-wine-category[open] > summary .icon { transform: rotate(180deg); }
+
+.liberty-wine-regions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.45rem;
+  padding: .6rem 1rem 1.25rem;
+}
+
+.liberty-wine-region h3 {
+  margin-bottom: .35rem;
+  font-size: 1.4rem;
+}
+
+.liberty-wine-spec {
+  color: var(--subtle);
+  font-size: .88rem;
+}
+
+small.liberty-wine-spec { display: block; }
+
 .detail-aside {
   min-width: 0;
   padding: clamp(1.15rem, 3vw, 2.15rem);

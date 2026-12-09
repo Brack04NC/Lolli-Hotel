@@ -10,6 +10,8 @@ import { experienceCopy } from './experiences-content.mjs';
 import { experiencePhotos } from './experience-photos.mjs';
 import { guidePhotos } from './guide-photos.mjs';
 import { details, hotel } from './hotel.mjs';
+import { libertyMenuCopy } from './liberty-menu-copy.mjs';
+import { libertyWines } from './liberty-wines.mjs';
 import { privacyTexts } from './privacy.mjs';
 import { baselineProposal, droneProposal, proposalPath, proposals } from './proposals.mjs';
 import { renderReview, renderReviewBar, reviewNavigationLabel } from './review.mjs';
@@ -38,6 +40,7 @@ const glyphs = {
   left: '<path d="M13 8H3m4 4L3 8l4-4"/>',
   external: '<path d="M4 12 12 4M5 4h7v7"/>',
   down: '<path d="M8 3v10m-4-4 4 4 4-4"/>',
+  up: '<path d="M8 13V3m-4 4 4-4 4 4"/>',
   chevron: '<path d="m4 6 4 4 4-4"/>',
   pin: '<path d="M13 6c0 3.5-5 8-5 8s-5-4.5-5-8a5 5 0 1 1 10 0Z"/><circle cx="8" cy="6" r="1.5"/>',
   sea: '<path d="M1 5c1.4 0 2.1-1 3.5-1S6.6 5 8 5s2.1-1 3.5-1 2.1 1 3.5 1M1 9c1.4 0 2.1-1 3.5-1S6.6 9 8 9s2.1-1 3.5-1 2.1 1 3.5 1M1 13c1.4 0 2.1-1 3.5-1s2.1 1 3.5 1 2.1-1 3.5-1 2.1 1 3.5 1"/>',
@@ -371,6 +374,7 @@ function experiencePage(language, m, routes, page) {
         <p class="eyebrow">${escape(item.eyebrow)}</p>
         <h1>${escape(item.title)}</h1>
         <p>${escape(item.lead)}</p>
+        ${page === 'restaurant' ? link(routes.menu, detailPages[language].menu.title, 'button') : ''}
       </div>
       <div class="experience-hero-media">${m.image(photos[0], { alt: photos[0].alt[language], eager: true, sizes: '(min-width: 900px) 58vw, 92vw' })}</div>
     </div>
@@ -383,7 +387,6 @@ function experiencePage(language, m, routes, page) {
     <div class="experience-details">
       <dl>${item.highlights.map(({ label, text }, index) => `<div><dt>${page === 'offers' ? link(routes[offerPages[index]], label) : escape(label)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>
       ${page === 'offers' ? link(routes.lastMinute, detailPages[language].lastMinute.title) : ''}
-      ${page === 'restaurant' ? link(routes.menu, detailPages[language].menu.title) : ''}
       ${link(action, item.cta, 'button', page === 'offers' ? 'down' : page === 'family' ? 'arrow' : 'phone')}
       ${page === 'offers' ? link(phone, hotel.phone, 'text-link', 'phone') : ''}
     </div>
@@ -488,11 +491,56 @@ function breadcrumbSchema(language, page) {
   };
 }
 
+function libertyMenu(language) {
+  const copy = libertyMenuCopy[language];
+  const price = new Intl.NumberFormat(ogLocales[language].replace('_', '-'), { style: 'currency', currency: 'EUR' });
+  const amount = value => escape(price.format(value));
+  const courses = [
+    { title: copy.firstTitle, cost: 12, dishes: copy.first, daily: copy.firstDaily },
+    { title: copy.mainTitle, cost: 14, dishes: copy.mains, daily: copy.mainDaily, note: copy.side },
+  ];
+  return `<section class="detail-section liberty-dinner" id="menu" tabindex="-1" aria-labelledby="liberty-dinner-title">
+    <h2 id="liberty-dinner-title">${escape(copy.dinner)}</h2>
+    <p>${escape(copy.note)}</p>
+    <div class="liberty-set-menu">
+      <h3>${escape(copy.fixedMenu)}</h3><span class="liberty-price">${amount(25)}</span>
+      <p>${escape(copy.included)}</p>
+    </div>
+    <div class="liberty-courses">${courses.map(({ title, cost, dishes, daily, note }) => `<div class="liberty-course">
+      <div class="liberty-course-heading"><h3>${escape(title)}</h3><span class="liberty-price">${amount(cost)}</span></div>
+      ${note ? `<p>${escape(note)}</p>` : ''}
+      <ul class="liberty-dishes" role="list">${dishes.map(dish => `<li>${escape(dish)}</li>`).join('')}</ul>
+      <p><strong>${escape(copy.daily)}</strong> · ${escape(daily)}</p>
+    </div>`).join('')}</div>
+    <div class="liberty-menu-notes">
+      <p>${escape(copy.cover)} <strong class="liberty-price">${amount(2)}</strong></p>
+      <p>${escape(copy.desserts)}</p>
+      <p>${escape(copy.allergies)}</p>
+    </div>
+  </section>
+  <section class="detail-section liberty-wine-list" id="wine-list" tabindex="-1" aria-labelledby="liberty-wines-title">
+    <h2 id="liberty-wines-title">${escape(copy.wines)}</h2>
+    ${Object.entries(libertyWines).map(([category, regions]) => `<details class="liberty-wine-category">
+      <summary>${escape(copy.categories[category])}${icon('chevron')}</summary>
+      <div class="liberty-wine-regions">${regions.map(({ region, wines }) => `<div class="liberty-wine-region">
+        <h3>${escape(copy.regions[region])}</h3>
+        <ul class="liberty-wines" role="list">${wines.map(({ name, producer, volume, price: cost }) => `<li>
+          <div>${escape(name)}${volume ? ` <span class="liberty-wine-spec">(${volume} ml)</span>` : ''}
+            ${producer ? `<small class="liberty-wine-spec">${escape(producer)}</small>` : ''}</div>
+          <span class="liberty-price">${amount(cost)}</span>
+        </li>`).join('')}</ul>
+      </div>`).join('')}</div>
+    </details>`).join('')}
+    ${link('#menu', copy.backToDinner, 'text-link', 'up')}
+  </section>`;
+}
+
 function detailPage(language, m, routes, page, localizedPath, review) {
   const t = locales[language];
   const l = pageText[language];
   const { related: relatedTitle, gallery, call, email } = detailLabels[language];
   const detail = detailPages[language][page];
+  const isMenu = page === 'menu';
   const roomIndex = roomPages.indexOf(page);
   const isRoom = roomIndex !== -1;
   const isOffer = offerPages.includes(page);
@@ -521,6 +569,10 @@ function detailPage(language, m, routes, page, localizedPath, review) {
           ${link(routes[parent], pageLabel(language, parent), 'detail-parent text-link', 'left')}
           <h1>${escape(detail.title)}</h1>
           <p class="detail-intro">${escape(detail.intro ?? detail.description)}</p>
+          ${isMenu ? `<div class="detail-actions">
+            ${link('#menu', libertyMenuCopy[language].dinner, 'button', 'down')}
+            ${link('#wine-list', libertyMenuCopy[language].wines, 'text-link', 'down')}
+          </div>` : ''}
           ${bookingAction || contactActions ? `<div class="detail-actions">
             ${bookingAction ? link(booking, t.booking.action, 'button', page === 'contact' ? 'down' : 'arrow') : ''}
             ${contactActions ? link('tel:' + hotel.tel, call, 'text-link', 'phone') + link('mailto:' + hotel.email, email) : ''}
@@ -529,10 +581,10 @@ function detailPage(language, m, routes, page, localizedPath, review) {
         ${photoMarkup || ''}
       </div>
     </header>
-    <div class="wrap detail-body">
+    <div class="wrap detail-body${isMenu ? ' liberty-menu-body' : ''}">
       <div class="detail-content">
         ${page === 'qr' ? detailDirectory(languages.map(lang => ({ lang, href: localizedPath(lang, 'welcomeQr'), label: locales[lang].languageName }))) : ''}
-        ${detail.sections.map(({ heading, paragraphs = [], items = [] }) => `<section class="detail-section">
+        ${isMenu ? libertyMenu(language) : detail.sections.map(({ heading, paragraphs = [], items = [] }) => `<section class="detail-section">
           <h2>${escape(heading)}</h2>
           ${paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}
           ${items.length ? list(items) : ''}
