@@ -5,6 +5,10 @@ import { prepareAssets } from './assets.mjs';
 import { bookingHref, renderBooking } from './booking.mjs';
 import { validateSite } from './check-build.mjs';
 import { locales, pageText } from './content.mjs';
+import { detailLabels, detailPages, detailRelations, noIndexPages, offerPages, roomPages } from './detail-content.mjs';
+import { experienceCopy } from './experiences-content.mjs';
+import { experiencePhotos } from './experience-photos.mjs';
+import { guidePhotos } from './guide-photos.mjs';
 import { details, hotel } from './hotel.mjs';
 import { privacyTexts } from './privacy.mjs';
 import { baselineProposal, droneProposal, proposalPath, proposals } from './proposals.mjs';
@@ -18,8 +22,16 @@ export const reviewOutput = fileURLToPath(new URL('../dist-review/', import.meta
 const languages = Object.keys(locales);
 const roomIds = ['room-front', 'room-partial', 'room-side', 'room-economy', 'room-family'];
 const ogLocales = { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', ru: 'ru_RU' };
-const lastModified = '2026-12-08';
+const lastModified = '2026-12-09';
 const reviews = 'https://www.google.com/maps/search/?api=1&query=Lolli+Palace+Hotel%2C+Largo+Nuvoloni+1%2C+Sanremo';
+const experienceDirectory = ['breakfast', 'solarium', 'family', 'offers'];
+const relatedExperiences = {
+  restaurant: ['breakfast', 'solarium'],
+  breakfast: ['restaurant', 'solarium'],
+  solarium: ['restaurant', 'breakfast'],
+  family: ['breakfast', 'offers'],
+  offers: ['family', 'solarium'],
+};
 
 const glyphs = {
   arrow: '<path d="M3 8h10M9 4l4 4-4 4"/>',
@@ -71,7 +83,7 @@ function media(assets) {
   }) {
     const path = imagePath(photo.file);
     const { width, height } = assets.photos[path];
-    const sources = photo.sources?.map(({ file }) => {
+    const sources = (photo.sources ?? assets.photos[path].sources)?.map(({ file }) => {
       const source = imagePath(file);
       return `${url(source)} ${assets.photos[source].width}w`;
     });
@@ -111,20 +123,25 @@ function roomPhoto(m, language, index, detailsPage) {
   </div>`;
 }
 
-function galleryMarkup(m, language) {
+function galleryMarkup(m, language, experience, roomIndex) {
   const t = locales[language];
   const { gallery } = pageText[language];
-  return `${roomPhotos.map((group, index) => `<template data-room-gallery="${roomIds[index]}" data-title="${escape(t.rooms.items[index].name)}">
-    ${group.map((photo) => `<a href="${m.url('/images/' + photo.file)}">${escape(photo.alt[language])}</a>`).join('')}
+  const groups = experience ? [{
+    key: experience, title: experienceCopy[language].pages[experience].title, photos: experiencePhotos[experience],
+  }] : roomPhotos.flatMap((photos, index) => roomIndex === undefined || roomIndex === index
+    ? [{ key: roomIds[index], title: t.rooms.items[index].name, photos }]
+    : []);
+  return `${groups.map(({ key, title, photos }) => `<template data-room-gallery="${key}" data-title="${escape(title)}">
+    ${photos.map(photo => `<a href="${m.url('/images/' + photo.file)}">${escape(photo.alt[language])}</a>`).join('')}
   </template>`).join('')}
   <dialog class="gallery-dialog" id="room-gallery" aria-labelledby="gallery-title">
     <div class="gallery-toolbar">
-      <h2 id="gallery-title">${escape(t.rooms.eyebrow)}</h2>
+      <h2 id="gallery-title">${escape(experience ? experienceCopy[language].galleryTitle : t.rooms.eyebrow)}</h2>
       <form method="dialog">
         <button type="submit" class="gallery-control" aria-label="${escape(gallery.close)}" autofocus>${icon('close')}</button>
       </form>
     </div>
-    <img class="gallery-image" data-gallery-image src="${m.url('/images/' + roomPhotos[0][0].file)}" alt="" loading="lazy">
+    <img class="gallery-image" data-gallery-image src="${m.url('/images/' + groups[0].photos[0].file)}" alt="" loading="lazy">
     <div class="gallery-controls">
       <button type="button" class="gallery-control" data-gallery-previous aria-label="${escape(gallery.previous)}">${icon('left')}</button>
       <span class="gallery-position" data-gallery-position aria-hidden="true"></span>
@@ -217,6 +234,7 @@ function homePage(language, m, routes, theme) {
         <p>${escape(t.hotel.detail)}</p>
         <h3 class="fact-heading">${escape(l.services)}</h3>
         ${list(d.services)}
+        ${link(routes.overview, t.hero.discover)}
         ${link(reviews, l.reviews, 'text-link', 'external')}
       </div>
       ${photo(m, 'hotel', l.photos.hotel, 'heritage-photo')}
@@ -241,7 +259,7 @@ function homePage(language, m, routes, theme) {
           <div class="room-copy">
             <h3>${escape(room.name)}</h3>
             <p>${escape(room.description)}</p>
-            <a class="room-contact text-link" href="${routes.rooms}#${roomIds[index]}" aria-label="${escape(l.roomDetails + ' · ' + room.name)}">${escape(l.roomDetails)}${icon('arrow')}</a>
+            <a class="room-contact text-link" href="${routes[roomPages[index]]}" aria-label="${escape(l.roomDetails + ' · ' + room.name)}">${escape(l.roomDetails)}${icon('arrow')}</a>
           </div>
         </li>`).join('')}
       </ul>
@@ -250,15 +268,17 @@ function homePage(language, m, routes, theme) {
   ${theme?.key === 'brezza' ? previewAvailability(language) : ''}
   <section id="dining" class="section dining-section" aria-labelledby="dining-title">
     <div class="wrap split">
-      ${photo(m, 'dining', l.photos.dining)}
+      <div class="photo" data-reveal>${m.image(experiencePhotos.restaurant[0], { alt: experiencePhotos.restaurant[0].alt[language] })}</div>
       <div class="section-copy" data-reveal>
         <p class="eyebrow">${escape(t.dining.eyebrow)}</p>
         <h2 id="dining-title">${escape(t.dining.title)}</h2>
         <p>${escape(t.dining.description)}</p>
         ${link(routes.restaurant, l.diningDetails)}
+        ${link(routes.menu, detailPages[language].menu.title)}
       </div>
     </div>
   </section>
+  ${experienceCards(language, m, routes, experienceDirectory)}
   <section id="location" class="section location-section" aria-labelledby="location-title">
     <div class="wrap split">
       <div class="section-copy" data-reveal>
@@ -293,6 +313,7 @@ function roomsPage(language, m, routes, theme) {
         <h2>${escape(room.name)}</h2>
         <p>${escape(room.description)}</p>
         ${list(d.roomFacts[index])}
+        ${link(routes[roomPages[index]], l.roomDetails)}
         ${link('#availability', t.booking.action, 'button')}
       </div>
     </article>`).join('')}
@@ -315,21 +336,81 @@ function roomsPage(language, m, routes, theme) {
   </div></section>`;
 }
 
-function restaurantPage(language, m) {
-  const t = locales[language];
-  const l = pageText[language];
-  return `${intro(l.seo.restaurant, t.dining.description, t.dining.eyebrow)}
-  <section class="section dining-section page-feature"><div class="wrap split">
-    ${photo(m, 'dining', l.photos.dining)}
-    <div class="section-copy" data-reveal>
-      <h2>${escape(t.dining.title)}</h2>
-      ${list(details[language].dining)}
-      ${link('tel:' + hotel.tel, `${l.diningContact} · ${hotel.phone}`, 'button button-gold', 'phone')}
+function experienceCards(language, m, routes, pages, related = false) {
+  const copy = experienceCopy[language];
+  return `<section class="section experiences-directory${related ? ' experiences-directory--related' : ''}"${related ? '' : ' id="esperienze"'} aria-labelledby="experience-directory-title">
+    <div class="wrap">
+      <h2 id="experience-directory-title">${escape(related ? copy.relatedTitle : copy.directoryTitle)}</h2>
+      <ul class="experience-card-grid">
+        ${pages.map(page => {
+          const item = copy.pages[page];
+          return `<li><a class="experience-card" href="${routes[page]}">
+            <div class="experience-card-image">${m.image(experiencePhotos[page][0], { alt: '', sizes: '(min-width: 1000px) 25vw, (min-width: 601px) 45vw, 92vw' })}</div>
+            <div class="experience-card-copy">
+              <h3>${escape(item.nav)}</h3>
+              <p>${escape(item.lead)}</p>
+              <span class="experience-card-action" aria-hidden="true">${icon('arrow')}</span>
+            </div>
+          </a></li>`;
+        }).join('')}
+      </ul>
     </div>
-  </div></section>`;
+  </section>`;
 }
 
-function locationPage(language, m) {
+function experiencePage(language, m, routes, page) {
+  const copy = experienceCopy[language];
+  const item = copy.pages[page];
+  const photos = experiencePhotos[page];
+  const phone = 'tel:' + hotel.tel;
+  const action = page === 'offers' ? '#availability' : page === 'family' ? 'mailto:' + hotel.email : phone;
+  const groupTitle = copy.galleryTitle;
+  return `<section class="experience-hero">
+    <div class="wrap experience-hero-grid">
+      <div class="experience-copy">
+        <p class="eyebrow">${escape(item.eyebrow)}</p>
+        <h1>${escape(item.title)}</h1>
+        <p>${escape(item.lead)}</p>
+      </div>
+      <div class="experience-hero-media">${m.image(photos[0], { alt: photos[0].alt[language], eager: true, sizes: '(min-width: 900px) 58vw, 92vw' })}</div>
+    </div>
+  </section>
+  <section class="wrap experience-main" aria-labelledby="experience-title">
+    <div class="experience-content">
+      <h2 id="experience-title">${escape(item.heading)}</h2>
+      ${item.body.map(line => `<p>${escape(line)}</p>`).join('')}
+    </div>
+    <div class="experience-details">
+      <dl>${item.highlights.map(({ label, text }, index) => `<div><dt>${page === 'offers' ? link(routes[offerPages[index]], label) : escape(label)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>
+      ${page === 'offers' ? link(routes.lastMinute, detailPages[language].lastMinute.title) : ''}
+      ${page === 'restaurant' ? link(routes.menu, detailPages[language].menu.title) : ''}
+      ${link(action, item.cta, 'button', page === 'offers' ? 'down' : page === 'family' ? 'arrow' : 'phone')}
+      ${page === 'offers' ? link(phone, hotel.phone, 'text-link', 'phone') : ''}
+    </div>
+  </section>
+  ${photos.length > 1 ? `<section class="section experience-gallery" aria-labelledby="experience-gallery-title">
+    <div class="wrap">
+      <h2 id="experience-gallery-title">${escape(groupTitle)}</h2>
+      <div class="experience-photo-grid">
+        ${photos.map((photo, index) => `<figure>
+          <a href="${m.url('/images/' + photo.file)}" data-gallery-open="${page}" data-gallery-start="${index}" aria-label="${escape(pageText[language].gallery.open + ' · ' + photo.alt[language])}">
+            ${m.image(photo, { alt: photo.alt[language], sizes: '(min-width: 900px) 30vw, (min-width: 550px) 44vw, 92vw' })}
+            <span class="experience-photo-icon">${icon('expand')}</span>
+          </a>
+        </figure>`).join('')}
+      </div>
+    </div>
+  </section>` : ''}
+  ${page === 'offers' ? `<section class="section" id="availability" tabindex="-1" aria-labelledby="availability-title">
+    <div class="wrap dedicated-booking">
+      <h2 id="availability-title">${escape(locales[language].booking.heading)}</h2>
+      ${renderBooking(language, { anchor: false })}
+    </div>
+  </section>` : ''}
+  ${experienceCards(language, m, routes, relatedExperiences[page], true)}`;
+}
+
+function locationPage(language, m, routes) {
   const t = locales[language];
   const l = pageText[language];
   const d = details[language];
@@ -354,6 +435,7 @@ function locationPage(language, m) {
     <dl class="distances">
       ${d.distances.map(({ label, distance }) => `<div><dt>${escape(label)}</dt><dd>${escape(distance)}</dd></div>`).join('')}
     </dl>
+    ${detailDirectory([['cycling', routes.cycling], ['outdoor', routes.outdoor]].map(([key, href]) => ({ href, label: detailPages[language][key].title })))}
   </div></section>`;
 }
 
@@ -375,13 +457,121 @@ function notFoundPage(language) {
   <div class="wrap not-found-actions">${link(routeFor(language, 'home'), l.home, 'button')}</div>`;
 }
 
+function pageLabel(language, page) {
+  const t = locales[language];
+  return detailPages[language][page]?.title ?? experienceCopy[language].pages[page]?.nav
+    ?? ({ home: pageText[language].home, rooms: t.nav.rooms, location: t.nav.location, privacy: t.footer.privacy })[page];
+}
+
+function detailDirectory(items) {
+  return `<div class="detail-directory"><ul>${items.map(({ label, href, lang }) => `<li>${lang
+    ? `<a href="${escape(href)}" lang="${lang}" hreflang="${lang}">${escape(label)}${icon('arrow')}</a>`
+    : link(href, label)}</li>`).join('')}</ul></div>`;
+}
+
+function detailParent(page) {
+  return detailRelations[page]?.parent ?? (roomPages.includes(page) ? 'rooms' : 'offers');
+}
+
+function breadcrumbSchema(language, page) {
+  const trail = [page];
+  for (let parent = detailParent(page); parent !== 'home'; parent = detailRelations[parent]?.parent ?? 'home') {
+    trail.unshift(parent);
+  }
+  trail.unshift('home');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((key, index) => ({
+      '@type': 'ListItem', position: index + 1, name: pageLabel(language, key), item: hotel.site + routeFor(language, key),
+    })),
+  };
+}
+
+function detailPage(language, m, routes, page, localizedPath, review) {
+  const t = locales[language];
+  const l = pageText[language];
+  const { related: relatedTitle, gallery, call, email } = detailLabels[language];
+  const detail = detailPages[language][page];
+  const roomIndex = roomPages.indexOf(page);
+  const isRoom = roomIndex !== -1;
+  const isOffer = offerPages.includes(page);
+  const parent = detailParent(page);
+  const related = detailRelations[page]?.related ?? (isRoom ? roomPages.filter(room => room !== page) : ['lastMinute', 'contact']);
+  const [cover, ...photos] = isRoom ? roomPhotos[roomIndex] : [];
+  const photoInfo = cover ?? guidePhotos[page] ?? (isOffer ? experiencePhotos.offers[0] : {
+    overview: heroPhotos,
+    services: experiencePhotos.solarium[0], menu: experiencePhotos.restaurant[0],
+    lastMinute: experiencePhotos.offers[0],
+  }[page]);
+  const photoMarkup = photoInfo && m.image(photoInfo, {
+    alt: photoInfo.alt[language], eager: true, className: `detail-image${page === 'history' ? ' detail-image--archive' : ''}`,
+    sizes: '(min-width: 860px) 48vw, 92vw',
+  });
+  const booking = isRoom ? routes.rooms + '#availability' : isOffer || page === 'lastMinute' ? routes.offers + '#availability' : '#availability';
+  const bookingAction = isRoom || isOffer || page === 'lastMinute' || page === 'contact';
+  const contactActions = ['contact', 'welcome'].includes(page);
+  const referenceLinks = (detail.links ?? []).filter(({ href }) => review || new URL(href).origin !== hotel.site);
+  const relatedLinks = related.map(key => ({ href: routes[key], label: pageLabel(language, key) }));
+
+  return `<article class="detail-page">
+    <header class="detail-hero${photoMarkup ? ' detail-hero--photo' : ''}">
+      <div class="wrap detail-hero-inner">
+        <div class="detail-copy">
+          ${link(routes[parent], pageLabel(language, parent), 'detail-parent text-link', 'left')}
+          <h1>${escape(detail.title)}</h1>
+          <p class="detail-intro">${escape(detail.intro ?? detail.description)}</p>
+          ${bookingAction || contactActions ? `<div class="detail-actions">
+            ${bookingAction ? link(booking, t.booking.action, 'button', page === 'contact' ? 'down' : 'arrow') : ''}
+            ${contactActions ? link('tel:' + hotel.tel, call, 'text-link', 'phone') + link('mailto:' + hotel.email, email) : ''}
+          </div>` : ''}
+        </div>
+        ${photoMarkup || ''}
+      </div>
+    </header>
+    <div class="wrap detail-body">
+      <div class="detail-content">
+        ${page === 'qr' ? detailDirectory(languages.map(lang => ({ lang, href: localizedPath(lang, 'welcomeQr'), label: locales[lang].languageName }))) : ''}
+        ${detail.sections.map(({ heading, paragraphs = [], items = [] }) => `<section class="detail-section">
+          <h2>${escape(heading)}</h2>
+          ${paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}
+          ${items.length ? list(items) : ''}
+        </section>`).join('')}
+        ${referenceLinks.length ? detailDirectory(referenceLinks) : ''}
+        ${isRoom ? `<section class="detail-section">
+          <h2>${escape(gallery)}</h2>
+          <div class="room-thumbnails">
+            ${photos.map((photo, index) => `<a class="room-thumbnail" href="${m.url('/images/' + photo.file)}" data-gallery-open="${roomIds[roomIndex]}" data-gallery-start="${index + 1}" aria-label="${escape(`${l.gallery.open} · ${photo.alt[language]}`)}">
+              ${m.image({ file: photo.file.replace('.webp', '-thumb.webp') }, { alt: photo.alt[language] })}
+            </a>`).join('')}
+          </div>
+        </section>` : ''}
+      </div>
+      <aside class="detail-aside">
+        <h2>${escape(relatedTitle)}</h2>
+        <ul>${relatedLinks.map(({ href, label }) => `<li>${link(href, label)}</li>`).join('')}</ul>
+      </aside>
+    </div>
+    ${page === 'contact' ? `<section class="section" id="availability" tabindex="-1" aria-labelledby="availability-title">
+      <div class="wrap dedicated-booking">
+        <h2 id="availability-title">${escape(t.booking.heading)}</h2>
+        ${renderBooking(language, { anchor: false })}
+      </div>
+    </section>` : ''}
+  </article>`;
+}
+
 function metadata(language, page) {
+  const detail = detailPages[language][page];
+  if (detail) return { title: page === 'overview' ? detail.title : `${detail.title} | ${hotel.name}`, description: detail.description };
+  const experience = experienceCopy[language].pages[page];
+  if (experience) return { title: `${experience.title} | ${hotel.name}`, description: experience.lead };
   const t = locales[language];
   const l = pageText[language];
   const p = privacyTexts[language];
   const titles = { ...l.seo, privacy: p.title, notFound: l.notFound };
   const summaries = {
-    rooms: t.rooms.description, restaurant: t.dining.description, location: t.location.description,
+    rooms: t.rooms.description, location: t.location.description,
     privacy: p.intro, notFound: l.notFoundText,
   };
   return page === 'home' ? t.meta : {
@@ -427,13 +617,19 @@ function render(language, page, m, { reviewThemes = [], proposal } = {}) {
   };
   const r = Object.fromEntries(Object.keys(paths[language]).map(pane => [pane, localizedPath(language, pane)]));
   const meta = metadata(language, page);
-  const canonical = !review && page !== 'notFound' && hotel.site + r[page];
-  const booking = (page === 'home' || page === 'rooms') ? '#availability' : bookingHref(language);
-  const hasGallery = page === 'home' || page === 'rooms';
-  const panes = { home: homePage, rooms: roomsPage, restaurant: restaurantPage, location: locationPage, privacy: privacyPage, notFound: notFoundPage };
+  const canonical = !review && page !== 'notFound' && !noIndexPages.has(page) && hotel.site + r[page];
+  const hasBookingForm = ['home', 'rooms', 'offers', 'contact'].includes(page);
+  const booking = hasBookingForm ? '#availability' : bookingHref(language);
+  const isExperience = Object.hasOwn(experiencePhotos, page);
+  const isDetail = Object.hasOwn(detailPages[language], page);
+  const roomIndex = roomPages.indexOf(page);
+  const hasGallery = page === 'home' || page === 'rooms' || roomIndex !== -1 || (isExperience && experiencePhotos[page].length > 1);
+  const panes = { home: homePage, rooms: roomsPage, location: locationPage, privacy: privacyPage, notFound: notFoundPage };
   const navigation = [
-    [r.home + '#hotel', t.nav.hotel, 'hotel'], [r.rooms, t.nav.rooms, 'rooms'],
-    [r.restaurant, t.nav.dining, 'restaurant'], [r.location, t.nav.location, 'location'],
+    [r.overview, t.nav.hotel, 'overview'], [r.rooms, t.nav.rooms, 'rooms'],
+    [r.restaurant, t.nav.dining, 'restaurant'],
+    [r.home + '#esperienze', experienceCopy[language].directoryLink, 'experiences'],
+    [r.location, t.nav.location, 'location'],
   ].map(([href, label, key]) => `<a href="${href}"${page === key ? ' aria-current="page"' : ''}>${escape(label)}</a>`).join('');
   const languageMenu = `<details class="language" data-disclosure>
     <summary aria-label="${language.toUpperCase()} · ${escape(t.ui.language)}: ${t.languageName}">${language.toUpperCase()}${icon('chevron')}</summary>
@@ -447,6 +643,7 @@ function render(language, page, m, { reviewThemes = [], proposal } = {}) {
   const social = hotel.site + m.url('/social.jpg');
   const socialAlt = escape(heroPhotos.alt[language]);
   const font = language === 'ru' ? '/fonts/cormorant-normal-cyrillic.woff2' : '/fonts/cormorant-normal.woff2';
+  const schema = canonical && (page === 'home' ? hotelSchema(m, language) : isDetail && breadcrumbSchema(language, page));
 
   return `<!doctype html>
 <html lang="${language}"${proposal ? ` data-theme="${proposal.key}"` : ''}>
@@ -480,14 +677,16 @@ function render(language, page, m, { reviewThemes = [], proposal } = {}) {
   <link rel="preload" href="${m.url(font)}" as="font" type="font/woff2" crossorigin>
   ${language === 'ru' ? '' : `<link rel="preload" href="${m.url('/fonts/dm-sans-regular.woff2')}" as="font" type="font/woff2" crossorigin>`}
   <link rel="stylesheet" href="${m.url('/styles.css')}">
-  <link rel="stylesheet" href="${m.url('/booking.css')}">
+  ${hasBookingForm ? `<link rel="stylesheet" href="${m.url('/booking.css')}">` : ''}
+  ${page === 'home' || isExperience ? `<link rel="stylesheet" href="${m.url('/experiences.css')}">` : ''}
+  ${isDetail || page === 'location' ? `<link rel="stylesheet" href="${m.url('/details.css')}">` : ''}
   ${review ? `<link rel="stylesheet" href="${m.url('/themes/review.css')}">
   <script src="${m.url('/themes/review.js')}" defer></script>` : ''}
   ${theme ? `<link rel="stylesheet" href="${m.url('/themes/availability.css')}">
   <link rel="stylesheet" href="${m.url(theme.film?.stylesheet ?? `/themes/${theme.key}.css`)}">` : ''}
-  ${page === 'home' && !review ? `<script type="application/ld+json">${JSON.stringify(hotelSchema(m, language)).replaceAll('<', '\\u003c')}</script>` : ''}
+  ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>` : ''}
   <script src="${m.url('/site.js')}" defer></script>
-  ${hasGallery ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${page === 'home' && theme?.film ? `\n  <script src="${m.url(theme.film.script)}" defer></script>` : ''}
+  ${hasBookingForm ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${page === 'home' && theme?.film ? `\n  <script src="${m.url(theme.film.script)}" defer></script>` : ''}
 </head>
 <body>
   <a class="skip" href="#main">${escape(t.ui.skip)}</a>
@@ -498,18 +697,19 @@ function render(language, page, m, { reviewThemes = [], proposal } = {}) {
       <nav class="desktop-nav" aria-label="${escape(t.ui.menu)}">${navigation}</nav>
       <div class="header-actions">
         ${languageMenu}
-        ${link(booking, t.booking.action, 'button header-book', page === 'home' || page === 'rooms' ? 'down' : 'arrow')}
+        ${link(booking, t.booking.action, 'button header-book', hasBookingForm ? 'down' : 'arrow')}
         <details class="mobile-menu" data-disclosure>
           <summary aria-label="${escape(t.ui.menu)}">${icon('menu')}${icon('close')}</summary>
           <nav aria-label="${escape(t.ui.menu)}">
-            ${navigation}${link(r.home + '#contact', t.footer.contact)}
+            ${navigation}${link(r.contact, t.footer.contact)}
             ${review ? link('#confronto', reviewNavigationLabel(language), 'text-link review-return', 'arrow') : ''}
           </nav>
         </details>
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1">${panes[page](language, m, r, theme)}</main>
+  <main id="main" tabindex="-1">${isDetail ? detailPage(language, m, r, page, localizedPath, review)
+    : isExperience ? experiencePage(language, m, r, page) : panes[page](language, m, r, theme)}</main>
   <footer id="contact" class="site-footer">
     <div class="wrap">
       <div class="footer-top">
@@ -522,6 +722,7 @@ function render(language, page, m, { reviewThemes = [], proposal } = {}) {
           ${streetAddress(l)}
           <a href="tel:${hotel.tel}">${escape(hotel.phone)}</a>
           <a href="mailto:${hotel.email}">${escape(hotel.email)}</a>
+          ${page === 'contact' ? '' : link(r.contact, t.footer.contact)}
         </div>
         <div class="footer-reservation">
           ${link(booking, t.booking.action, 'button button-gold')}
@@ -529,17 +730,20 @@ function render(language, page, m, { reviewThemes = [], proposal } = {}) {
       </div>
       <div class="footer-bottom">
         <p>© ${hotel.name} · ${escape(hotel.legalName)} · P. IVA ${hotel.vat} · CIN ${hotel.cin}</p>
-        <a href="${r.privacy}">${escape(t.footer.privacy)}</a>
+        <div class="footer-policies">
+          <a href="${r.privacy}">${escape(t.footer.privacy)}</a>
+          <a href="${r.cookies}">${escape(detailLabels[language].cookies)}</a>
+        </div>
       </div>
     </div>
   </footer>
-  ${hasGallery ? galleryMarkup(m, language) : ''}
+  ${hasGallery ? galleryMarkup(m, language, isExperience ? page : undefined, roomIndex >= 0 ? roomIndex : undefined) : ''}
 </body>
 </html>`;
 }
 
 function sitemap() {
-  const entries = languages.flatMap(language => Object.keys(paths[language]).map(page => {
+  const entries = languages.flatMap(language => Object.keys(paths[language]).filter(page => !noIndexPages.has(page)).map(page => {
     const alternate = languages.map(code => `<xhtml:link rel="alternate" hreflang="${code}" href="${hotel.site + routeFor(code, page)}"/>`).join('');
     return `  <url><loc>${hotel.site + routeFor(language, page)}</loc><lastmod>${lastModified}</lastmod>${alternate}<xhtml:link rel="alternate" hreflang="x-default" href="${hotel.site + routeFor('it', page)}"/></url>`;
   }));
@@ -574,7 +778,7 @@ export async function build({ review = false, directory = review ? reviewOutput 
       review ? { reviewThemes, proposal: baselineProposal } : undefined));
   }
   if (review) documents.set('/proposte/', renderReview(m, reviewThemes));
-  await validateSite(documents, new Set(Object.values(assets.urls)), hotel.site);
+  await validateSite(documents, new Set(Object.values(assets.urls)), review ? 'http://localhost' : hotel.site);
   await Promise.all([...documents].map(async ([route, html]) => {
     const filename = join(directory, route, route.endsWith('/') ? 'index.html' : '');
     await mkdir(dirname(filename), { recursive: true });

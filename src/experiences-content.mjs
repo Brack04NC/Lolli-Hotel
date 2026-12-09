@@ -1,0 +1,380 @@
+const officialSite = 'https://www.lollihotel.it';
+
+export const experienceSources = {
+  restaurant: officialSite + '/ristorante-hotel-lolli-sanremo/',
+  breakfast: officialSite + '/colazioni-lolli-hotel-sanremo/',
+  solarium: officialSite + '/solarium-lolli-hotel-sanremo/',
+  family: officialSite + '/servizio-bimbi/',
+  offers: officialSite + '/offerte-promozioni-hotel-sanremo-lolli-palace/',
+};
+
+export const experienceCopy = {
+  it: {
+    directoryTitle: 'Servizi e offerte',
+    directoryLink: 'Servizi',
+    galleryTitle: 'Fotografie',
+    relatedTitle: 'Scopri anche',
+    pages: {
+      restaurant: {
+        nav: 'Ristorante',
+        eyebrow: 'Ristorante Liberty',
+        title: 'Cucina ligure con vista mare',
+        lead: 'Pasta fresca, pesce e pasticceria della casa al ristorante Liberty, affacciato sul mare di Sanremo.',
+        heading: 'Dalla sala panoramica ai terrazzini',
+        body: [
+          'Il Liberty propone un menù alla carta e un menù del giorno con ricette della tradizione ligure e mediterranea. Tra le specialità della casa ci sono tagliatelle verdi, gnocchi di patate e ravioli.',
+          'In estate puoi chiedere un tavolo sui terrazzini privati. Il ristorante accoglie anche pranzi di famiglia, cerimonie e cene di lavoro.',
+        ],
+        highlights: [
+          { label: 'In cucina', text: 'Pesce, pasta fresca e dolci preparati in casa con proposte di stagione.' },
+          { label: 'Prenotazioni', text: 'Contatta la reception per un tavolo, una cena in terrazza o un evento privato.' },
+        ],
+        cta: 'Chiama per prenotare un tavolo',
+      },
+      breakfast: {
+        nav: 'Colazione',
+        eyebrow: 'Colazione a buffet',
+        title: 'Colazione con vista sul mare',
+        lead: 'Brioche e torte della casa, pane di Triora e un buffet dolce e salato nella sala panoramica.',
+        heading: 'Dal forno al buffet',
+        body: [
+          'Al buffet trovi brioche, crostate, frutta fresca e confetture della casa, oltre a uova, formaggi, salumi e pane di Triora cotto a legna.',
+          'La colazione è servita nella sala vista mare al secondo piano. L’hotel offre anche la possibilità di fare colazione sui terrazzini, all’ombra delle palme.',
+        ],
+        highlights: [
+          { label: 'Orario', text: 'Dalle 07:30 alle 10:30.' },
+          { label: 'Esigenze alimentari', text: 'Chiedi al personale quali opzioni sono disponibili per allergie o intolleranze.' },
+        ],
+        cta: 'Chiama la reception',
+      },
+      solarium: {
+        nav: 'Solarium',
+        eyebrow: 'Terrazza panoramica',
+        title: 'Il solarium sopra il mare',
+        lead: 'All’ultimo piano del Lolli Palace, i lettini del solarium si affacciano sul Mar Ligure e sui tetti di Sanremo.',
+        heading: 'Una pausa all’ultimo piano',
+        body: [
+          'Il solarium si trova sopra le junior suite ed è a disposizione degli ospiti dell’hotel. Puoi prendere il sole sui lettini o scegliere la terrazza per un aperitivo al tramonto.',
+        ],
+        highlights: [
+          { label: 'Dove', text: 'All’ultimo piano dell’hotel, con vista sul mare e sulla città.' },
+          { label: 'Servizi', text: 'Lettini per gli ospiti e servizio bar sulla terrazza.' },
+        ],
+        cta: 'Chiama la reception',
+      },
+      family: {
+        nav: 'Famiglie',
+        eyebrow: 'In viaggio con i bambini',
+        title: 'Servizi per famiglie a Sanremo',
+        lead: 'Passeggino e scaldabiberon su richiesta, menù per bambini al ristorante e biciclette con seggiolino a noleggio di fronte all’hotel.',
+        heading: 'Prima di partire con i bambini',
+        body: [
+          'Quando prenoti, chiedi alla reception un passeggino di cortesia o uno scaldabiberon in camera. In hotel trovi libri e giochi per bambini. Il ristorante propone un menù dedicato e mette a disposizione un kit da disegno.',
+          'Di fronte all’hotel, un noleggio convenzionato propone biciclette con seggiolino per scoprire la pista ciclabile della Riviera. La reception può darti informazioni anche sul servizio di babysitting a pagamento.',
+        ],
+        highlights: [
+          { label: 'Su richiesta alla prenotazione', text: 'Passeggino di cortesia e scaldabiberon in camera.' },
+          { label: 'Al ristorante', text: 'Menù bambini e kit da disegno.' },
+          { label: 'Servizi aggiuntivi', text: 'Babysitting a pagamento e sconto sul noleggio convenzionato di bici con seggiolino.' },
+        ],
+        cta: 'Scrivi alla reception',
+      },
+      offers: {
+        nav: 'Offerte',
+        eyebrow: 'Soggiorni a Sanremo',
+        title: 'Offerte e formule di soggiorno',
+        lead: 'Una settimana al mare, un fine settimana lungo o un soggiorno in famiglia. Scopri le formule pubblicate da Lolli Palace Hotel.',
+        heading: 'Quando si applicano le offerte',
+        body: [
+          'Il sito dell’hotel ha pubblicato queste formule nel 2016. Prima di prenotare, chiedi alla reception quali sono disponibili per le tue date, la camera prevista, il prezzo finale e le condizioni applicabili.',
+        ],
+        highlights: [
+          { label: 'Prenota prima', text: 'Formula con prima colazione, per prenotazioni effettuate oltre 90 giorni prima dell’arrivo.' },
+          { label: 'Sette notti al prezzo di sei', text: 'Formula settimanale in camera standard in bassa e media stagione, secondo disponibilità.' },
+          { label: 'Pagamento anticipato', text: 'Formula con prima colazione e pagamento immediato con carta di credito. Non rimborsabile e secondo disponibilità.' },
+          { label: 'Family Plan', text: 'Almeno sette notti in mezza pensione in bassa e media stagione, secondo disponibilità.' },
+          { label: 'Da domenica a giovedì', text: 'Quattro notti in mezza pensione per due persone, in bassa e media stagione, secondo disponibilità. Esclusi i periodi di manifestazioni a Sanremo.' },
+          { label: 'Da giovedì a domenica', text: 'Tre notti in camera doppia con prima colazione in bassa e media stagione, secondo disponibilità. Esclusi i periodi di manifestazioni a Sanremo.' },
+          { label: 'Quattro notti al prezzo di tre', text: 'Formula in camera standard con prima colazione in bassa e media stagione, secondo disponibilità.' },
+        ],
+        cta: 'Verifica disponibilità',
+      },
+    },
+  },
+  en: {
+    directoryTitle: 'Hotel services and offers',
+    directoryLink: 'Services',
+    galleryTitle: 'Photos',
+    relatedTitle: 'Explore more',
+    pages: {
+      restaurant: {
+        nav: 'Restaurant',
+        eyebrow: 'Liberty Restaurant',
+        title: 'Ligurian cooking with sea views',
+        lead: 'Fresh pasta, seafood and house-made pastries at Liberty Restaurant, overlooking the coast in Sanremo.',
+        heading: 'The sea-view dining room and terraces',
+        body: [
+          'Liberty offers an à la carte menu and a daily menu with Ligurian and Mediterranean dishes. House specialities include green tagliatelle, potato gnocchi and ravioli.',
+          'In summer, you can ask for a table on one of the private terraces. The restaurant also welcomes family gatherings, celebrations and business dinners.',
+        ],
+        highlights: [
+          { label: 'From the kitchen', text: 'Seafood, fresh pasta, house-made desserts and seasonal dishes.' },
+          { label: 'Reservations', text: 'Contact reception to ask about a table, dinner on the terrace or a private event.' },
+        ],
+        cta: 'Call to book a table',
+      },
+      breakfast: {
+        nav: 'Breakfast',
+        eyebrow: 'Buffet breakfast',
+        title: 'Breakfast overlooking the sea',
+        lead: 'House-made pastries, Triora bread and a spread of sweet and savoury dishes in the sea-view dining room.',
+        heading: 'From the oven to the buffet',
+        body: [
+          'Choose from pastries, fruit tarts, fresh fruit and house-made jams, alongside eggs, cheeses, cured meats and wood-fired bread from Triora.',
+          'Breakfast is served in the sea-view dining room on the second floor. The hotel also offers breakfast on small terraces shaded by palm trees.',
+        ],
+        highlights: [
+          { label: 'Hours', text: 'From 07:30 to 10:30.' },
+          { label: 'Dietary requirements', text: 'Ask the staff about options for any allergies or intolerances.' },
+        ],
+        cta: 'Call reception',
+      },
+      solarium: {
+        nav: 'Sun terrace',
+        eyebrow: 'Rooftop terrace',
+        title: 'A sun terrace above the sea',
+        lead: 'On the top floor of Lolli Palace, the sun loungers look out across the Ligurian Sea and the rooftops of Sanremo.',
+        heading: 'A break on the rooftop',
+        body: [
+          'The sun terrace is above the junior suites and is open to hotel guests. Take a break on a lounger or come up for an aperitif as the sun sets.',
+        ],
+        highlights: [
+          { label: 'Location', text: 'On the top floor of the hotel, overlooking the sea and the town.' },
+          { label: 'On the terrace', text: 'Sun loungers for hotel guests and bar service.' },
+        ],
+        cta: 'Call reception',
+      },
+      family: {
+        nav: 'Families',
+        eyebrow: 'Travelling with children',
+        title: 'Family services in Sanremo',
+        lead: 'A pushchair and bottle warmer on request, a children’s menu and bikes with child seats available to hire across from the hotel.',
+        heading: 'Before you travel with children',
+        body: [
+          'When you book, ask reception about a complimentary pushchair or an in-room bottle warmer. Children’s books and games are available at the hotel. The restaurant offers a children’s menu and drawing supplies.',
+          'A partner rental shop across from the hotel has bicycles with child seats for exploring the Riviera cycle path. Reception can also tell you about the paid babysitting service.',
+        ],
+        highlights: [
+          { label: 'Request when booking', text: 'Complimentary pushchair and in-room bottle warmer.' },
+          { label: 'At the restaurant', text: 'Children’s menu and drawing supplies.' },
+          { label: 'Additional services', text: 'Paid babysitting and discounted hire of bikes with child seats from a partner shop.' },
+        ],
+        cta: 'Email reception',
+      },
+      offers: {
+        nav: 'Offers',
+        eyebrow: 'Stays in Sanremo',
+        title: 'Offers and stay packages',
+        lead: 'A week by the sea, a long weekend or a family holiday. Explore the packages published by Lolli Palace Hotel.',
+        heading: 'When each offer applies',
+        body: [
+          'The hotel first published these packages in 2016. Contact reception before booking to confirm what is available for your dates, the room included, the final price and the applicable terms.',
+        ],
+        highlights: [
+          { label: 'Book early', text: 'Bed and breakfast package for bookings made more than 90 days before arrival.' },
+          { label: 'Seven nights for the price of six', text: 'A week in a standard room in the low or mid season, subject to availability.' },
+          { label: 'Advance payment', text: 'Bed and breakfast with immediate credit card payment. Non-refundable and subject to availability.' },
+          { label: 'Family Plan', text: 'At least seven nights with half board in the low or mid season, subject to availability.' },
+          { label: 'Sunday to Thursday', text: 'Four nights with half board for two people in the low or mid season, subject to availability. Excludes dates when events take place in Sanremo.' },
+          { label: 'Thursday to Sunday', text: 'Three nights in a double room with breakfast in the low or mid season, subject to availability. Excludes dates when events take place in Sanremo.' },
+          { label: 'Four nights for the price of three', text: 'A standard room with breakfast in the low or mid season, subject to availability.' },
+        ],
+        cta: 'Check availability',
+      },
+    },
+  },
+  fr: {
+    directoryTitle: 'Services et offres de l’hôtel',
+    directoryLink: 'Services',
+    galleryTitle: 'Photographies',
+    relatedTitle: 'À découvrir aussi',
+    pages: {
+      restaurant: {
+        nav: 'Restaurant',
+        eyebrow: 'Restaurant Liberty',
+        title: 'Cuisine ligure avec vue sur la mer',
+        lead: 'Pâtes fraîches, poissons et pâtisseries maison au restaurant Liberty, face à la mer de Sanremo.',
+        heading: 'La salle panoramique et les terrasses',
+        body: [
+          'Le Liberty sert des plats à la carte et un menu du jour inspirés des cuisines ligure et méditerranéenne. Les spécialités maison comprennent des tagliatelles vertes, des gnocchis de pommes de terre et des raviolis.',
+          'En été, vous pouvez demander une table sur l’une des terrasses privées. Le restaurant accueille également les repas de famille, les réceptions et les dîners d’affaires.',
+        ],
+        highlights: [
+          { label: 'En cuisine', text: 'Poissons, pâtes fraîches, desserts maison et plats de saison.' },
+          { label: 'Réservations', text: 'Contactez la réception pour une table, un dîner en terrasse ou un événement privé.' },
+        ],
+        cta: 'Appeler pour réserver une table',
+      },
+      breakfast: {
+        nav: 'Petit-déjeuner',
+        eyebrow: 'Petit-déjeuner buffet',
+        title: 'Petit-déjeuner face à la mer',
+        lead: 'Brioches et gâteaux maison, pain de Triora et buffet sucré-salé dans la salle panoramique.',
+        heading: 'Du four au buffet',
+        body: [
+          'Le buffet propose brioches, tartes, fruits frais et confitures maison, mais aussi des œufs, des fromages, de la charcuterie et du pain de Triora cuit au feu de bois.',
+          'Le petit-déjeuner est servi dans la salle avec vue sur la mer au deuxième étage. L’hôtel propose aussi de prendre le petit-déjeuner sur les terrasses à l’ombre des palmiers.',
+        ],
+        highlights: [
+          { label: 'Horaires', text: 'De 7 h 30 à 10 h 30.' },
+          { label: 'Besoins alimentaires', text: 'En cas d’allergie ou d’intolérance, demandez au personnel quelles options sont disponibles.' },
+        ],
+        cta: 'Appeler la réception',
+      },
+      solarium: {
+        nav: 'Solarium',
+        eyebrow: 'Terrasse panoramique',
+        title: 'Un solarium face à la mer',
+        lead: 'Au dernier étage du Lolli Palace, les transats du solarium dominent la mer de Ligurie et les toits de Sanremo.',
+        heading: 'Une pause au dernier étage',
+        body: [
+          'Situé au-dessus des suites junior, le solarium est à la disposition des clients de l’hôtel. Vous pouvez profiter d’un transat ou prendre l’apéritif sur la terrasse au coucher du soleil.',
+        ],
+        highlights: [
+          { label: 'Emplacement', text: 'Au dernier étage de l’hôtel, avec vue sur la mer et la ville.' },
+          { label: 'Sur la terrasse', text: 'Transats pour les clients de l’hôtel et service de bar.' },
+        ],
+        cta: 'Appeler la réception',
+      },
+      family: {
+        nav: 'Familles',
+        eyebrow: 'Voyager avec des enfants',
+        title: 'Services pour les familles à Sanremo',
+        lead: 'Poussette et chauffe-biberon sur demande, menu enfant et location de vélos équipés de sièges enfant devant l’hôtel.',
+        heading: 'Avant votre départ en famille',
+        body: [
+          'À la réservation, demandez à la réception une poussette de prêt ou un chauffe-biberon dans votre chambre. L’hôtel dispose de livres et de jeux pour enfants. Le restaurant propose un menu enfant et un kit de dessin.',
+          'En face de l’hôtel, un loueur partenaire propose des vélos avec siège enfant pour découvrir la piste cyclable de la Riviera. La réception peut également vous renseigner sur le service de garde d’enfants payant.',
+        ],
+        highlights: [
+          { label: 'Sur demande à la réservation', text: 'Poussette de prêt et chauffe-biberon dans la chambre.' },
+          { label: 'Au restaurant', text: 'Menu enfant et kit de dessin.' },
+          { label: 'Services supplémentaires', text: 'Garde d’enfants payante et réduction chez le loueur partenaire de vélos avec siège enfant.' },
+        ],
+        cta: 'Écrire à la réception',
+      },
+      offers: {
+        nav: 'Offres',
+        eyebrow: 'Séjours à Sanremo',
+        title: 'Offres et formules de séjour',
+        lead: 'Une semaine au bord de la mer, un week-end prolongé ou un séjour en famille. Retrouvez les formules publiées par le Lolli Palace Hotel.',
+        heading: 'Conditions des offres',
+        body: [
+          'L’hôtel a publié ces formules en 2016. Avant de réserver, contactez la réception pour connaître les formules disponibles à vos dates, la chambre prévue, le prix final et les conditions applicables.',
+        ],
+        highlights: [
+          { label: 'Réservation anticipée', text: 'Formule avec petit-déjeuner pour les réservations effectuées plus de 90 jours avant l’arrivée.' },
+          { label: 'Sept nuits au prix de six', text: 'Une semaine en chambre standard en basse et moyenne saison, sous réserve de disponibilité.' },
+          { label: 'Paiement anticipé', text: 'Formule avec petit-déjeuner et paiement immédiat par carte bancaire. Non remboursable et sous réserve de disponibilité.' },
+          { label: 'Family Plan', text: 'Au moins sept nuits en demi-pension en basse et moyenne saison, sous réserve de disponibilité.' },
+          { label: 'Du dimanche au jeudi', text: 'Quatre nuits en demi-pension pour deux personnes en basse et moyenne saison, sous réserve de disponibilité. Hors périodes de manifestations à Sanremo.' },
+          { label: 'Du jeudi au dimanche', text: 'Trois nuits en chambre double avec petit-déjeuner en basse et moyenne saison, sous réserve de disponibilité. Hors périodes de manifestations à Sanremo.' },
+          { label: 'Quatre nuits au prix de trois', text: 'Chambre standard avec petit-déjeuner en basse et moyenne saison, sous réserve de disponibilité.' },
+        ],
+        cta: 'Voir les disponibilités',
+      },
+    },
+  },
+  ru: {
+    directoryTitle: 'Услуги и предложения отеля',
+    directoryLink: 'Услуги',
+    galleryTitle: 'Фотографии',
+    relatedTitle: 'Смотрите также',
+    pages: {
+      restaurant: {
+        nav: 'Ресторан',
+        eyebrow: 'Ресторан Liberty',
+        title: 'Лигурийская кухня с видом на море',
+        lead: 'Свежая паста, рыба и домашняя выпечка в ресторане Liberty на побережье Сан-Ремо.',
+        heading: 'Панорамный зал и террасы',
+        body: [
+          'В ресторане Liberty предлагают блюда по меню и меню дня с лигурийскими и средиземноморскими специалитетами. В числе фирменных блюд — зелёные тальятелле, картофельные ньокки и равиоли.',
+          'Летом можно заказать столик на одной из террас. В ресторане также проводят семейные обеды, торжества и деловые ужины.',
+        ],
+        highlights: [
+          { label: 'Кухня', text: 'Рыба, свежая паста, домашние десерты и сезонные блюда.' },
+          { label: 'Бронирование', text: 'Свяжитесь со стойкой регистрации, чтобы заказать столик, ужин на террасе или частное мероприятие.' },
+        ],
+        cta: 'Позвонить и заказать столик',
+      },
+      breakfast: {
+        nav: 'Завтрак',
+        eyebrow: 'Завтрак «шведский стол»',
+        title: 'Завтрак с видом на море',
+        lead: 'Домашние бриоши и пироги, хлеб из Триоры и шведский стол в панорамном зале.',
+        heading: 'Из печи к завтраку',
+        body: [
+          'На шведском столе — бриоши, пироги, свежие фрукты и домашние джемы, а также яйца, сыры, мясные закуски и хлеб из Триоры, выпеченный в дровяной печи.',
+          'Завтрак подают в зале с видом на море на втором этаже. В отеле также можно позавтракать на террасах в тени пальм.',
+        ],
+        highlights: [
+          { label: 'Время', text: 'С 07:30 до 10:30.' },
+          { label: 'Особенности питания', text: 'При аллергии или пищевой непереносимости уточните доступные варианты у персонала.' },
+        ],
+        cta: 'Позвонить в отель',
+      },
+      solarium: {
+        nav: 'Терраса',
+        eyebrow: 'Панорамная терраса',
+        title: 'Терраса для загара над морем',
+        lead: 'С шезлонгов на верхнем этаже Lolli Palace открывается вид на Лигурийское море и крыши Сан-Ремо.',
+        heading: 'Отдых на верхнем этаже',
+        body: [
+          'Терраса расположена над полулюксами и открыта для гостей отеля. Здесь можно позагорать в шезлонге или выпить аперитив на закате.',
+        ],
+        highlights: [
+          { label: 'Где', text: 'На верхнем этаже отеля, с видом на море и город.' },
+          { label: 'На террасе', text: 'Шезлонги для гостей отеля и обслуживание из бара.' },
+        ],
+        cta: 'Позвонить в отель',
+      },
+      family: {
+        nav: 'Для семей',
+        eyebrow: 'Путешествие с детьми',
+        title: 'Услуги для семей в Сан-Ремо',
+        lead: 'Коляска и подогреватель для бутылочек по запросу, детское меню и прокат велосипедов с детскими креслами напротив отеля.',
+        heading: 'Что можно подготовить к поездке',
+        body: [
+          'При бронировании попросите предоставить коляску или поставить в номер подогреватель для бутылочек. В отеле есть детские книги и игры. В ресторане предлагают детское меню и набор для рисования.',
+          'В прокате напротив отеля можно взять велосипед с детским креслом для поездки по велодорожке Ривьеры. На стойке регистрации подскажут, как заказать платные услуги няни.',
+        ],
+        highlights: [
+          { label: 'По запросу при бронировании', text: 'Коляска во временное пользование и подогреватель для бутылочек в номере.' },
+          { label: 'В ресторане', text: 'Детское меню и набор для рисования.' },
+          { label: 'Дополнительные услуги', text: 'Платные услуги няни и скидка на прокат велосипедов с детскими креслами у партнёра отеля.' },
+        ],
+        cta: 'Написать в отель',
+      },
+      offers: {
+        nav: 'Предложения',
+        eyebrow: 'Отдых в Сан-Ремо',
+        title: 'Предложения на проживание',
+        lead: 'Неделя у моря, длинные выходные или семейный отпуск. Посмотрите варианты проживания, опубликованные отелем Lolli Palace.',
+        heading: 'Условия предложений',
+        body: [
+          'Отель опубликовал эти предложения в 2016 году. Перед бронированием уточните на стойке регистрации, какие из них доступны на ваши даты, какая категория номера предусмотрена и каковы итоговая стоимость и условия.',
+        ],
+        highlights: [
+          { label: 'Раннее бронирование', text: 'Проживание с завтраком при бронировании более чем за 90 дней до заезда.' },
+          { label: 'Семь ночей по цене шести', text: 'Неделя в стандартном номере в низкий или средний сезон при наличии мест.' },
+          { label: 'Предоплата', text: 'Проживание с завтраком и немедленной оплатой банковской картой. Оплата не возвращается. Предложение действует при наличии мест.' },
+          { label: 'Family Plan', text: 'От семи ночей с полупансионом в низкий или средний сезон при наличии мест.' },
+          { label: 'С воскресенья по четверг', text: 'Четыре ночи с полупансионом для двоих в низкий или средний сезон при наличии мест. Исключаются даты мероприятий в Сан-Ремо.' },
+          { label: 'С четверга по воскресенье', text: 'Три ночи в двухместном номере с завтраком в низкий или средний сезон при наличии мест. Исключаются даты мероприятий в Сан-Ремо.' },
+          { label: 'Четыре ночи по цене трёх', text: 'Стандартный номер с завтраком в низкий или средний сезон при наличии мест.' },
+        ],
+        cta: 'Проверить наличие мест',
+      },
+    },
+  },
+};

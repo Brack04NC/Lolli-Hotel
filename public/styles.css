@@ -463,7 +463,8 @@ body:has(.gallery-dialog[open]) { overflow: hidden; }
   font-size: .8rem;
 }
 .footer-bottom > p { padding-block: .7rem; }
-.footer-bottom > a { display: flex; align-items: center; min-height: 44px; }
+.footer-policies { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.footer-policies a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 960px) {
   :root { --header: 70px; }

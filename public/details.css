@@ -1,0 +1,298 @@
+.detail-hero {
+  color: var(--detail-hero-ink, var(--ink));
+  background: var(--detail-hero-tint, var(--stone));
+  border-bottom: 1px solid var(--detail-hero-rule, var(--rule));
+}
+
+.detail-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: clamp(1.75rem, 4.7vw, 4.65rem);
+}
+
+.detail-hero--photo .detail-hero-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+}
+
+.detail-copy {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+  gap: clamp(.85rem, 1.9vw, 1.5rem);
+}
+
+.detail-parent.text-link {
+  gap: .55rem;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--detail-hero-link, var(--accent-dark));
+  overflow-wrap: anywhere;
+}
+
+.detail-parent .icon {
+  order: -1;
+}
+
+.detail-copy h1 {
+  max-width: 21ch;
+  font-size: clamp(3rem, 5.85vw, 6.25rem);
+  letter-spacing: -.052em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.detail-intro {
+  max-width: 49ch;
+  color: var(--detail-hero-muted, var(--subtle));
+  font-size: clamp(1rem, 1.34vw, 1.2rem);
+  overflow-wrap: anywhere;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  max-width: 100%;
+}
+
+.detail-actions :is(.button, .text-link) {
+  max-width: 100%;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.detail-actions .text-link {
+  color: var(--detail-hero-link, var(--accent-dark));
+}
+
+.detail-image {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  border: 1px solid var(--detail-hero-rule, var(--rule));
+  border-radius: var(--detail-radius, 0);
+  background: var(--paper);
+}
+
+.detail-image--archive {
+  aspect-ratio: auto;
+}
+
+.detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.85rem, 5.5vw, 5.45rem);
+  padding-block: clamp(2.2rem, 5.45vw, 5.5rem);
+}
+
+.detail-body:has(> .detail-aside) {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .66fr);
+}
+
+.detail-content {
+  max-width: 68ch;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-section {
+  display: grid;
+  gap: .85rem;
+}
+
+.detail-section + .detail-section {
+  margin-top: clamp(1.45rem, 3.3vw, 2.85rem);
+  padding-top: clamp(1.35rem, 2.9vw, 2.45rem);
+  border-top: 1px solid var(--rule);
+}
+
+.detail-section h2 {
+  font-size: clamp(2.2rem, 4.15vw, 3.95rem);
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.detail-section :is(p, ul, ol) {
+  color: var(--subtle);
+}
+
+.detail-section :is(ul, ol):not(.fact-list) {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.detail-section ul:not(.fact-list) {
+  list-style: disc;
+}
+
+.detail-section li::marker {
+  color: var(--accent-dark);
+}
+
+.detail-section p > a {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.detail-aside {
+  min-width: 0;
+  padding: clamp(1.15rem, 3vw, 2.15rem);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--detail-radius, 0);
+  background: var(--white);
+}
+
+.detail-aside h2,
+.detail-directory h2 {
+  font-size: clamp(1.85rem, 3vw, 2.85rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.detail-aside h2 + ul {
+  margin-top: .75rem;
+}
+
+.detail-aside li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.detail-aside li a,
+.detail-directory li a {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  color: var(--accent-dark);
+  font-size: .91rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.detail-aside li a:hover,
+.detail-directory li a:hover {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.detail-aside li a:focus-visible,
+.detail-directory li a:focus-visible {
+  outline-offset: -2px;
+}
+
+.detail-aside li .text-link::after,
+.detail-directory li .text-link::after {
+  display: none;
+}
+
+.detail-directory {
+  display: grid;
+  min-width: 0;
+  gap: .85rem;
+  margin-block: clamp(1.15rem, 3.2vw, 2.65rem);
+  padding-top: clamp(.9rem, 2.4vw, 1.65rem);
+  border-top: 1px solid var(--rule);
+}
+
+.detail-directory ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: .65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-directory li a {
+  height: 100%;
+  padding: .67rem .9rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--detail-radius, 0);
+  background: var(--white);
+}
+
+.detail-directory li a:hover {
+  border-color: var(--accent);
+}
+
+.detail-hero a:focus-visible {
+  outline-color: var(--detail-hero-link, var(--accent-dark));
+}
+
+.detail-section a:focus-visible {
+  outline-color: var(--accent-dark);
+}
+
+html[data-theme="riviera"] {
+  --detail-radius: .45rem;
+}
+
+html[data-theme="liberty"] {
+  --detail-hero-tint: var(--liberty-night);
+  --detail-hero-ink: var(--liberty-ivory);
+  --detail-hero-muted: var(--liberty-aged);
+  --detail-hero-link: var(--gold);
+  --detail-hero-rule: var(--liberty-brass);
+}
+
+html[data-theme="liberty"] .detail-actions .button:not(.button-accent, .button-gold) {
+  color: var(--liberty-night);
+  background: var(--gold);
+}
+
+html[data-theme="liberty"] .detail-actions .button:not(.button-accent, .button-gold):hover {
+  background: var(--liberty-ivory);
+}
+
+html[data-theme="brezza"] {
+  --detail-radius: var(--brezza-radius);
+}
+
+html[data-theme="brezza"] .detail-image {
+  box-shadow: var(--brezza-shadow);
+}
+
+html[data-theme="drone"] {
+  --detail-hero-tint: color-mix(in srgb, var(--drone-ink) 5%, var(--paper));
+  --detail-hero-rule: var(--drone-rule);
+}
+
+@media (max-width: 790px) {
+  .detail-hero--photo .detail-hero-inner,
+  .detail-body:has(> .detail-aside) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-copy h1 {
+    font-size: clamp(2.6rem, 9.1vw, 4.8rem);
+  }
+
+  .detail-hero-inner {
+    gap: 1.3rem;
+  }
+}
+
+@media (min-width: 580px) and (max-width: 790px) and (orientation: landscape) and (max-height: 520px) {
+  .detail-hero--photo .detail-hero-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-copy h1 {
+    font-size: clamp(2.25rem, 5vw, 3.65rem);
+  }
+}

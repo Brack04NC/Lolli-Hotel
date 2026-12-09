@@ -4,12 +4,20 @@ import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transform } from 'esbuild';
 import sharp from 'sharp';
+import { experiencePhotos } from './experience-photos.mjs';
+import { guidePhotos } from './guide-photos.mjs';
+import { droneProposal } from './proposals.mjs';
 
 const imageExtensions = new Set(['.webp', '.jpg', '.jpeg', '.png', '.avif', '.gif']);
 const fingerprintedExtensions = new Set([
   ...imageExtensions, '.svg', '.woff', '.woff2', '.css', '.js', '.mp4',
 ]);
 const sourceExtensions = new Set(['.css', '.js']);
+const responsiveWidths = new Map([
+  ...Object.values(experiencePhotos).map(([photo]) => [`/images/${photo.file}`, 640]),
+  ...Object.values(guidePhotos).map(photo => [`/images/${photo.file}`, 640]),
+  [droneProposal.hero.file, 768],
+]);
 
 async function publicFiles(root, prefix = '/') {
   const entries = await readdir(join(root, prefix.slice(1)), { withFileTypes: true });
@@ -70,6 +78,14 @@ export async function prepareAssets(publicDir, outDir, { review = false } = {}) 
       photos[path] = { width, height };
     }
     await emit(path, bytes, fingerprintedExtensions.has(extension));
+    const compactWidth = responsiveWidths.get(path);
+    if (compactWidth && photos[path].width > compactWidth) {
+      const compactPath = path.replace(/\.webp$/, `-${compactWidth}w.webp`);
+      const { data, info } = await sharp(bytes).resize({ width: compactWidth }).webp({ quality: 84 }).toBuffer({ resolveWithObject: true });
+      photos[compactPath] = { width: info.width, height: info.height };
+      photos[path].sources = [compactPath, path].map(file => ({ file }));
+      await emit(compactPath, data, true);
+    }
   }));
 
   await Promise.all(files.filter(path => sourceExtensions.has(extname(path))).map(async path => {
