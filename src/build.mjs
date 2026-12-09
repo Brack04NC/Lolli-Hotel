@@ -151,12 +151,16 @@ function intro(title, text, eyebrow = '') {
 }
 
 function filmPlayer(language, m, film) {
-  const { play, pause, replay } = film.controls[language];
-  return `<video id="hero-film" class="drone-film" data-film-source="${m.url(film.file)}" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-        <button type="button" class="drone-control" data-film-toggle aria-controls="hero-film" data-play="${escape(play)}" data-pause="${escape(pause)}" data-replay="${escape(replay)}" hidden>
-          <span class="drone-play-icon">${icon('play')}</span><span class="drone-pause-icon">${icon('pause')}</span>
-          <span data-film-label>${escape(play)}</span>
-        </button>`;
+  const { play, pause, replay, original } = film.controls[language];
+  const source = m.url(film.file);
+  return `<video id="hero-film" class="drone-film" data-film-source="${source}" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <div class="drone-actions">
+          <button type="button" class="drone-control" data-film-toggle aria-controls="hero-film" data-play="${escape(play)}" data-pause="${escape(pause)}" data-replay="${escape(replay)}" hidden>
+            <span class="drone-play-icon">${icon('play')}</span><span class="drone-pause-icon">${icon('pause')}</span>
+            <span data-film-label>${escape(play)}</span>
+          </button>
+          <a class="drone-control drone-original" href="${source}" aria-label="${escape(original)}" title="${escape(original)}">${icon('expand')}</a>
+        </div>`;
 }
 
 function previewAvailability(language, note) {
@@ -176,8 +180,17 @@ function homePage(language, m, routes, theme) {
   const hero = theme?.hero ?? heroPhotos;
   const [title1, title2] = theme?.headline?.[language] ?? [t.hero.title1, t.hero.title2];
   const roomFocus = theme?.key === 'brezza';
+  const heroMedia = `<div class="hero-media${theme?.film ? ' drone-media' : ''}"${theme?.film ? ' data-hero-film' : ''}>
+        ${m.image(hero, {
+          alt: hero.alt[language], eager: true, className: 'hero-image',
+          sizes: theme?.heroSizes ?? '(min-width: 1000px) 54vw, (min-width: 701px) 48vw, 92vw',
+        })}
+        ${theme?.heroDetail ? m.image(theme.heroDetail, {
+          alt: theme.heroDetail.alt[language], className: 'hero-detail',
+        }) : ''}${theme?.film ? '\n        ' + filmPlayer(language, m, theme.film) : ''}
+      </div>`;
   return `<section class="hero${theme ? '' : ' hero--with-booking'}" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-grid">${theme?.film ? '\n      ' + heroMedia : ''}
       <div class="hero-inner">
         <div class="hero-message">
           <p class="eyebrow hero-location">${escape(t.hero.eyebrow)}</p>
@@ -186,16 +199,7 @@ function homePage(language, m, routes, theme) {
         </div>
         ${theme ? '' : renderBooking(language)}
         ${link(roomFocus ? '#rooms' : '#hotel', roomFocus ? t.rooms.link : t.hero.discover, 'text-link', 'down')}
-      </div>
-      <div class="hero-media${theme?.film ? ' drone-media' : ''}"${theme?.film ? ' data-hero-film' : ''}>
-        ${m.image(hero, {
-          alt: hero.alt[language], eager: true, className: 'hero-image',
-          sizes: theme?.heroSizes ?? '(min-width: 1000px) 54vw, (min-width: 701px) 48vw, 92vw',
-        })}
-        ${theme?.heroDetail ? m.image(theme.heroDetail, {
-          alt: theme.heroDetail.alt[language], className: 'hero-detail',
-        }) : ''}${theme?.film ? '\n        ' + filmPlayer(language, m, theme.film) : ''}
-      </div>
+      </div>${theme?.film ? '' : '\n      ' + heroMedia}
     </div>
   </section>
   <div class="visit"><div class="wrap visit-grid">

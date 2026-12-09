@@ -81,10 +81,10 @@ export const droneProposal = {
     stylesheet: '/themes/drone/film.css',
     script: '/themes/drone/player.js',
     controls: {
-      it: { play: 'Riproduci il video', pause: 'Metti in pausa', replay: 'Riguarda il video' },
-      en: { play: 'Play video', pause: 'Pause video', replay: 'Replay video' },
-      fr: { play: 'Lire la vidéo', pause: 'Mettre en pause', replay: 'Revoir la vidéo' },
-      ru: { play: 'Смотреть видео', pause: 'Пауза', replay: 'Повторить видео' },
+      it: { play: 'Riproduci il video', pause: 'Metti in pausa', replay: 'Riguarda il video', original: 'Inquadratura originale' },
+      en: { play: 'Play video', pause: 'Pause video', replay: 'Replay video', original: 'Original framing' },
+      fr: { play: 'Lire la vidéo', pause: 'Mettre en pause', replay: 'Revoir la vidéo', original: 'Cadrage original' },
+      ru: { play: 'Смотреть видео', pause: 'Пауза', replay: 'Повторить видео', original: 'Исходный кадр' },
     },
   },
 };
