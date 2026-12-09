@@ -536,7 +536,7 @@ function libertyMenu(language) {
   </section>`;
 }
 
-function detailPage(language, m, routes, page, localizedPath, review) {
+function detailPage(language, m, routes, page, localizedPath, useResend) {
   const t = locales[language];
   const l = pageText[language];
   const { related: relatedTitle, gallery, call, email } = detailLabels[language];
@@ -591,7 +591,7 @@ function detailPage(language, m, routes, page, localizedPath, review) {
           ${items.length ? list(items) : ''}
         </section>`).join('')}
         ${referenceLinks.length ? detailDirectory(referenceLinks) : ''}
-        ${page === 'contact' ? renderEnquiry(language, routes) : ''}
+        ${page === 'contact' ? renderEnquiry(language, routes, useResend) : ''}
         ${isRoom ? `<section class="detail-section">
           <h2>${escape(gallery)}</h2>
           <div class="room-thumbnails">
@@ -771,7 +771,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1">${isDetail ? detailPage(language, m, r, page, localizedPath, review)
+  <main id="main" tabindex="-1">${isDetail ? detailPage(language, m, r, page, localizedPath, review && !theme)
     : isExperience ? experiencePage(language, m, r, page) : panes[page](language, m, r, theme)}</main>
   <footer id="contact" class="site-footer">
     <div class="wrap">

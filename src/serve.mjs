@@ -153,7 +153,7 @@ createServer(async (request, response) => {
   if (review) response.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
   if (request.url?.split('?')[0] === '/api/enquiry') {
-    await handleEnquiryNode(request, response);
+    await handleEnquiryNode(request, response, review ? { ...process.env, ENQUIRY_TO: 'doppian2026@gmail.com' } : process.env);
     return;
   }
   if (request.method !== 'GET' && request.method !== 'HEAD') {

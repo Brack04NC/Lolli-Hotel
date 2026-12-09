@@ -10,6 +10,7 @@ for (const form of document.querySelectorAll('[data-enquiry-form]')) {
   const status = form.querySelector('[data-enquiry-status]');
   const arrival = fields.namedItem('arrival');
   const departure = fields.namedItem('departure');
+  const useResend = new URL(form.action).origin === location.origin;
   let pending = false;
   let previousPayload;
   let requestId;
@@ -74,7 +75,7 @@ for (const form of document.querySelectorAll('[data-enquiry-form]')) {
       website: fields.namedItem('website').value,
     };
     const signature = JSON.stringify(payload);
-    if (signature !== previousPayload) {
+    if (useResend && signature !== previousPayload) {
       requestId = crypto.randomUUID();
       previousPayload = signature;
     }
@@ -89,12 +90,19 @@ for (const form of document.querySelectorAll('[data-enquiry-form]')) {
     try {
       const response = await fetch(form.action, {
         method: 'POST', credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': requestId },
-        body: JSON.stringify({ ...payload, requestId }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json',
+          ...(useResend ? { 'Idempotency-Key': requestId } : {}) },
+        body: JSON.stringify(useResend ? { ...payload, requestId } : {
+          ...payload, _subject: 'Richiesta preventivo Lolli Palace · ' + payload.language.toUpperCase(),
+          _honey: payload.website,
+        }),
         signal: controller.signal,
       });
       const result = await response.json();
-      if (response.status === 202 && result.accepted === true) {
+      const accepted = useResend
+        ? response.status === 202 && result.accepted === true
+        : response.ok && [true, 'true'].includes(result.success);
+      if (accepted) {
         window.location.assign(form.dataset.successUrl);
         return;
       }

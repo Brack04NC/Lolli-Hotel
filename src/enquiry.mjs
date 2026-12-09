@@ -96,14 +96,15 @@ export const enquiryConfirmation = Object.fromEntries(Object.entries(enquiryCopy
   sections: [{ heading: copy.confirmationHeading, paragraphs: [copy.confirmationText] }],
 }]));
 
-export function renderEnquiry(language, routes) {
+export function renderEnquiry(language, routes, useResend) {
+  const action = useResend ? '/api/enquiry' : 'https://formsubmit.co/ajax/doppian2026@gmail.com';
   const copy = enquiryCopy[language];
   const messages = Object.fromEntries(['sending', 'submit', 'retry', 'error', 'validation', 'required', 'emailError', 'nameError', 'messageError', 'phoneError', 'numberError', 'privacyError', 'arrivalError', 'departureError'].map(key => [key, copy[key]]));
   const input = (name, type, attributes) => `<label class="enquiry-field"><span>${escape(copy[name])}</span><input name="${name}" type="${type}" ${attributes}></label>`;
   return `<section class="detail-section enquiry-section" id="enquiry" aria-labelledby="enquiry-title">
     <h2 id="enquiry-title">${escape(copy.heading)}</h2>
     <p>${escape(copy.intro)}</p>
-    <form class="enquiry-form" data-enquiry-form data-success-url="${escape(routes.enquiryThanks)}" data-messages="${escape(JSON.stringify(messages))}" action="/api/enquiry" method="post" aria-labelledby="enquiry-title">
+    <form class="enquiry-form" data-enquiry-form data-success-url="${escape(routes.enquiryThanks)}" data-messages="${escape(JSON.stringify(messages))}" action="${action}" method="post" aria-labelledby="enquiry-title">
       <fieldset disabled>
         <input type="hidden" name="language" value="${language}">
         <div class="enquiry-honeypot" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
