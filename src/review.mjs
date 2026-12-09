@@ -1,8 +1,10 @@
+import { proposalPath } from './proposals.mjs';
+
 const navigationLabels = {
-  it: { name: 'Confronto delle proposte', back: 'Tutte le proposte' },
-  en: { name: 'Design proposal comparison', back: 'All proposals' },
-  fr: { name: 'Comparaison des propositions', back: 'Toutes les propositions' },
-  ru: { name: 'Сравнение вариантов дизайна', back: 'Все варианты' },
+  it: { name: 'Confronto delle proposte', back: 'Tutte le proposte', previous: 'Proposta precedente', next: 'Proposta successiva' },
+  en: { name: 'Design proposal comparison', back: 'All proposals', previous: 'Previous proposal', next: 'Next proposal' },
+  fr: { name: 'Comparaison des propositions', back: 'Toutes les propositions', previous: 'Proposition précédente', next: 'Proposition suivante' },
+  ru: { name: 'Сравнение вариантов дизайна', back: 'Все варианты', previous: 'Предыдущий вариант', next: 'Следующий вариант' },
 };
 
 function escape(value) {
@@ -11,14 +13,19 @@ function escape(value) {
   })[character]);
 }
 
+function chevron(direction) {
+  const points = direction === 'previous' ? '10 3 5 8 10 13' : '6 3 11 8 6 13';
+  return `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="${points}"/></svg>`;
+}
+
 export function renderReview(m, themes) {
-  const cards = themes.map(theme => `<article class="review-card" data-theme="${escape(theme.key)}">
-      <div class="review-card-photo">${m.image(theme.hero, { alt: theme.hero.alt.it, sizes: '(min-width: 900px) 30vw, 92vw' })}</div>
+  const cards = themes.map((theme, index) => `<article class="review-card" data-theme="${escape(theme.key)}">
+      <div class="review-card-photo">${m.image(theme.hero, { alt: theme.hero.alt.it, sizes: '(min-width: 1000px) 29vw, (min-width: 650px) 44vw, 83vw', eager: index === 0 })}</div>
       <div class="review-card-content">
         <h2>${escape(theme.name)}</h2>
         <p>${escape(theme.description)}</p>
         <ul class="review-palette" aria-label="Palette colori">${theme.palette.map(color => `<li><span aria-hidden="true"></span>${escape(color.toUpperCase())}</li>`).join('')}</ul>
-        <a class="review-card-action" href="/proposte/${encodeURIComponent(theme.key)}/">Esplora ${escape(theme.name)} <span aria-hidden="true">→</span></a>
+        <a class="review-card-action" href="${escape(proposalPath(theme, '/'))}">Esplora ${escape(theme.name)} <span aria-hidden="true">→</span></a>
       </div>
     </article>`).join('\n    ');
 
@@ -32,18 +39,24 @@ export function renderReview(m, themes) {
   <title>Confronto delle proposte | Lolli Palace Hotel</title>
   <link rel="icon" href="${m.url('/mark.svg')}" type="image/svg+xml">
   <link rel="stylesheet" href="${m.url('/themes/review.css')}">
+  <script src="${m.url('/themes/review.js')}" defer></script>
 </head>
 <body class="review-hub">
   <header class="review-top review-wrap">
     <p class="review-brand">Lolli Palace Hotel <span>Sanremo</span></p>
-    <a class="review-baseline" href="/">Versione di partenza</a>
   </header>
   <main class="review-wrap">
     <div class="review-intro">
-      <h1>Confronta le proposte</h1>
-      <p>Apri una proposta per valutare la resa su mobile, le fotografie e il percorso di prenotazione.</p>
+      <div>
+        <h1>Confronta le proposte</h1>
+        <p>Scorri le proposte e apri quella che vuoi esplorare.</p>
+      </div>
+      <div class="review-carousel-controls" data-carousel-controls hidden>
+        <button type="button" class="review-arrow" data-carousel-step="-1" aria-controls="review-slides" aria-label="${navigationLabels.it.previous}">${chevron('previous')}</button>
+        <button type="button" class="review-arrow" data-carousel-step="1" aria-controls="review-slides" aria-label="${navigationLabels.it.next}">${chevron('next')}</button>
+      </div>
     </div>
-    <div class="review-grid">
+    <div id="review-slides" class="review-grid" data-carousel-track tabindex="0" role="region" aria-label="${navigationLabels.it.name}">
       ${cards}
     </div>
   </main>
@@ -53,10 +66,22 @@ export function renderReview(m, themes) {
 
 export function renderReviewBar(theme, links, language) {
   const labels = navigationLabels[language] ?? navigationLabels.it;
+  const index = Math.max(0, links.findIndex(link => link.current));
+  const previous = links[(index - 1 + links.length) % links.length];
+  const next = links[(index + 1) % links.length];
+  const arrow = (direction, link) => `<a class="review-arrow" href="${escape(link.href)}" aria-label="${escape(`${labels[direction]} · ${link.name}`)}">${chevron(direction)}</a>`;
+
   return `<nav class="review-bar" aria-label="${escape(labels.name)}" data-theme="${escape(theme.key)}">
   <div class="review-bar-inner">
-    <a class="review-back" href="/proposte/" hreflang="it"><span aria-hidden="true">←</span> ${escape(labels.back)}</a>
-    <ul class="review-bar-variants">${links.map(({ name, href, current }) => `<li><a href="${escape(href)}"${current ? ' aria-current="page"' : ''}>${escape(name)}</a></li>`).join('')}</ul>
+    <a class="review-back" href="/proposte/" hreflang="it" title="${escape(labels.back)}">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="2" y="2" width="4" height="4"/><rect x="10" y="2" width="4" height="4"/><rect x="2" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/></svg>
+      <span>${escape(labels.back)}</span>
+    </a>
+    <div class="review-bar-slider">
+      ${arrow('previous', previous)}
+      <ul class="review-bar-variants" data-proposal-track>${links.map(({ name, href, current }) => `<li><a href="${escape(href)}"${current ? ' aria-current="page"' : ''}>${escape(name)}</a></li>`).join('')}</ul>
+      ${arrow('next', next)}
+    </div>
   </div>
 </nav>`;
 }

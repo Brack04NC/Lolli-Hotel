@@ -12,15 +12,32 @@ npm run build
 
 ## Proposte grafiche
 
-`npm run review` avvia il sito di confronto. Apri il percorso `/proposte/` e usa la barra in cima per confrontare la stessa pagina tra **Riviera Blu**, **Palazzo Liberty** e **Brezza**. Ogni proposta conserva le quattro lingue, la galleria e il collegamento a Ericsoft.
+`npm run review` avvia il sito di confronto al percorso `/proposte/`. Lo slider permette di passare tra **Riviera Blu**, **Palazzo Liberty**, **Brezza**, **Arrivo dal mare** e la **Versione di partenza**, disponibile alla radice. Il selettore conserva pagina e lingua quando si passa da una proposta all’altra.
+
+Il form Ericsoft compare dopo la fascia dei contatti in **Riviera Blu**, dopo la storia dell’hotel in **Palazzo Liberty**, dopo le camere in **Brezza** e in chiusura della home in **Arrivo dal mare**. Il pulsante di disponibilità in testata porta direttamente al form. La versione di partenza conserva il form in apertura.
 
 `npm run build:review` genera `dist-review/` con le proposte e la pagina di confronto. L’anteprima è marcata `noindex` e rimane separata da `dist/`, che usa il tema di partenza.
+
+**Arrivo dal mare** usa l’intero estratto del Volo drone n. 1 fornito dall’utente, dal minuto 0:30 al minuto 1:05 del girato, già accelerato a 1,5×. Il filmato ottimizzato e il primo fotogramma si trovano in `public/themes/drone/`. Il video parte una volta nella home di questa proposta, senza audio. È disponibile un comando per riprodurlo o metterlo in pausa. La foto di copertina resta visibile con movimento ridotto, risparmio dati o riproduzione automatica bloccata. La build ordinaria esclude i materiali della revisione.
 
 - `src/content.mjs`, `src/hotel.mjs` e `src/privacy.mjs` contengono i testi localizzati, i dati dell’hotel e l’informativa.
 - `src/room-photos.mjs` associa le foto ufficiali alle camere, con testi alternativi in quattro lingue. La facciata in testata proviene dall’[originale del sito ufficiale](https://www.lollihotel.it/wp-content/uploads/2016/07/facciata-lolli-hotel-sanremo.jpg). Le gallerie delle camere provengono dalle schede ufficiali elencate in `src/hotel.mjs`. La mappa usa dati [OpenStreetMap](https://www.openstreetmap.org/copyright).
 - Le proposte usano la facciata, le camere e la [foto ufficiale del solarium](https://www.lollihotel.it/wp-content/uploads/2016/05/solarium-inizio.jpg). Le palette e le animazioni risiedono in `public/themes/`.
 - `src/assets.mjs` legge le dimensioni intrinseche delle immagini, genera JPG social e icone, produce asset con hash e minifica CSS e JavaScript.
 - `src/routes.mjs` mappa i percorsi WordPress verificati alle corrispondenti pagine localizzate. `src/serve.mjs` applica questi redirect, le risposte 404, la compressione, la CSP e la cache immutabile per gli asset con hash.
+
+## Pubblicazione delle anteprime su Cloudflare Pages
+
+La destinazione è l’account DoubleN (`003dc0301b12224687c74d92ffc73d8c`), con il progetto Pages Direct Upload `lolli-hotel` e il ramo di produzione `main`. Le cinque proposte si aprono da <https://lolli-hotel.pages.dev/proposte/>. La build è statica, genera `dist-pages/` con le proposte, aggiunge il file `_headers` di Pages e disabilita l’indicizzazione. Non richiede variabili di runtime, Functions, D1 o R2. L’MP4 da 5,8 MB mantiene la durata del filmato e la risoluzione di 1440 × 810 per agevolare il trasferimento tramite il proxy.
+
+```sh
+npm ci
+npm run build:pages
+CLOUDFLARE_ACCOUNT_ID=003dc0301b12224687c74d92ffc73d8c \
+  npx wrangler@4.172.1 pages deploy dist-pages --project-name lolli-hotel --branch main
+```
+
+Il deploy richiede un’identità Wrangler autorizzata per **Cloudflare Pages: Edit** su DoubleN. In CI, configura `CLOUDFLARE_API_TOKEN` come secret dell’ambiente. Prima del primo deploy verifica sull’account il nome, il ramo e l’eventuale progetto già presente. Per ricontrollare il risultato, apri `/proposte/` sull’URL indicato dal deploy e verifica la home di ciascuna proposta, il selettore lingua e il video. Una futura migrazione del dominio ufficiale richiede anche il porting dei redirect WordPress dal server Node.
 
 ## Disponibilità e contatti
 

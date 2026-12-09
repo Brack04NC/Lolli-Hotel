@@ -10,6 +10,7 @@ export const locales = {
       discover: 'Scopri l’hotel',
     },
     booking: {
+      heading: 'Organizza il tuo soggiorno',
       action: 'Verifica disponibilità',
       arrival: 'Arrivo', departure: 'Partenza', adults: 'Adulti',
       details: 'Gruppi, bambini o più camere?',
@@ -72,6 +73,7 @@ export const locales = {
       discover: 'Explore the hotel',
     },
     booking: {
+      heading: 'Plan your stay',
       action: 'Check availability',
       arrival: 'Check-in', departure: 'Check-out', adults: 'Adults',
       details: 'Groups, children or multiple rooms?',
@@ -134,6 +136,7 @@ export const locales = {
       discover: 'Découvrir l’hôtel',
     },
     booking: {
+      heading: 'Préparez votre séjour',
       action: 'Voir les disponibilités',
       arrival: 'Arrivée', departure: 'Départ', adults: 'Adultes',
       details: 'Groupes, enfants ou plusieurs chambres ?',
@@ -196,6 +199,7 @@ export const locales = {
       discover: 'Об отеле',
     },
     booking: {
+      heading: 'Спланируйте свой отдых',
       action: 'Проверить наличие мест',
       arrival: 'Заезд', departure: 'Выезд', adults: 'Взрослые',
       details: 'Группы, дети или несколько номеров?',

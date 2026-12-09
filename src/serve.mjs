@@ -5,6 +5,7 @@ import { basename, extname, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream';
 import { constants, createBrotliCompress, createGzip } from 'node:zlib';
 import { build, output, reviewOutput } from './build.mjs';
+import { securityHeaders } from './headers.mjs';
 import { languageForRequest, legacyTarget, routeFor } from './routes.mjs';
 
 const port = Number(process.env.PORT ?? 3000);
@@ -22,16 +23,10 @@ const mime = {
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
   '.ico': 'image/x-icon',
+  '.mp4': 'video/mp4',
   '.woff2': 'font/woff2',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
-};
-const securityHeaders = {
-  'Content-Security-Policy': "default-src 'self'; base-uri 'self'; form-action 'self' https://booking.ericsoft.com; frame-ancestors 'none'; object-src 'none'",
-  'X-Content-Type-Options': 'nosniff',
-  'X-Frame-Options': 'DENY',
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Permissions-Policy': 'camera=(), geolocation=(), microphone=()',
 };
 const fingerprinted = /-[0-9a-f]{12}\.[a-z0-9]+$/;
 const page404 = /^\/(?:[a-z]{2}\/)?404\.html$/;
@@ -57,6 +52,24 @@ function contentEncoding(header) {
   return null;
 }
 
+function videoRange(header, size) {
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(header ?? '');
+  if (!match || (!match[1] && !match[2])) return undefined;
+
+  const [, first, last] = match;
+  if (!first) {
+    const suffix = Number(last);
+    if (suffix === 0 || size === 0) return null;
+    return { start: Math.max(0, size - suffix), end: size - 1 };
+  }
+
+  const start = Number(first);
+  const end = last ? Number(last) : size - 1;
+  if (last && end < start) return undefined;
+  if (start >= size) return null;
+  return { start, end: Math.min(end, size - 1) };
+}
+
 function sendFile(request, response, file, details, status) {
   if (response.destroyed) return;
   const extension = extname(file);
@@ -75,13 +88,36 @@ function sendFile(request, response, file, details, status) {
   else headers['Content-Length'] = details.size;
   if (status === 404) headers['X-Robots-Tag'] = 'noindex';
 
+  let range;
+  if (status === 200 && extension === '.mp4') {
+    headers['Accept-Ranges'] = 'bytes';
+    // HEAD ignores Range. Without a validator, an If-Range request gets the full file.
+    if (request.method === 'GET' && request.headers['if-range'] === undefined) {
+      range = videoRange(request.headers.range, details.size);
+      if (range === null) {
+        response.writeHead(416, {
+          ...headers,
+          'Cache-Control': 'no-store',
+          'Content-Range': `bytes */${details.size}`,
+          'Content-Length': 0,
+        }).end();
+        return;
+      }
+      if (range) {
+        status = 206;
+        headers['Content-Range'] = `bytes ${range.start}-${range.end}/${details.size}`;
+        headers['Content-Length'] = range.end - range.start + 1;
+      }
+    }
+  }
+
   response.writeHead(status, headers);
   if (request.method === 'HEAD') {
     response.end();
     return;
   }
 
-  const source = createReadStream(file);
+  const source = createReadStream(file, range);
   const streams = [source];
   if (encoding === 'br') streams.push(createBrotliCompress({ params: { [constants.BROTLI_PARAM_QUALITY]: 4 } }));
   if (encoding === 'gzip') streams.push(createGzip());

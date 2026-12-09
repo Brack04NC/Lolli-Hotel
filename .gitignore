@@ -1,4 +1,6 @@
 dist/
 dist-review/
+dist-pages/
+.wrangler/
 node_modules/
 .taste-skill/

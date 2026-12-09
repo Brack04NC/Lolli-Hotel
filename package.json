@@ -9,6 +9,7 @@
   "scripts": {
     "build": "node src/build.mjs",
     "build:review": "node src/build.mjs --review",
+    "build:pages": "node src/build-pages.mjs",
     "dev": "node --watch --watch-path=src --watch-path=public src/serve.mjs",
     "review": "node src/serve.mjs --review",
     "start": "node src/serve.mjs"

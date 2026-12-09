@@ -7,7 +7,7 @@ import { validateSite } from './check-build.mjs';
 import { locales, pageText } from './content.mjs';
 import { details, hotel } from './hotel.mjs';
 import { privacyTexts } from './privacy.mjs';
-import { proposalPath, proposals } from './proposals.mjs';
+import { baselineProposal, droneProposal, proposalPath, proposals } from './proposals.mjs';
 import { renderReview, renderReviewBar } from './review.mjs';
 import { heroPhotos, roomPhotos } from './room-photos.mjs';
 import { paths, routeFor } from './routes.mjs';
@@ -33,6 +33,8 @@ const glyphs = {
   menu: '<path d="M2 5h12M2 11h12"/>',
   close: '<path d="m3 3 10 10M13 3 3 13"/>',
   expand: '<path d="M5.5 2.5h-3v3m8-3h3v3m0 5v3h-3m-5 0h-3v-3"/>',
+  play: '<path d="m6 3.5 7 4.5-7 4.5z"/>',
+  pause: '<path d="M6 4v8m4-8v8"/>',
 };
 
 function icon(name) {
@@ -76,7 +78,8 @@ function media(assets) {
     return `<img${className ? ` class="${className}"` : ''} src="${url(path)}"${sources ? ` srcset="${sources.join(', ')}" sizes="${sizes}"` : ''} width="${width}" height="${height}" alt="${escape(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
   }
 
-  return { url, image };
+  const has = path => Object.hasOwn(assets.urls, path);
+  return { url, image, has };
 }
 
 function photo(m, name, alt, extra = '') {
@@ -147,30 +150,51 @@ function intro(title, text, eyebrow = '') {
   </div></section>`;
 }
 
+function filmPlayer(language, m, film) {
+  const { play, pause, replay } = film.controls[language];
+  return `<video id="hero-film" class="drone-film" data-film-source="${m.url(film.file)}" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <button type="button" class="drone-control" data-film-toggle aria-controls="hero-film" data-play="${escape(play)}" data-pause="${escape(pause)}" data-replay="${escape(replay)}" hidden>
+          <span class="drone-play-icon">${icon('play')}</span><span class="drone-pause-icon">${icon('pause')}</span>
+          <span data-film-label>${escape(play)}</span>
+        </button>`;
+}
+
+function previewAvailability(language, note) {
+  return `<section class="preview-availability" aria-labelledby="availability-title">
+    <div class="wrap preview-availability-inner">
+      <h2 id="availability-title">${escape(locales[language].booking.heading)}</h2>
+      ${renderBooking(language)}
+      ${note ? `<p>${escape(note)}</p>` : ''}
+    </div>
+  </section>`;
+}
+
 function homePage(language, m, routes, theme) {
   const t = locales[language];
   const l = pageText[language];
   const d = details[language];
   const hero = theme?.hero ?? heroPhotos;
+  const [title1, title2] = theme?.headline?.[language] ?? [t.hero.title1, t.hero.title2];
+  const roomFocus = theme?.key === 'brezza';
   return `<section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-inner">
         <div class="hero-message">
           <p class="eyebrow hero-location">${escape(t.hero.eyebrow)}</p>
-          <h1 id="hero-title"><span class="hero-line">${escape(t.hero.title1)}</span> <em class="hero-line">${escape(t.hero.title2)}</em></h1>
+          <h1 id="hero-title"><span class="hero-line">${escape(title1)}</span> <em class="hero-line">${escape(title2)}</em></h1>
           <p class="hero-intro">${escape(t.hero.description)}</p>
         </div>
-        ${renderBooking(language)}
-        ${link('#hotel', t.hero.discover, 'text-link', 'down')}
+        ${theme ? '' : renderBooking(language)}
+        ${link(roomFocus ? '#rooms' : '#hotel', roomFocus ? t.rooms.link : t.hero.discover, 'text-link', 'down')}
       </div>
-      <div class="hero-media">
+      <div class="hero-media${theme?.film ? ' drone-media' : ''}"${theme?.film ? ' data-hero-film' : ''}>
         ${m.image(hero, {
           alt: hero.alt[language], eager: true, className: 'hero-image',
           sizes: theme?.heroSizes ?? '(min-width: 1000px) 54vw, (min-width: 701px) 48vw, 92vw',
         })}
         ${theme?.heroDetail ? m.image(theme.heroDetail, {
           alt: theme.heroDetail.alt[language], className: 'hero-detail',
-        }) : ''}
+        }) : ''}${theme?.film ? '\n        ' + filmPlayer(language, m, theme.film) : ''}
       </div>
     </div>
   </section>
@@ -179,6 +203,7 @@ function homePage(language, m, routes, theme) {
     <a class="visit-item" href="${routes.location}">${icon('sea')}<span><strong>${escape(l.sea)}</strong><small>${escape(l.promenade)}</small></span></a>
     <a class="visit-item" href="tel:${hotel.tel}">${icon('phone')}<span><strong>${escape(l.info)}</strong><small>${escape(hotel.phone)}</small></span></a>
   </div></div>
+  ${theme?.key === 'riviera' ? previewAvailability(language) : ''}
   <section id="hotel" class="section" aria-labelledby="hotel-title">
     <div class="wrap split hotel-split">
       <div class="section-copy" data-reveal>
@@ -193,6 +218,7 @@ function homePage(language, m, routes, theme) {
       ${photo(m, 'hotel', l.photos.hotel, 'heritage-photo')}
     </div>
   </section>
+  ${theme?.key === 'liberty' ? previewAvailability(language) : ''}
   <section id="rooms" class="section rooms-section" aria-labelledby="rooms-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
@@ -217,6 +243,7 @@ function homePage(language, m, routes, theme) {
       </ul>
     </div>
   </section>
+  ${theme?.key === 'brezza' ? previewAvailability(language) : ''}
   <section id="dining" class="section dining-section" aria-labelledby="dining-title">
     <div class="wrap split">
       ${photo(m, 'dining', l.photos.dining)}
@@ -239,18 +266,19 @@ function homePage(language, m, routes, theme) {
       </div>
       ${photo(m, 'location', l.photos.location)}
     </div>
-  </section>`;
+  </section>
+  ${theme?.key === 'drone' ? previewAvailability(language) : ''}`;
 }
 
-function roomsPage(language, m) {
+function roomsPage(language, m, routes, theme) {
   const t = locales[language];
   const l = pageText[language];
   const d = details[language];
   return `${intro(l.seo.rooms, t.rooms.description, t.rooms.eyebrow)}
-  <div class="wrap dedicated-booking">
+  ${theme ? '' : `<div class="wrap dedicated-booking">
     ${renderBooking(language)}
     <p>${escape(l.roomBooking)}</p>
-  </div>
+  </div>`}
   <nav class="wrap room-index" aria-label="${escape(t.rooms.eyebrow)}">
     ${t.rooms.items.map((room, index) => `<a href="#${roomIds[index]}">${escape(room.name)}</a>`).join('')}
   </nav>
@@ -265,6 +293,7 @@ function roomsPage(language, m) {
       </div>
     </article>`).join('')}
   </div>
+  ${theme ? previewAvailability(language, l.roomBooking) : ''}
   <section class="section detail-information"><div class="wrap information-grid">
     <div>
       <h2>${escape(l.roomAmenities)}</h2>
@@ -383,9 +412,11 @@ function hotelSchema(m, language) {
   };
 }
 
-function render(language, page, m, { review = false, theme } = {}) {
+function render(language, page, m, { reviewThemes = [], proposal } = {}) {
   const t = locales[language];
   const l = pageText[language];
+  const review = Boolean(proposal);
+  const theme = proposal?.key === baselineProposal.key ? undefined : proposal;
   const localizedPath = (code, pane) => {
     const route = routeFor(code, pane);
     return theme ? proposalPath(theme, route) : route;
@@ -404,17 +435,17 @@ function render(language, page, m, { review = false, theme } = {}) {
     <summary aria-label="${language.toUpperCase()} · ${escape(t.ui.language)}: ${t.languageName}">${language.toUpperCase()}${icon('chevron')}</summary>
     <ul>${languages.map(code => `<li><a href="${localizedPath(code, page === 'notFound' ? 'home' : page)}" hreflang="${code}" lang="${code}"${code === language ? ' aria-current="page"' : ''}>${locales[code].languageName}</a></li>`).join('')}</ul>
   </details>`;
-  const comparisons = theme && proposals.map(proposal => ({
-    name: proposal.name,
-    href: proposalPath(proposal, routeFor(language, page)),
-    current: proposal.key === theme.key,
+  const comparisons = reviewThemes.map(candidate => ({
+    name: candidate.name,
+    href: proposalPath(candidate, routeFor(language, page === 'notFound' ? 'home' : page)),
+    current: candidate.key === proposal?.key,
   }));
   const social = hotel.site + m.url('/social.jpg');
   const socialAlt = escape(heroPhotos.alt[language]);
   const font = language === 'ru' ? '/fonts/cormorant-normal-cyrillic.woff2' : '/fonts/cormorant-normal.woff2';
 
   return `<!doctype html>
-<html lang="${language}"${theme ? ` data-theme="${theme.key}"` : ''}>
+<html lang="${language}"${proposal ? ` data-theme="${proposal.key}"` : ''}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -446,15 +477,17 @@ function render(language, page, m, { review = false, theme } = {}) {
   ${language === 'ru' ? '' : `<link rel="preload" href="${m.url('/fonts/dm-sans-regular.woff2')}" as="font" type="font/woff2" crossorigin>`}
   <link rel="stylesheet" href="${m.url('/styles.css')}">
   <link rel="stylesheet" href="${m.url('/booking.css')}">
-  ${theme ? `<link rel="stylesheet" href="${m.url(`/themes/${theme.key}.css`)}">
-  <link rel="stylesheet" href="${m.url('/themes/review.css')}">` : ''}
+  ${review ? `<link rel="stylesheet" href="${m.url('/themes/review.css')}">
+  <script src="${m.url('/themes/review.js')}" defer></script>` : ''}
+  ${theme ? `<link rel="stylesheet" href="${m.url('/themes/availability.css')}">
+  <link rel="stylesheet" href="${m.url(theme.film?.stylesheet ?? `/themes/${theme.key}.css`)}">` : ''}
   ${page === 'home' && !review ? `<script type="application/ld+json">${JSON.stringify(hotelSchema(m, language)).replaceAll('<', '\\u003c')}</script>` : ''}
   <script src="${m.url('/site.js')}" defer></script>
-  ${hasGallery ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}
+  ${hasGallery ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${page === 'home' && theme?.film ? `\n  <script src="${m.url(theme.film.script)}" defer></script>` : ''}
 </head>
 <body>
   <a class="skip" href="#main">${escape(t.ui.skip)}</a>
-  ${theme ? renderReviewBar(theme, comparisons, language) : ''}
+  ${review ? renderReviewBar(proposal, comparisons, language) : ''}
   <header class="site-header">
     <div class="wrap header-inner">
       ${wordmark(r.home)}
@@ -493,7 +526,7 @@ function render(language, page, m, { review = false, theme } = {}) {
       </div>
     </div>
   </footer>
-  ${renderMobileBooking(language, booking)}
+  ${theme ? '' : renderMobileBooking(language, booking)}
   ${hasGallery ? galleryMarkup(m, language) : ''}
 </body>
 </html>`;
@@ -511,24 +544,30 @@ ${entries.join('\n')}
 `;
 }
 
-export async function build({ review = false } = {}) {
-  const directory = review ? reviewOutput : output;
+export async function build({ review = false, directory = review ? reviewOutput : output } = {}) {
   await mkdir(directory, { recursive: true });
   const assets = await prepareAssets(new URL('../public/', import.meta.url), directory, { review });
   const m = media(assets);
+  const reviewThemes = review ? [
+    ...proposals,
+    ...(m.has(droneProposal.film.file) && m.has(droneProposal.hero.file) ? [droneProposal] : []),
+    baselineProposal,
+  ] : [];
   const documents = new Map();
   for (const language of languages) {
     for (const [page, route] of Object.entries(paths[language])) {
-      documents.set(route, render(language, page, m, { review }));
       if (review) {
-        for (const theme of proposals) {
-          documents.set(proposalPath(theme, route), render(language, page, m, { review, theme }));
+        for (const proposal of reviewThemes) {
+          documents.set(proposalPath(proposal, route), render(language, page, m, { reviewThemes, proposal }));
         }
+      } else {
+        documents.set(route, render(language, page, m));
       }
     }
-    documents.set(routeFor(language, 'home') + '404.html', render(language, 'notFound', m, { review }));
+    documents.set(routeFor(language, 'home') + '404.html', render(language, 'notFound', m,
+      review ? { reviewThemes, proposal: baselineProposal } : undefined));
   }
-  if (review) documents.set('/proposte/', renderReview(m, proposals));
+  if (review) documents.set('/proposte/', renderReview(m, reviewThemes));
   await validateSite(documents, new Set(Object.values(assets.urls)), hotel.site);
   await Promise.all([...documents].map(async ([route, html]) => {
     const filename = join(directory, route, route.endsWith('/') ? 'index.html' : '');

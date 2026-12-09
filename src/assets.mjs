@@ -7,7 +7,7 @@ import sharp from 'sharp';
 
 const imageExtensions = new Set(['.webp', '.jpg', '.jpeg', '.png', '.avif', '.gif']);
 const fingerprintedExtensions = new Set([
-  ...imageExtensions, '.svg', '.woff', '.woff2', '.css', '.js',
+  ...imageExtensions, '.svg', '.woff', '.woff2', '.css', '.js', '.mp4',
 ]);
 const sourceExtensions = new Set(['.css', '.js']);
 

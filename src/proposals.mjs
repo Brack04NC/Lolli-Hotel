@@ -15,8 +15,14 @@ export const proposals = [
   {
     key: 'riviera',
     name: 'Riviera Blu',
-    description: 'Il mare apre il sito a tutta larghezza. Blu profondo, turchese e avorio accompagnano un ingresso panoramico e un riquadro di prenotazione luminoso.',
+    description: 'Il mare apre il sito a tutta larghezza. Blu profondo, turchese e avorio accompagnano il panorama del solarium.',
     palette: ['#102D46', '#176580', '#FBF9F1'],
+    headline: {
+      it: ['Sanremo,', 'in riva al mare.'],
+      en: ['Sanremo,', 'by the sea.'],
+      fr: ['Sanremo,', 'face à la mer.'],
+      ru: ['Санремо,', 'на берегу моря.'],
+    },
     hero: solarium,
     heroSizes: '100vw',
   },
@@ -25,6 +31,12 @@ export const proposals = [
     name: 'Palazzo Liberty',
     description: 'La facciata Liberty è incorniciata da un arco. Verde scuro, ottone e avorio danno risalto alla storia dell’hotel, con una rivelazione morbida della fotografia.',
     palette: ['#14251E', '#E6C794', '#F8F1E4'],
+    headline: {
+      it: ['Una villa Liberty,', 'una storia di famiglia.'],
+      en: ['An Art Nouveau villa,', 'a family story.'],
+      fr: ['Une villa Art nouveau,', 'une histoire de famille.'],
+      ru: ['Вилла в стиле модерн,', 'семейная история.'],
+    },
     hero: heroPhotos,
   },
   {
@@ -32,11 +44,59 @@ export const proposals = [
     name: 'Brezza',
     description: 'Le camere vista mare sono il punto di partenza. Tipografia senza grazie, toni salvia e accenti albicocca accompagnano un impianto a griglia e un ingresso sfalsato delle foto.',
     palette: ['#143D36', '#EFB995', '#F5FAF7'],
+    headline: {
+      it: ['Risvegli', 'sulla Riviera.'],
+      en: ['Wake up', 'on the Riviera.'],
+      fr: ['Réveil', 'sur la Riviera.'],
+      ru: ['Утро', 'на Ривьере.'],
+    },
     hero: roomPhotos[0][0],
     heroDetail: roomPhotos[0][1],
   },
 ];
 
+export const droneProposal = {
+  key: 'drone',
+  name: 'Arrivo dal mare',
+  description: 'Una ripresa dal drone apre il sito e accompagna lo sguardo dal mare fino all’hotel. Il visitatore può mettere in pausa il video in ogni momento.',
+  palette: ['#143B34', '#1D5B50', '#F8F6EC'],
+  headline: {
+    it: ['Dal mare', 'a Sanremo.'],
+    en: ['From the sea', 'to Sanremo.'],
+    fr: ['De la mer', 'à Sanremo.'],
+    ru: ['С моря', 'в Санремо.'],
+  },
+  hero: {
+    file: '/themes/drone/arrivo-dal-mare.webp',
+    alt: {
+      it: 'Lolli Palace Hotel e la costa di Sanremo visti dal mare',
+      en: 'Lolli Palace Hotel and the Sanremo coast seen from the sea',
+      fr: 'Le Lolli Palace Hotel et le littoral de Sanremo vus depuis la mer',
+      ru: 'Отель Lolli Palace и побережье Сан-Ремо со стороны моря',
+    },
+  },
+  heroSizes: '100vw',
+  film: {
+    file: '/themes/drone/arrivo-dal-mare.mp4',
+    stylesheet: '/themes/drone/film.css',
+    script: '/themes/drone/player.js',
+    controls: {
+      it: { play: 'Riproduci il video', pause: 'Metti in pausa', replay: 'Riguarda il video' },
+      en: { play: 'Play video', pause: 'Pause video', replay: 'Replay video' },
+      fr: { play: 'Lire la vidéo', pause: 'Mettre en pause', replay: 'Revoir la vidéo' },
+      ru: { play: 'Смотреть видео', pause: 'Пауза', replay: 'Повторить видео' },
+    },
+  },
+};
+
+export const baselineProposal = {
+  key: 'base',
+  name: 'Versione di partenza',
+  description: 'La facciata dell’hotel e i colori della Riviera introducono la versione pubblicata inizialmente.',
+  palette: ['#1C3B32', '#EED1A1', '#F8F6EF'],
+  hero: heroPhotos,
+};
+
 export function proposalPath(theme, route) {
-  return `/proposte/${theme.key}${route}`;
+  return theme.key === baselineProposal.key ? route : `/proposte/${theme.key}${route}`;
 }

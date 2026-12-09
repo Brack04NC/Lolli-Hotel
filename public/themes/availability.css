@@ -1,0 +1,38 @@
+.preview-availability {
+  padding-block: clamp(2.65rem, 5.6vw, 5.25rem);
+}
+
+.preview-availability-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr);
+  gap: .75rem clamp(1.7rem, 4vw, 4.5rem);
+  align-items: center;
+}
+
+.preview-availability h2 {
+  font-size: clamp(2.5rem, 4.25vw, 4.35rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.preview-availability .booking-widget {
+  min-width: 0;
+  margin: 0;
+}
+
+.preview-availability-inner > p {
+  grid-column: 2;
+  max-width: 64ch;
+  color: var(--subtle);
+}
+
+@media (max-width: 800px) {
+  .preview-availability-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .preview-availability-inner > p {
+    grid-column: 1;
+  }
+}

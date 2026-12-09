@@ -24,7 +24,7 @@ html[data-theme="riviera"] .button-gold { color: #143853; }
 html[data-theme="riviera"] .button-gold:hover { background: #def7f4; }
 html[data-theme="riviera"] :focus-visible { outline-color: #1b6c8c; }
 
-html[data-theme="riviera"] :is(.hero-message, .site-footer, .dining-section) :focus-visible {
+html[data-theme="riviera"] :is(.hero-inner, .site-footer, .dining-section) :focus-visible {
   outline-color: var(--gold);
 }
 
@@ -38,11 +38,24 @@ html[data-theme="riviera"] .hero-grid {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
   align-items: stretch;
-  padding: 0 0 1.25rem;
+  padding: 0;
   isolation: isolate;
 }
 
-html[data-theme="riviera"] .hero-inner { display: contents; }
+html[data-theme="riviera"] .hero-inner {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100% - 2 * var(--edge), 1312px);
+  min-width: 0;
+  min-height: clamp(470px, 42vw, 630px);
+  margin-inline: auto;
+  padding-block: clamp(3.75rem, 7vw, 6.8rem);
+  color: var(--white);
+}
 
 html[data-theme="riviera"] .hero-media {
   grid-area: 1 / 1;
@@ -79,18 +92,6 @@ html[data-theme="riviera"] .hero-media::before {
 }
 
 html[data-theme="riviera"] .hero-message {
-  grid-area: 1 / 1;
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: min(100% - 2 * var(--edge), 1312px);
-  min-width: 0;
-  margin-inline: auto;
-  min-height: clamp(470px, 42vw, 630px);
-  padding-block: clamp(4rem, 8vw, 7.6rem) clamp(5rem, 8vw, 8rem);
-  color: var(--white);
   animation: riviera-message 560ms var(--motion-out) both;
 }
 
@@ -116,12 +117,12 @@ html[data-theme="riviera"] .hero-intro {
   color: #f0f9f9;
 }
 
-html[data-theme="riviera"] .hero-inner > .booking-widget {
-  grid-area: 2 / 1;
-  position: relative;
-  z-index: 2;
-  width: min(100% - 2 * var(--edge), 1080px);
-  margin: clamp(-2.75rem, -2.95vw, -1.25rem) auto 0;
+html[data-theme="riviera"] .preview-availability {
+  background: linear-gradient(115deg, #dcedf3, #f3faf9 86%);
+  border-bottom: 1px solid var(--rule);
+}
+
+html[data-theme="riviera"] .preview-availability .booking-widget {
   box-shadow: 0 11px 30px #153d5b14;
 }
 
@@ -135,9 +136,8 @@ html[data-theme="riviera"] .booking-field :is(input, select) {
 }
 
 html[data-theme="riviera"] .hero-inner > .text-link {
-  grid-area: 3 / 1;
-  justify-self: center;
-  margin-top: .65rem;
+  margin-top: 1.1rem;
+  color: var(--white);
 }
 
 html[data-theme="riviera"] .visit {
@@ -231,11 +231,9 @@ html[data-theme="riviera"] [data-reveal].is-in-view {
 }
 
 @media (max-width: 700px) {
-  html[data-theme="riviera"] .hero-grid { padding-bottom: .85rem; }
-
-  html[data-theme="riviera"] .hero-message {
+  html[data-theme="riviera"] .hero-inner {
     min-height: clamp(330px, 79vw, 440px);
-    padding-block: clamp(3rem, 10vw, 4.7rem) 3.7rem;
+    padding-block: clamp(2.75rem, 9vw, 4.7rem);
   }
 
   html[data-theme="riviera"] .hero h1 {
@@ -251,12 +249,11 @@ html[data-theme="riviera"] [data-reveal].is-in-view {
     background: linear-gradient(125deg, #08243ceb, #0b2b47be 52%, #0b2b4748);
   }
 
-  html[data-theme="riviera"] .hero-inner > .booking-widget { margin-top: -1.25rem; }
   html[data-theme="riviera"] .room-index { column-gap: .5rem; }
 }
 
 @media (max-width: 365px) {
-  html[data-theme="riviera"] .hero-message {
+  html[data-theme="riviera"] .hero-inner {
     min-height: 0;
     padding-block: 2.25rem;
   }

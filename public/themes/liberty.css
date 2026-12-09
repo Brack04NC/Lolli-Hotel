@@ -57,7 +57,7 @@ html[data-theme="liberty"] :is(.header-book, .button-accent, .button-gold):hover
   background: #f1d8af;
 }
 
-html[data-theme="liberty"] :is(.site-header, .hero, .dining-section, .site-footer, .mobile-booking) :focus-visible,
+html[data-theme="liberty"] :is(.site-header, .hero, .preview-availability, .dining-section, .site-footer) :focus-visible,
 html[data-theme="liberty"] .room:first-child .room-copy :focus-visible {
   outline-color: #f3d09a;
 }
@@ -111,6 +111,7 @@ html[data-theme="liberty"] .hero-intro {
 }
 
 html[data-theme="liberty"] .hero-inner > .text-link {
+  margin-top: 1.1rem;
   color: var(--gold);
 }
 
@@ -150,9 +151,22 @@ html[data-theme="liberty"] .hero-image {
   to { opacity: 1; clip-path: inset(0); transform: scale(1); }
 }
 
-html[data-theme="liberty"] .hero .booking-widget {
-  max-width: 37rem;
-  margin-top: 1.35rem;
+html[data-theme="liberty"] .preview-availability {
+  color: var(--liberty-ivory);
+  background: linear-gradient(112deg, #263d32, var(--liberty-night) 85%);
+  border-block: 1px solid #746449;
+}
+
+html[data-theme="liberty"] .preview-availability h2::after {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin-top: .75rem;
+  background: var(--liberty-brass);
+  content: '';
+}
+
+html[data-theme="liberty"] .preview-availability .booking-widget {
   color: var(--liberty-ivory);
   background: #293d32;
   border-color: #847553;
@@ -164,7 +178,7 @@ html[data-theme="liberty"] :is(.booking-widget .booking-field input, .booking-wi
   border-color: #a79574;
 }
 
-html[data-theme="liberty"] .hero .booking-options {
+html[data-theme="liberty"] .preview-availability :is(.booking-options, .preview-availability-inner > p) {
   color: var(--liberty-aged);
 }
 
@@ -254,11 +268,6 @@ html[data-theme="liberty"] .footer-bottom {
   border-color: #766a50;
 }
 
-html[data-theme="liberty"] .mobile-booking {
-  background: var(--liberty-night);
-  border-color: #766a50;
-}
-
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html[data-theme="liberty"] :is(.header-book, .button-accent, .button-gold) {
     transition: background-color var(--motion-feedback) ease, box-shadow var(--motion-panel) ease, transform var(--motion-feedback) var(--motion-out);
@@ -288,11 +297,6 @@ html[data-theme="liberty"] .mobile-booking {
 
   html[data-theme="liberty"] .hero h1 {
     font-size: clamp(3rem, 10.35vw, 5rem);
-  }
-
-  html[data-theme="liberty"] .hero .booking-widget {
-    max-width: none;
-    margin-top: 1.1rem;
   }
 
   html[data-theme="liberty"] .hero-media {

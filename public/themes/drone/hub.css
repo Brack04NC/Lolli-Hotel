@@ -1,0 +1,14 @@
+.review-hub .review-card[data-theme="drone"] {
+  --card-ink: #143b34;
+  --card-accent: #1d5b50;
+  --card-paper: #f8f6ec;
+}
+
+@media (min-width: 900px) {
+  .review-hub .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1300px) {
+  .review-hub .review-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .review-hub .review-card-content h2 { font-size: clamp(2rem, 3.1vw, 2.85rem); }
+}
