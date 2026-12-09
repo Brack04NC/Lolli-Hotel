@@ -175,12 +175,26 @@ html[data-theme="drone"] .hero-inner > .text-link {
 }
 
 @media (max-width: 700px) {
-  html[data-theme="drone"] .hero-grid { padding-top: .75rem; }
-  html[data-theme="drone"] .drone-media { aspect-ratio: 16 / 9; }
+  html[data-theme="drone"] .hero-grid {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  html[data-theme="drone"] .drone-media {
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+  }
 
   html[data-theme="drone"] .hero-inner {
     display: block;
-    padding-top: 1.2rem;
+    width: min(100% - 2 * var(--edge), 1312px);
+    margin-inline: auto;
+    padding-top: 1.35rem;
+  }
+
+  html[data-theme="drone"] .drone-control {
+    inset-inline-end: max(.8rem, env(safe-area-inset-right));
+    padding-inline: .65rem;
   }
 
   html[data-theme="drone"] .hero h1 { font-size: clamp(2.65rem, 10.7vw, 4.5rem); }
@@ -190,4 +204,35 @@ html[data-theme="drone"] .hero-inner > .text-link {
 @media (max-width: 365px) {
   html[data-theme="drone"] .hero-inner { padding-top: 1rem; }
   html[data-theme="drone"][lang="ru"] .hero h1 { font-size: clamp(2.35rem, 10vw, 3rem); }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 520px) and (max-width: 1024px) {
+  html[data-theme="drone"] .hero-grid {
+    width: min(100% - 2 * var(--edge), 1312px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(1.3rem, 3.6vw, 2.4rem);
+    padding-block: 1.25rem 1.55rem;
+  }
+
+  html[data-theme="drone"] .drone-media {
+    grid-area: 1 / 1;
+    align-self: start;
+    width: min(100%, 104svh);
+    aspect-ratio: 16 / 9;
+    border-radius: .45rem;
+  }
+
+  html[data-theme="drone"] .hero-inner {
+    grid-area: 1 / 2;
+    display: block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  html[data-theme="drone"] .hero h1 {
+    font-size: clamp(2.18rem, 5.55vw, 3.8rem);
+    line-height: .95;
+  }
 }

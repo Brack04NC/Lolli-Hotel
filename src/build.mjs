@@ -2,13 +2,13 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prepareAssets } from './assets.mjs';
-import { bookingHref, renderBooking, renderMobileBooking } from './booking.mjs';
+import { bookingHref, renderBooking } from './booking.mjs';
 import { validateSite } from './check-build.mjs';
 import { locales, pageText } from './content.mjs';
 import { details, hotel } from './hotel.mjs';
 import { privacyTexts } from './privacy.mjs';
 import { baselineProposal, droneProposal, proposalPath, proposals } from './proposals.mjs';
-import { renderReview, renderReviewBar } from './review.mjs';
+import { renderReview, renderReviewBar, reviewNavigationLabel } from './review.mjs';
 import { heroPhotos, roomPhotos } from './room-photos.mjs';
 import { paths, routeFor } from './routes.mjs';
 
@@ -160,10 +160,10 @@ function filmPlayer(language, m, film) {
 }
 
 function previewAvailability(language, note) {
-  return `<section class="preview-availability" aria-labelledby="availability-title">
+  return `<section class="preview-availability" id="availability" tabindex="-1" aria-labelledby="availability-title">
     <div class="wrap preview-availability-inner">
       <h2 id="availability-title">${escape(locales[language].booking.heading)}</h2>
-      ${renderBooking(language)}
+      ${renderBooking(language, { anchor: false })}
       ${note ? `<p>${escape(note)}</p>` : ''}
     </div>
   </section>`;
@@ -176,7 +176,7 @@ function homePage(language, m, routes, theme) {
   const hero = theme?.hero ?? heroPhotos;
   const [title1, title2] = theme?.headline?.[language] ?? [t.hero.title1, t.hero.title2];
   const roomFocus = theme?.key === 'brezza';
-  return `<section class="hero" aria-labelledby="hero-title">
+  return `<section class="hero${theme ? '' : ' hero--with-booking'}" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-inner">
         <div class="hero-message">
@@ -497,7 +497,10 @@ function render(language, page, m, { reviewThemes = [], proposal } = {}) {
         ${link(booking, t.booking.action, 'button header-book', page === 'home' || page === 'rooms' ? 'down' : 'arrow')}
         <details class="mobile-menu" data-disclosure>
           <summary aria-label="${escape(t.ui.menu)}">${icon('menu')}${icon('close')}</summary>
-          <nav aria-label="${escape(t.ui.menu)}">${navigation}${link(r.home + '#contact', t.footer.contact)}</nav>
+          <nav aria-label="${escape(t.ui.menu)}">
+            ${navigation}${link(r.home + '#contact', t.footer.contact)}
+            ${review ? link('#confronto', reviewNavigationLabel(language), 'text-link review-return', 'arrow') : ''}
+          </nav>
         </details>
       </div>
     </div>
@@ -526,7 +529,6 @@ function render(language, page, m, { reviewThemes = [], proposal } = {}) {
       </div>
     </div>
   </footer>
-  ${theme ? '' : renderMobileBooking(language, booking)}
   ${hasGallery ? galleryMarkup(m, language) : ''}
 </body>
 </html>`;

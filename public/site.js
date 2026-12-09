@@ -1,4 +1,18 @@
 const disclosures = [...document.querySelectorAll('[data-disclosure]')];
+const header = document.querySelector('.site-header');
+const viewport = window.visualViewport;
+
+function fitHeaderMenus() {
+  if (!header || !disclosures.some(disclosure => disclosure.open)) return;
+  const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+  header.style.setProperty('--menu-space', `${Math.max(0, bottom - header.getBoundingClientRect().bottom)}px`);
+}
+
+for (const disclosure of disclosures) disclosure.addEventListener('toggle', fitHeaderMenus);
+window.addEventListener('scroll', fitHeaderMenus, { passive: true });
+window.addEventListener('resize', fitHeaderMenus);
+viewport?.addEventListener('resize', fitHeaderMenus);
+viewport?.addEventListener('scroll', fitHeaderMenus, { passive: true });
 
 document.addEventListener('click', (event) => {
   for (const disclosure of disclosures) {
@@ -41,6 +55,7 @@ if (typeof gallery?.showModal === 'function') {
   let group;
   let activeIndex = 0;
   let opener;
+  let swipe;
   let imageAnimation;
 
   function showPhoto(index) {
@@ -79,6 +94,24 @@ if (typeof gallery?.showModal === 'function') {
   previous.addEventListener('click', () => showPhoto(activeIndex - 1));
   next.addEventListener('click', () => showPhoto(activeIndex + 1));
 
+  image.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch' && event.isPrimary) {
+      swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    } else {
+      swipe = undefined;
+    }
+  });
+  image.addEventListener('pointercancel', () => { swipe = undefined; });
+  image.addEventListener('pointerup', event => {
+    if (swipe?.id !== event.pointerId) return;
+    const horizontal = event.clientX - swipe.x;
+    const vertical = event.clientY - swipe.y;
+    swipe = undefined;
+    if (Math.abs(horizontal) >= 48 && Math.abs(horizontal) > Math.abs(vertical) * 1.5) {
+      showPhoto(activeIndex + (horizontal < 0 ? 1 : -1));
+    }
+  });
+
   gallery.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -89,6 +122,7 @@ if (typeof gallery?.showModal === 'function') {
 
   gallery.addEventListener('close', () => {
     if (gallery.open) return;
+    swipe = undefined;
     imageAnimation?.cancel();
     if (document.activeElement === document.body || gallery.contains(document.activeElement)) {
       opener?.focus();

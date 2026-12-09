@@ -292,17 +292,48 @@ html[data-theme="liberty"] .footer-bottom {
 @media (max-width: 700px) {
   html[data-theme="liberty"] .hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    padding-block: 1.85rem 2rem;
+    gap: 1.4rem;
+    padding-block: clamp(2rem, 7vw, 3.8rem) 2.35rem;
   }
 
   html[data-theme="liberty"] .hero h1 {
-    font-size: clamp(3rem, 10.35vw, 5rem);
+    font-size: clamp(2.75rem, 11vw, 5rem);
+    line-height: .93;
+    text-wrap: balance;
+  }
+
+  html[data-theme="liberty"] .hero-inner > .text-link {
+    min-height: 44px;
+    margin-top: .75rem;
   }
 
   html[data-theme="liberty"] .hero-media {
     justify-self: center;
-    width: min(100%, 30rem);
+    width: min(100% - .8rem, 29rem);
     height: auto;
-    aspect-ratio: .95;
+    max-height: min(480px, 54svh);
+    aspect-ratio: .96;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 520px) and (max-width: 1024px) {
+  html[data-theme="liberty"] .hero-grid {
+    grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr);
+    column-gap: clamp(1.4rem, 3.5vw, 2.6rem);
+    padding-block: 1.4rem;
+  }
+
+  html[data-theme="liberty"] .hero h1 {
+    font-size: clamp(2.18rem, 5.6vw, 4rem);
+    line-height: .95;
+    text-wrap: balance;
+  }
+
+  html[data-theme="liberty"] .hero-media {
+    justify-self: end;
+    width: 100%;
+    height: auto;
+    max-height: 69svh;
+    aspect-ratio: 1.02;
   }
 }

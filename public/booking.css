@@ -46,7 +46,7 @@
 .booking-options {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
   margin-top: .25rem;
   color: var(--subtle);
   font-size: .84rem;
@@ -55,7 +55,9 @@
   text-underline-offset: .16em;
 }
 
-.mobile-booking { display: none; }
+@container (max-width: 17rem) {
+  .booking-form { grid-template-columns: minmax(0, 1fr); }
+}
 
 @container (min-width: 36rem) {
   .booking-form {
@@ -66,30 +68,4 @@
 @media (max-width: 365px) {
   .booking-field input[type='date'] { padding-inline: .25rem; }
   .booking-field input[type='date']::-webkit-calendar-picker-indicator { margin-inline: 0; padding-inline: 0; }
-}
-
-@media (max-width: 680px) {
-  html:has(.mobile-booking) {
-    --mobile-booking-space: calc(72px + env(safe-area-inset-bottom));
-    scroll-padding-bottom: var(--mobile-booking-space);
-  }
-
-  body:has(.mobile-booking) { padding-bottom: var(--mobile-booking-space); }
-
-  .mobile-booking {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 4;
-    display: flex;
-    justify-content: center;
-    padding: .55rem var(--edge) calc(.55rem + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--rule);
-    background: var(--paper);
-  }
-
-  .mobile-booking .button {
-    width: 100%;
-    min-height: 48px;
-    text-align: center;
-  }
 }

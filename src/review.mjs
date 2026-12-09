@@ -1,11 +1,15 @@
 import { proposalPath } from './proposals.mjs';
 
 const navigationLabels = {
-  it: { name: 'Confronto delle proposte', back: 'Tutte le proposte', previous: 'Proposta precedente', next: 'Proposta successiva' },
-  en: { name: 'Design proposal comparison', back: 'All proposals', previous: 'Previous proposal', next: 'Next proposal' },
-  fr: { name: 'Comparaison des propositions', back: 'Toutes les propositions', previous: 'Proposition précédente', next: 'Proposition suivante' },
-  ru: { name: 'Сравнение вариантов дизайна', back: 'Все варианты', previous: 'Предыдущий вариант', next: 'Следующий вариант' },
+  it: { name: 'Confronto delle proposte', change: 'Cambia proposta', back: 'Tutte le proposte', previous: 'Proposta precedente', next: 'Proposta successiva' },
+  en: { name: 'Design proposal comparison', change: 'Switch proposal', back: 'All proposals', previous: 'Previous proposal', next: 'Next proposal' },
+  fr: { name: 'Comparaison des propositions', change: 'Changer de proposition', back: 'Toutes les propositions', previous: 'Proposition précédente', next: 'Proposition suivante' },
+  ru: { name: 'Сравнение вариантов дизайна', change: 'Сменить вариант', back: 'Все варианты', previous: 'Предыдущий вариант', next: 'Следующий вариант' },
 };
+
+export function reviewNavigationLabel(language) {
+  return (navigationLabels[language] ?? navigationLabels.it).change;
+}
 
 function escape(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -33,7 +37,7 @@ export function renderReview(m, themes) {
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#f5f2ea">
   <title>Confronto delle proposte | Lolli Palace Hotel</title>
@@ -53,6 +57,7 @@ export function renderReview(m, themes) {
       </div>
       <div class="review-carousel-controls" data-carousel-controls hidden>
         <button type="button" class="review-arrow" data-carousel-step="-1" aria-controls="review-slides" aria-label="${navigationLabels.it.previous}">${chevron('previous')}</button>
+        <p class="review-carousel-position" role="status" aria-atomic="true"><span class="review-visually-hidden">Proposte visibili </span><span data-carousel-position></span></p>
         <button type="button" class="review-arrow" data-carousel-step="1" aria-controls="review-slides" aria-label="${navigationLabels.it.next}">${chevron('next')}</button>
       </div>
     </div>
@@ -71,7 +76,7 @@ export function renderReviewBar(theme, links, language) {
   const next = links[(index + 1) % links.length];
   const arrow = (direction, link) => `<a class="review-arrow" href="${escape(link.href)}" aria-label="${escape(`${labels[direction]} · ${link.name}`)}">${chevron(direction)}</a>`;
 
-  return `<nav class="review-bar" aria-label="${escape(labels.name)}" data-theme="${escape(theme.key)}">
+  return `<nav id="confronto" class="review-bar" aria-label="${escape(labels.name)}" data-theme="${escape(theme.key)}" tabindex="-1">
   <div class="review-bar-inner">
     <a class="review-back" href="/proposte/" hreflang="it" title="${escape(labels.back)}">
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="2" y="2" width="4" height="4"/><rect x="10" y="2" width="4" height="4"/><rect x="2" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/></svg>

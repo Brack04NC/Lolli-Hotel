@@ -11,7 +11,7 @@ export function bookingHref(language) {
   return `${bookingEngine}?${new URLSearchParams({ idh: hotelId, lang: language })}`;
 }
 
-export function renderBooking(language) {
+export function renderBooking(language, { anchor = true } = {}) {
   const labels = locales[language].booking;
   const { action } = labels;
   const guests = Array.from({ length: 5 }, (_, index) => {
@@ -19,7 +19,7 @@ export function renderBooking(language) {
     return `<option value="${adults}_0_0"${adults === 2 ? ' selected' : ''}>${adults}</option>`;
   }).join('');
 
-  return `<div class="booking-widget" id="availability">
+  return `<div class="booking-widget"${anchor ? ' id="availability" tabindex="-1"' : ''}>
     <form class="booking-form" data-booking-form method="get" action="${bookingEngine}"
       aria-label="${attr(action)}" data-past-arrival="${attr(labels.pastArrival)}"
       data-departure-before-arrival="${attr(labels.departureBeforeArrival)}">
@@ -41,11 +41,5 @@ export function renderBooking(language) {
       <button class="button button-accent booking-submit" type="submit">${action}</button>
     </form>
     <a class="booking-options" href="${attr(bookingHref(language))}">${labels.details}</a>
-  </div>`;
-}
-
-export function renderMobileBooking(language, href = bookingHref(language)) {
-  return `<div class="mobile-booking">
-    <a class="button button-accent" href="${attr(href)}">${locales[language].booking.action}</a>
   </div>`;
 }
