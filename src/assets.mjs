@@ -14,9 +14,9 @@ const fingerprintedExtensions = new Set([
 ]);
 const sourceExtensions = new Set(['.css', '.js']);
 const responsiveWidths = new Map([
-  ...Object.values(experiencePhotos).map(([photo]) => [`/images/${photo.file}`, 640]),
-  ...Object.values(guidePhotos).map(photo => [`/images/${photo.file}`, 640]),
-  [droneProposal.hero.file, 768],
+  ...Object.values(experiencePhotos).map(([photo]) => [`/images/${photo.file}`, [640]]),
+  ...Object.values(guidePhotos).map(photo => [`/images/${photo.file}`, [640]]),
+  [droneProposal.hero.file, [768, 1200]],
 ]);
 
 async function publicFiles(root, prefix = '/') {
@@ -89,13 +89,16 @@ export async function prepareAssets(publicDir, outDir, { review = false, theme }
       photos[path] = { width, height };
     }
     await emit(path, bytes, fingerprintedExtensions.has(extension));
-    const compactWidth = responsiveWidths.get(path);
-    if (compactWidth && photos[path].width > compactWidth) {
-      const compactPath = path.replace(/\.webp$/, `-${compactWidth}w.webp`);
-      const { data, info } = await sharp(bytes).resize({ width: compactWidth }).webp({ quality: 84 }).toBuffer({ resolveWithObject: true });
-      photos[compactPath] = { width: info.width, height: info.height };
-      photos[path].sources = [compactPath, path].map(file => ({ file }));
-      await emit(compactPath, data, true);
+    const compactWidths = (responsiveWidths.get(path) ?? []).filter(width => width < photos[path].width);
+    if (compactWidths.length) {
+      const compactPaths = await Promise.all(compactWidths.map(async width => {
+        const compactPath = path.replace(/\.webp$/, `-${width}w.webp`);
+        const { data, info } = await sharp(bytes).resize({ width }).webp({ quality: 84 }).toBuffer({ resolveWithObject: true });
+        photos[compactPath] = { width: info.width, height: info.height };
+        await emit(compactPath, data, true);
+        return compactPath;
+      }));
+      photos[path].sources = [...compactPaths, path].map(file => ({ file }));
     }
   }));
 

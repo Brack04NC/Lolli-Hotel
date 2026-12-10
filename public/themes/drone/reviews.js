@@ -5,10 +5,10 @@ function attachDroneReviews(root) {
   const next = root.querySelector('[data-drone-review-next]');
   const pause = root.querySelector('[data-drone-review-pause]');
   const position = root.querySelector('[data-drone-review-position]');
+  const status = root.querySelector('[data-drone-review-status]');
   const cards = [...(track?.children ?? [])].filter(card => card.tagName === 'LI');
   if (!track || !controls || !previous || !next || !pause || !position || cards.length < 2) return;
 
-  const mobile = matchMedia('(max-width: 700px), (max-width: 1024px) and (max-height: 520px) and (orientation: landscape)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const pauseLabel = pause.querySelector('[data-drone-review-pause-label]') ?? pause;
   let timer;
@@ -51,20 +51,24 @@ function attachDroneReviews(root) {
 
   function schedule() {
     stopTimer();
-    if (!mobile.matches || reducedMotion.matches || manuallyPaused || !visible || hovered || focused || document.hidden) return;
+    if (reducedMotion.matches || manuallyPaused || !visible || hovered || focused || document.hidden) return;
     timer = setTimeout(() => {
       move(1);
       schedule();
-    }, 7000);
+    }, 10000);
   }
 
-  function move(direction) {
+  function move(direction, announce = false) {
     syncPosition();
     index = (index + direction + cards.length) % cards.length;
     requestedIndex = index;
     settlePosition(400);
     track.scrollTo({ left: offsets()[index], behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     position.textContent = `${index + 1} / ${cards.length}`;
+    if (announce && status) {
+      status.textContent = status.dataset.droneReviewStatus
+        .replace('{current}', index + 1).replace('{total}', cards.length);
+    }
   }
 
   function settlePosition(delay = 180) {
@@ -88,11 +92,11 @@ function attachDroneReviews(root) {
 
   previous.addEventListener('click', () => {
     manualPause();
-    move(-1);
+    move(-1, true);
   });
   next.addEventListener('click', () => {
     manualPause();
-    move(1);
+    move(1, true);
   });
   pause.addEventListener('click', () => {
     manuallyPaused = !manuallyPaused;
@@ -102,12 +106,14 @@ function attachDroneReviews(root) {
     schedule();
   });
   track.addEventListener('pointerdown', manualSwipe, { passive: true });
-  track.addEventListener('wheel', manualSwipe, { passive: true });
+  track.addEventListener('wheel', event => {
+    if (event.deltaX || (event.shiftKey && event.deltaY)) manualSwipe();
+  }, { passive: true });
   track.addEventListener('keydown', event => {
-    if (event.target !== track || !mobile.matches || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     manualPause();
-    move(event.key === 'ArrowRight' ? 1 : -1);
+    move(event.key === 'ArrowRight' ? 1 : -1, true);
   });
   track.addEventListener('scroll', () => {
     cancelAnimationFrame(frame);
@@ -137,13 +143,10 @@ function attachDroneReviews(root) {
   function resize() {
     requestedIndex = undefined;
     clearTimeout(scrollSettle);
-    controls.hidden = !mobile.matches;
-    track.tabIndex = mobile.matches ? 0 : -1;
     syncPosition();
     schedule();
   }
 
-  mobile.addEventListener('change', resize);
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) manualPause();
     syncPause();
@@ -165,6 +168,7 @@ function attachDroneReviews(root) {
     window.addEventListener('scroll', updateVisibility, { passive: true });
     updateVisibility();
   }
+  controls.hidden = false;
   syncPause();
   resize();
 }
