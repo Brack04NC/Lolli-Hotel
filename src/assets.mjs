@@ -4,7 +4,7 @@ import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transform } from 'esbuild';
 import sharp from 'sharp';
-import { experiencePhotos } from './experience-photos.mjs';
+import { diningPhotos, experiencePhotos } from './experience-photos.mjs';
 import { guidePhotos } from './guide-photos.mjs';
 import { droneProposal } from './proposals.mjs';
 
@@ -13,9 +13,13 @@ const fingerprintedExtensions = new Set([
   ...imageExtensions, '.svg', '.woff', '.woff2', '.css', '.js', '.mp4',
 ]);
 const sourceExtensions = new Set(['.css', '.js']);
+const diningPages = Object.keys(diningPhotos);
 const responsiveWidths = new Map([
   ...Object.values(experiencePhotos).map(([photo]) => [`/images/${photo.file}`, [640]]),
   ...Object.values(guidePhotos).map(photo => [`/images/${photo.file}`, [640]]),
+  ...diningPages.flatMap(page => experiencePhotos[page].map(({ file }, index) => [
+    `/images/${file}`, index === 0 ? [320, 480, 640, 768, 1024] : [320, 480, 768, 1024],
+  ])),
   [droneProposal.hero.file, [768, 1200]],
 ]);
 
@@ -111,12 +115,18 @@ export async function prepareAssets(publicDir, outDir, { review = false, theme }
     await emit(path, code, true);
   }));
 
-  const social = await sharp(join(source, 'images', 'hero-1536.webp'))
-    .resize(1200, 630, { fit: 'cover' })
-    .jpeg({ quality: 87, mozjpeg: true })
-    .toBuffer();
-  await emit('/social.jpg', social, true);
-  photos['/social.jpg'] = { width: 1200, height: 630 };
+  const socialCovers = [
+    ['/social.jpg', 'hero-1536.webp'],
+    ...diningPages.map(page => [`/social-${page}.jpg`, experiencePhotos[page][0].file]),
+  ];
+  await Promise.all(socialCovers.map(async ([path, file]) => {
+    const bytes = await sharp(join(source, 'images', file))
+      .resize(1200, 630, { fit: 'cover' })
+      .jpeg({ quality: 87, mozjpeg: true })
+      .toBuffer();
+    await emit(path, bytes, true);
+    photos[path] = { width: 1200, height: 630 };
+  }));
 
   const mark = await readFile(join(source, 'mark.svg'));
   const iconSizes = [192, 512];

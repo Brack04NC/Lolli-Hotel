@@ -4,6 +4,7 @@ import { experienceCopy } from './experiences-content.mjs';
 import { guestContent } from './guest-guide-content.mjs';
 import { enquiryConfirmation } from './enquiry.mjs';
 import { hotel, details } from './hotel.mjs';
+import { legalPages } from './legal.mjs';
 import { guideContent } from './hotel-guide-content.mjs';
 
 export const roomPages = ['roomFront', 'roomPartial', 'roomSide', 'roomEconomy', 'roomFamily'];
@@ -16,7 +17,9 @@ export const detailRelations = {
   services: { parent: 'overview', related: ['breakfast', 'solarium', 'family', 'cycling', 'outdoor'] },
   cycling: { parent: 'location', related: ['outdoor', 'services', 'contact'] },
   outdoor: { parent: 'location', related: ['cycling', 'services'] },
-  quality: { parent: 'overview', related: ['history', 'services'] },
+  quality: { parent: 'overview', related: ['history', 'services', 'contact'] },
+  restaurant: { parent: 'home' },
+  breakfast: { parent: 'home' },
   menu: { parent: 'restaurant', related: ['breakfast', 'contact'] },
   lastMinute: { parent: 'offers', related: ['rooms', 'contact'] },
   contact: { parent: 'home', related: ['location', 'services', 'privacy'] },
@@ -24,6 +27,7 @@ export const detailRelations = {
   qr: { parent: 'welcome', related: ['welcomeQr', 'safeQr'] },
   welcomeQr: { parent: 'qr', related: ['safeQr', 'services', 'contact'] },
   safeQr: { parent: 'qr', related: ['welcomeQr', 'contact'] },
+  legal: { parent: 'home', related: ['contact', 'privacy', 'cookies'] },
   cookies: { parent: 'privacy', related: ['contact'] },
 };
 
@@ -63,6 +67,7 @@ export const detailPages = Object.fromEntries(Object.entries(locales).map(([lang
     ...diningOfferContent[lang],
     ...guestContent[lang],
     enquiryThanks: enquiryConfirmation[lang],
+    legal: legalPages[lang],
     ...Object.fromEntries(roomEntries),
     ...Object.fromEntries(offerEntries),
     overview: {

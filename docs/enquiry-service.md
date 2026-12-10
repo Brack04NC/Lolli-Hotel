@@ -1,12 +1,14 @@
 # Ricezione dei preventivi
 
-Le quattro proposte tematiche e tutte le build per il dominio ufficiale inviano dal browser a FormSubmit con destinatario `doppian2026@gmail.com`. Alla prima richiesta, confermare l’attivazione dalla mail ricevuta. La conferma del sito appare quando FormSubmit risponde con esito positivo. La demo Versione di partenza usa Resend con lo stesso destinatario.
+Le quattro anteprime tematiche inviano dal browser a FormSubmit, con il destinatario di collaudo `doppian2026@gmail.com`. La demo Versione di partenza usa Resend lato server con lo stesso destinatario. In entrambe compare un avviso per usare esclusivamente dati fittizi.
+
+Le cinque build per il dominio ufficiale usano FormSubmit. In assenza di configurazione conservano il destinatario e gli avvisi di prova. Per il lancio, impostare `FORM_SUBMIT_TO` nell’ambiente **di compilazione** con una singola casella approvata dall’hotel, rigenerare il tema e verificare l’attivazione e il recapito nella casella. Con FormSubmit l’indirizzo configurato è pubblico nell’azione del modulo. L’avviso accanto ai campi, la privacy e il messaggio di conferma seguono la configurazione effettiva. La conferma attesta l’accettazione da parte del servizio.
 
 Le istruzioni Resend qui sotto si applicano alla demo e al collaudo del relativo endpoint.
 
 Il modulo invia JSON alla risorsa dello stesso sito `/api/enquiry`. Il server valida i dati e consegna il messaggio all’API email di Resend. Il browser riceve HTTP 202 e `accepted: true` solo quando Resend restituisce un identificativo di invio. La conferma attesta la presa in carico del servizio. La consegna in casella può essere verificata nel pannello del provider.
 
-La configurazione reale del mittente e del destinatario richiede i dati dell’hotel. Le build sono distribuite con il servizio disabilitato fino alla configurazione. Il collaudo usa un ricevitore HTTP locale con il destinatario `sink@example.test` e nessun inoltro email alla reception.
+La configurazione reale del mittente e del destinatario richiede i dati dell’hotel. Il solo endpoint Resend richiede le credenziali server per consegnare un messaggio. Il collaudo usa un ricevitore HTTP locale con il destinatario `sink@example.test` e nessun inoltro email alla reception.
 
 ## Variabili del server
 

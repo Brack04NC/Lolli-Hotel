@@ -37,7 +37,9 @@ export const guestContent = {
         },
         {
           heading: 'Colazione e ristorante',
-          paragraphs: ['La sala panoramica al secondo piano ospita la colazione a buffet dalle 07:30 alle 10:30 e la cena del ristorante Liberty dalle 19:30 alle 21:00. Per la colazione in camera, chiama il 225 dal telefono della camera.'],
+          paragraphs: [
+            'La sala panoramica al secondo piano ospita la colazione a buffet dalle 07:30 alle 10:30 e la cena del ristorante Liberty dalle 19:30 alle 21:00. La tariffa indicata per il buffet è di 14 €. Per la colazione in camera, chiama il 225 dal telefono della camera.',
+          ],
         },
         {
           heading: 'Solarium, bar e palestra',
@@ -50,6 +52,10 @@ export const guestContent = {
         {
           heading: 'Spiaggia e pista ciclabile',
           paragraphs: ['Chiedi in reception della convenzione con il Lido Fontana, di fronte all’hotel, e del voucher per il noleggio bici. La reception può aiutarti a organizzare la giornata.'],
+        },
+        {
+          heading: 'Sconto fedeltà',
+          paragraphs: ['L’hotel riserva uno sconto fedeltà alle prenotazioni dirette. Chiedi alla reception le condizioni e la tariffa per il tuo prossimo soggiorno.'],
         },
       ],
       source: sources.welcomeIt,
@@ -151,7 +157,7 @@ export const guestContent = {
         },
         {
           heading: 'Breakfast and restaurant',
-          paragraphs: ['The second-floor dining room serves buffet breakfast from 07:30 to 10:30 and Liberty Restaurant dinner from 19:30 to 21:00. Dial 225 from your room phone to order breakfast in your room.'],
+          paragraphs: ['The second-floor dining room serves buffet breakfast from 07:30 to 10:30 and Liberty Restaurant dinner from 19:30 to 21:00. The listed price for the buffet is €14. Dial 225 from your room phone to order breakfast in your room.'],
         },
         {
           heading: 'Sun terrace, bar and gym',
@@ -164,6 +170,10 @@ export const guestContent = {
         {
           heading: 'Beach and cycle path',
           paragraphs: ['Ask reception about the arrangement with Lido Fontana beach across from the hotel and the bike hire voucher. The team can help you plan your day.'],
+        },
+        {
+          heading: 'Loyalty discount',
+          paragraphs: ['The hotel offers a loyalty discount on direct bookings. Ask reception about the terms and rate for your next stay.'],
         },
       ],
       source: sources.welcomeEn,
@@ -265,7 +275,7 @@ export const guestContent = {
         },
         {
           heading: 'Petit-déjeuner et restaurant',
-          paragraphs: ['La salle panoramique au deuxième étage accueille le petit-déjeuner buffet de 07:30 à 10:30 et le dîner du restaurant Liberty de 19:30 à 21:00. Composez le 225 depuis votre chambre pour y commander le petit-déjeuner.'],
+          paragraphs: ['La salle panoramique au deuxième étage accueille le petit-déjeuner buffet de 07:30 à 10:30 et le dîner du restaurant Liberty de 19:30 à 21:00. Le tarif affiché pour le buffet est de 14 €. Composez le 225 depuis votre chambre pour y commander le petit-déjeuner.'],
         },
         {
           heading: 'Solarium, bar et salle de sport',
@@ -278,6 +288,10 @@ export const guestContent = {
         {
           heading: 'Plage et piste cyclable',
           paragraphs: ['Renseignez-vous à la réception sur le partenariat avec la plage du Lido Fontana, face à l’hôtel, et sur le bon de réduction pour louer un vélo. L’équipe peut vous aider à organiser votre journée.'],
+        },
+        {
+          heading: 'Réduction fidélité',
+          paragraphs: ['L’hôtel réserve une réduction fidélité aux réservations directes. Demandez à la réception les conditions et le tarif de votre prochain séjour.'],
         },
       ],
       source: sources.welcomeIt,
@@ -379,7 +393,7 @@ export const guestContent = {
         },
         {
           heading: 'Завтрак и ресторан',
-          paragraphs: ['В панорамном зале на втором этаже завтрак «шведский стол» подают с 07:30 до 10:30, а ужин в ресторане Liberty — с 19:30 до 21:00. Чтобы заказать завтрак в номер, наберите 225 с телефона в номере.'],
+          paragraphs: ['В панорамном зале на втором этаже завтрак «шведский стол» подают с 07:30 до 10:30, а ужин в ресторане Liberty — с 19:30 до 21:00. Указанная цена завтрака — 14 €. Чтобы заказать завтрак в номер, наберите 225 с телефона в номере.'],
         },
         {
           heading: 'Солярий, бар и тренажёрный зал',
@@ -392,6 +406,10 @@ export const guestContent = {
         {
           heading: 'Пляж и велосипедная дорожка',
           paragraphs: ['На стойке регистрации можно уточнить условия на пляже Lido Fontana напротив отеля и получить информацию о скидке на прокат велосипедов. Команда поможет вам спланировать день.'],
+        },
+        {
+          heading: 'Скидка за лояльность',
+          paragraphs: ['При прямом бронировании отель предлагает скидку за лояльность. Уточните на стойке регистрации условия и стоимость следующего проживания.'],
         },
       ],
       source: sources.welcomeIt,

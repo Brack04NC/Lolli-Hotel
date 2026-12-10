@@ -1,5 +1,8 @@
 import { droneDesktopPath, droneProposal, proposalPath } from './proposals.mjs';
-import { routeFor } from './routes.mjs';
+import { hotel } from './hotel.mjs';
+import { legalPages } from './legal.mjs';
+import { paths, routeFor } from './routes.mjs';
+import { renderSocialLinks } from './social-links.mjs';
 
 const navigationLabels = {
   it: { name: 'Confronto delle proposte', change: 'Cambia proposta', back: 'Tutte le proposte', previous: 'Proposta precedente', next: 'Proposta successiva' },
@@ -7,10 +10,6 @@ const navigationLabels = {
   fr: { name: 'Comparaison des propositions', change: 'Changer de proposition', back: 'Toutes les propositions', previous: 'Proposition précédente', next: 'Proposition suivante' },
   ru: { name: 'Сравнение вариантов дизайна', change: 'Сменить вариант', back: 'Все варианты', previous: 'Предыдущий вариант', next: 'Следующий вариант' },
 };
-
-export function reviewNavigationLabel(language) {
-  return (navigationLabels[language] ?? navigationLabels.it).change;
-}
 
 const droneDesktopLabels = {
   it: { archive: 'Versione desktop precedente', current: 'Versione attuale di Arrivo dal mare' },
@@ -24,6 +23,10 @@ export function droneDesktopLink(language, desktopArchive) {
   return desktopArchive
     ? { href: proposalPath(droneProposal, home), label: droneDesktopLabels[language].current }
     : { href: droneDesktopPath + home, label: droneDesktopLabels[language].archive };
+}
+
+export function reviewNavigationLabel(language) {
+  return (navigationLabels[language] ?? navigationLabels.it).change;
 }
 
 function escape(value) {
@@ -44,8 +47,10 @@ export function renderReview(m, themes) {
         <h2>${escape(theme.name)}</h2>
         <p>${escape(theme.description)}</p>
         <ul class="review-palette" aria-label="Palette colori">${theme.palette.map(color => `<li><span aria-hidden="true"></span>${escape(color.toUpperCase())}</li>`).join('')}</ul>
-        <a class="review-card-action" href="${escape(proposalPath(theme, '/'))}">Esplora ${escape(theme.name)} <span aria-hidden="true">→</span></a>
-        ${theme === droneProposal ? `<a href="${droneDesktopPath}/">${escape(droneDesktopLabels.it.archive)}</a>` : ''}
+        <div class="review-card-links">
+          <a class="review-card-action" href="${escape(proposalPath(theme, '/'))}">Esplora ${escape(theme.name)} <span aria-hidden="true">→</span></a>
+          ${theme === droneProposal ? `<a class="review-card-archive" href="${droneDesktopPath}/">Versione desktop precedente</a>` : ''}
+        </div>
       </div>
     </article>`).join('\n    ');
 
@@ -57,6 +62,7 @@ export function renderReview(m, themes) {
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#f5f2ea">
   <title>Confronto delle proposte | Lolli Palace Hotel</title>
+  <meta name="description" content="Confronta le cinque proposte per il sito del Lolli Palace Hotel di Sanremo e apri le anteprime in quattro lingue.">
   <link rel="icon" href="${m.url('/mark.svg')}" type="image/svg+xml">
   <link rel="stylesheet" href="${m.url('/themes/review.css')}">
   <script src="${m.url('/themes/review.js')}" defer></script>
@@ -81,6 +87,15 @@ export function renderReview(m, themes) {
       ${cards}
     </div>
   </main>
+  <footer class="review-wrap review-footer">
+    <p>${escape(hotel.name)} · ${escape(hotel.legalName)} · P. IVA ${hotel.vat} · CIN ${hotel.cin} · CITR ${hotel.citr}</p>
+    <nav class="review-policy-links" aria-label="Informazioni legali">
+      <a href="${paths.it.legal}">${legalPages.it.title}</a>
+      <a href="${paths.it.privacy}">Privacy</a>
+      <a href="${paths.it.cookies}">Cookie</a>
+    </nav>
+    ${renderSocialLinks('it')}
+  </footer>
 </body>
 </html>`;
 }

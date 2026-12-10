@@ -262,6 +262,31 @@
 .review-hub .review-card-action span { transition: transform 160ms ease; }
 .review-hub .review-card-action:hover span { transform: translateX(3px); }
 
+.review-hub .review-card-archive {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: .83rem;
+  text-underline-offset: .16em;
+}
+
+.review-hub .review-footer {
+  margin-top: 1.5rem;
+  padding-block: .6rem max(.6rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--review-line);
+}
+
+.review-hub :is(.footer-socials, .review-policy-links) { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+
+.review-hub :is(.footer-socials, .review-policy-links) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-underline-offset: .16em;
+}
+
 .review-bar {
   --review-paper: #f3efe6;
   --review-ink: #223832;

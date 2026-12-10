@@ -8,19 +8,20 @@ import { validateSite } from './check-build.mjs';
 import { locales, pageText } from './content.mjs';
 import { detailLabels, detailPages, detailRelations, noIndexPages, offerPages, roomPages } from './detail-content.mjs';
 import { experienceCopy } from './experiences-content.mjs';
-import { experiencePhotos } from './experience-photos.mjs';
-import { renderEnquiry } from './enquiry.mjs';
+import { diningPhotos, experiencePhotos } from './experience-photos.mjs';
+import { enquiryConfirmationFor, enquiryDelivery, renderEnquiry } from './enquiry.mjs';
 import { guidePhotos } from './guide-photos.mjs';
 import { renderDroneAmenities } from './drone-amenities.mjs';
 import { renderDroneReviews } from './drone-reviews.mjs';
 import { details, hotel } from './hotel.mjs';
 import { libertyMenuCopy } from './liberty-menu-copy.mjs';
 import { libertyWines } from './liberty-wines.mjs';
-import { privacyTexts } from './privacy.mjs';
+import { cookiesFor, privacyFor, privacyTexts } from './privacy.mjs';
 import { baselineProposal, droneDesktopPath, droneProposal, proposalPath, proposals } from './proposals.mjs';
 import { droneDesktopLink, renderReview, renderReviewBar, reviewNavigationLabel } from './review.mjs';
 import { heroPhotos, roomPhotos } from './room-photos.mjs';
 import { paths, routeFor } from './routes.mjs';
+import { renderSocialLinks } from './social-links.mjs';
 
 export const output = fileURLToPath(new URL('../dist/', import.meta.url));
 export const reviewOutput = fileURLToPath(new URL('../dist-review/', import.meta.url));
@@ -372,16 +373,22 @@ function experiencePage(language, m, routes, page) {
   const photos = experiencePhotos[page];
   const phone = 'tel:' + hotel.tel;
   const action = page === 'offers' ? '#availability' : page === 'family' ? 'mailto:' + hotel.email : phone;
-  const groupTitle = copy.galleryTitle;
-  return `<section class="experience-hero">
+  const dining = item.gallery;
+  const heroSizes = dining
+    ? '(min-width: 1440px) 735px, (min-width: 761px) 53vw, (min-width: 580px) and (max-height: 520px) and (orientation: landscape) 44vw, 92vw'
+    : '(min-width: 900px) 58vw, 92vw';
+  return `<section class="experience-hero${dining ? ' experience-hero--dining' : ''}">
     <div class="wrap experience-hero-grid">
       <div class="experience-copy">
         <p class="eyebrow">${escape(item.eyebrow)}</p>
         <h1>${escape(item.title)}</h1>
         <p>${escape(item.lead)}</p>
-        ${page === 'restaurant' ? link(routes.menu, detailPages[language].menu.title, 'button') : ''}
+        ${dining ? `<div class="experience-hero-actions">
+          ${page === 'restaurant' ? link(routes.menu, detailPages[language].menu.title, 'button') : ''}
+          ${link('#experience-gallery', dining.action, 'text-link', 'down')}
+        </div>` : ''}
       </div>
-      <div class="experience-hero-media">${m.image(photos[0], { alt: photos[0].alt[language], eager: true, sizes: '(min-width: 900px) 58vw, 92vw' })}</div>
+      <div class="experience-hero-media">${m.image(photos[0], { alt: photos[0].alt[language], eager: true, sizes: heroSizes })}</div>
     </div>
   </section>
   <section class="wrap experience-main" aria-labelledby="experience-title">
@@ -396,19 +403,7 @@ function experiencePage(language, m, routes, page) {
       ${page === 'offers' ? link(phone, hotel.phone, 'text-link', 'phone') : ''}
     </div>
   </section>
-  ${photos.length > 1 ? `<section class="section experience-gallery" aria-labelledby="experience-gallery-title">
-    <div class="wrap">
-      <h2 id="experience-gallery-title">${escape(groupTitle)}</h2>
-      <div class="experience-photo-grid">
-        ${photos.map((photo, index) => `<figure>
-          <a href="${m.url('/images/' + photo.file)}" data-gallery-open="${page}" data-gallery-start="${index}" aria-label="${escape(pageText[language].gallery.open + ' · ' + photo.alt[language])}">
-            ${m.image(photo, { alt: photo.alt[language], sizes: '(min-width: 900px) 30vw, (min-width: 550px) 44vw, 92vw' })}
-            <span class="experience-photo-icon">${icon('expand')}</span>
-          </a>
-        </figure>`).join('')}
-      </div>
-    </div>
-  </section>` : ''}
+  ${photos.length > 1 ? experienceGallery(language, m, page, photos, dining) : ''}
   ${page === 'offers' ? `<section class="section" id="availability" tabindex="-1" aria-labelledby="availability-title">
     <div class="wrap dedicated-booking">
       <h2 id="availability-title">${escape(locales[language].booking.heading)}</h2>
@@ -416,6 +411,39 @@ function experiencePage(language, m, routes, page) {
     </div>
   </section>` : ''}
   ${experienceCards(language, m, routes, relatedExperiences[page], true)}`;
+}
+
+function experienceGallery(language, m, page, photos, dining) {
+  const { open } = pageText[language].gallery;
+  function grid(items, { featured = false } = {}) {
+    const regularSizes = '(min-width: 1440px) 424px, (min-width: 620px) 30vw, 45vw';
+    const smallSizes = featured ? '(min-width: 1440px) 320px, (min-width: 960px) 24vw, (min-width: 620px) 30vw, 45vw' : regularSizes;
+    const wideSizes = '(min-width: 1440px) 660px, (min-width: 960px) 47vw';
+    return `<div class="experience-photo-grid${featured ? ' experience-photo-grid--featured' : ''}">
+      ${items.map((photo, index) => {
+        const sizes = !dining ? '(min-width: 850px) 30vw, (min-width: 560px) 44vw, 92vw'
+          : featured && index === 0 ? `${wideSizes}, (min-width: 620px) 60vw, 92vw`
+          : featured && index === 1 ? `${wideSizes}, (min-width: 620px) 30vw, 45vw` : smallSizes;
+        return `<figure>
+          <a href="${m.url('/images/' + photo.file)}" data-gallery-open="${page}" data-gallery-start="${photos.indexOf(photo)}" aria-label="${escape(open + ' · ' + photo.alt[language])}">
+            ${m.image(photo, { alt: photo.alt[language], sizes })}
+            <span class="experience-photo-icon">${icon('expand')}</span>
+          </a>
+        </figure>`;
+      }).join('')}
+    </div>`;
+  }
+  const groups = dining ? Object.entries(diningPhotos[page]).map(([category, items]) =>
+    `<section class="experience-gallery-group" aria-labelledby="gallery-${category}">
+      <h3 id="gallery-${category}">${escape(dining[category])}</h3>
+      ${grid(items, { featured: category === 'spaces' })}
+    </section>`).join('') : grid(photos);
+  return `<section class="section experience-gallery${dining ? ' experience-gallery--dining' : ''}" id="experience-gallery" tabindex="-1" aria-labelledby="experience-gallery-title">
+    <div class="wrap">
+      <h2 id="experience-gallery-title">${escape(dining?.title ?? experienceCopy[language].galleryTitle)}</h2>
+      ${groups}
+    </div>
+  </section>`;
 }
 
 function locationPage(language, m, routes) {
@@ -447,13 +475,14 @@ function locationPage(language, m, routes) {
   </div></section>`;
 }
 
-function privacyPage(language) {
-  const { title, intro: copy, sections, officialUrl, officialLabel } = privacyTexts[language];
+function privacyPage(language, context) {
+  const { title, intro: copy, sections, officialUrl, officialLabel } = privacyFor(language, context);
   return `${intro(title, copy)}
   <div class="wrap prose">
-    ${sections.map(({ heading, paragraphs }) => `<section>
+    ${sections.map(({ heading, paragraphs, links = [] }) => `<section>
       <h2>${escape(heading)}</h2>
       ${paragraphs.map(p => `<p>${escape(p)}</p>`).join('')}
+      ${links.length ? detailDirectory(links) : ''}
     </section>`).join('')}
     ${link(officialUrl, officialLabel, 'text-link', 'external')}
   </div>`;
@@ -506,7 +535,16 @@ function libertyMenu(language) {
   ];
   return `<section class="detail-section liberty-dinner" id="menu" tabindex="-1" aria-labelledby="liberty-dinner-title">
     <h2 id="liberty-dinner-title">${escape(copy.dinner)}</h2>
-    <p>${escape(copy.note)}</p>
+    <div class="liberty-set-menu">
+      <h3>${escape(copy.fixedMenu)}</h3><span class="liberty-price">${amount(32)}</span>
+      <p>${escape(copy.fixedCourses)}</p>
+      <p>${escape(copy.note)}</p>
+    </div>
+    <p>${escape(copy.allergies)}</p>
+  </section>
+  <section class="detail-section liberty-dinner" aria-labelledby="liberty-previous-title">
+    <h2 id="liberty-previous-title">${escape(copy.previousEdition)}</h2>
+    <p>${escape(copy.previousPrices)}</p>
     <div class="liberty-set-menu">
       <h3>${escape(copy.fixedMenu)}</h3><span class="liberty-price">${amount(25)}</span>
       <p>${escape(copy.included)}</p>
@@ -520,11 +558,11 @@ function libertyMenu(language) {
     <div class="liberty-menu-notes">
       <p>${escape(copy.cover)} <strong class="liberty-price">${amount(2)}</strong></p>
       <p>${escape(copy.desserts)}</p>
-      <p>${escape(copy.allergies)}</p>
     </div>
   </section>
   <section class="detail-section liberty-wine-list" id="wine-list" tabindex="-1" aria-labelledby="liberty-wines-title">
     <h2 id="liberty-wines-title">${escape(copy.wines)}</h2>
+    <p>${escape(copy.previousEdition)}</p>
     ${Object.entries(libertyWines).map(([category, regions]) => `<details class="liberty-wine-category">
       <summary>${escape(copy.categories[category])}${icon('chevron')}</summary>
       <div class="liberty-wine-regions">${regions.map(({ region, wines }) => `<div class="liberty-wine-region">
@@ -540,11 +578,10 @@ function libertyMenu(language) {
   </section>`;
 }
 
-function detailPage(language, m, routes, page, localizedPath, useResend) {
+function detailPage(language, m, routes, page, localizedPath, detail, delivery) {
   const t = locales[language];
   const l = pageText[language];
   const { related: relatedTitle, gallery, call, email } = detailLabels[language];
-  const detail = detailPages[language][page];
   const isMenu = page === 'menu';
   const roomIndex = roomPages.indexOf(page);
   const isRoom = roomIndex !== -1;
@@ -563,8 +600,8 @@ function detailPage(language, m, routes, page, localizedPath, useResend) {
   });
   const booking = isRoom ? routes.rooms + '#availability' : isOffer || page === 'lastMinute' ? routes.offers + '#availability' : '#availability';
   const bookingAction = isRoom || isOffer || page === 'lastMinute' || page === 'contact';
-  const contactActions = ['contact', 'welcome'].includes(page);
-  const referenceLinks = detail.links ?? [];
+  const contactActions = ['contact', 'welcome', 'legal'].includes(page);
+  const referenceLinks = (detail.links ?? []).map(({ label, href, file }) => ({ label, href: file ? m.url(file) : href }));
   const relatedLinks = related.map(key => ({ href: routes[key], label: pageLabel(language, key) }));
 
   return `<article class="detail-page">
@@ -595,7 +632,7 @@ function detailPage(language, m, routes, page, localizedPath, useResend) {
           ${items.length ? list(items) : ''}
         </section>`).join('')}
         ${referenceLinks.length ? detailDirectory(referenceLinks) : ''}
-        ${page === 'contact' ? renderEnquiry(language, routes, useResend) : ''}
+        ${page === 'contact' ? renderEnquiry(language, routes, delivery) : ''}
         ${isRoom ? `<section class="detail-section">
           <h2>${escape(gallery)}</h2>
           <div class="room-thumbnails">
@@ -619,11 +656,13 @@ function detailPage(language, m, routes, page, localizedPath, useResend) {
   </article>`;
 }
 
-function metadata(language, page) {
-  const detail = detailPages[language][page];
+function metadata(language, page, detail) {
   if (detail) return { title: page === 'overview' ? detail.title : `${detail.title} | ${hotel.name}`, description: detail.description };
   const experience = experienceCopy[language].pages[page];
-  if (experience) return { title: `${experience.title} | ${hotel.name}`, description: experience.lead };
+  if (experience) return {
+    title: `${experience.seoTitle ?? experience.title} | ${hotel.name}`,
+    description: experience.seoDescription ?? experience.lead,
+  };
   const t = locales[language];
   const l = pageText[language];
   const p = privacyTexts[language];
@@ -637,6 +676,33 @@ function metadata(language, page) {
     description: summaries[page],
   };
 }
+
+const amenityNames = {
+  en: {
+    'Wi-Fi gratuito': 'Free Wi-Fi',
+    'Aria condizionata': 'Air conditioning',
+    'Parcheggio privato su prenotazione': 'Private parking by reservation',
+    Ristorante: 'Restaurant',
+    Solarium: 'Sun terrace',
+    Palestra: 'Gym',
+  },
+  fr: {
+    'Wi-Fi gratuito': 'Wi-Fi gratuit',
+    'Aria condizionata': 'Climatisation',
+    'Parcheggio privato su prenotazione': 'Parking privé sur réservation',
+    Ristorante: 'Restaurant',
+    Solarium: 'Solarium',
+    Palestra: 'Salle de sport',
+  },
+  ru: {
+    'Wi-Fi gratuito': 'Бесплатный Wi-Fi',
+    'Aria condizionata': 'Кондиционер',
+    'Parcheggio privato su prenotazione': 'Частная парковка по предварительному бронированию',
+    Ristorante: 'Ресторан',
+    Solarium: 'Терраса для загара',
+    Palestra: 'Тренажёрный зал',
+  },
+};
 
 function hotelSchema(m, language) {
   return {
@@ -658,8 +724,11 @@ function hotelSchema(m, language) {
     starRating: { '@type': 'Rating', ratingValue: hotel.rating },
     checkinTime: hotel.checkinTime,
     checkoutTime: hotel.checkoutTime,
-    sameAs: hotel.sameAs,
-    amenityFeature: hotel.amenities,
+    sameAs: hotel.socialProfiles.map(({ url }) => url),
+    amenityFeature: hotel.amenities.map(amenity => ({
+      ...amenity,
+      name: amenityNames[language]?.[amenity.name] ?? amenity.name,
+    })),
   };
 }
 
@@ -684,7 +753,11 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
     return review ? proposalPath(proposal, route) : route;
   };
   const r = Object.fromEntries(Object.keys(paths[language]).map(pane => [pane, localizedPath(language, pane)]));
-  const meta = metadata(language, page);
+  const delivery = enquiryDelivery({ review, useResend: review && !theme });
+  const context = { review, delivery, reviews: review || theme?.key === 'drone' };
+  const detail = page === 'cookies' ? cookiesFor(language, context)
+    : page === 'enquiryThanks' ? enquiryConfirmationFor(language, delivery) : detailPages[language][page];
+  const meta = metadata(language, page, detail);
   const canonical = !review && isIndexable(page) && hotel.site + r[page];
   const hasBookingForm = ['home', 'rooms', 'offers', 'contact'].includes(page);
   const booking = hasBookingForm ? '#availability' : bookingHref(language);
@@ -692,7 +765,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   const isDetail = Object.hasOwn(detailPages[language], page);
   const roomIndex = roomPages.indexOf(page);
   const hasGallery = page === 'home' || page === 'rooms' || roomIndex !== -1 || (isExperience && experiencePhotos[page].length > 1);
-  const panes = { home: homePage, rooms: roomsPage, location: locationPage, privacy: privacyPage, notFound: notFoundPage };
+  const panes = { home: homePage, rooms: roomsPage, location: locationPage, notFound: notFoundPage };
   const navigation = [
     [r.overview, t.nav.hotel, 'overview'], [r.rooms, t.nav.rooms, 'rooms'],
     [r.restaurant, t.nav.dining, 'restaurant'],
@@ -711,10 +784,11 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
     current: candidate.key === proposal?.key,
   }));
   const socialOrigin = review ? 'https://lolli-hotel.pages.dev' : hotel.site;
-  const social = socialOrigin + m.url('/social.jpg');
-  const socialAlt = escape(heroPhotos.alt[language]);
+  const dining = Object.hasOwn(diningPhotos, page);
+  const social = socialOrigin + m.url(dining ? `/social-${page}.jpg` : '/social.jpg');
+  const socialAlt = escape(dining ? experiencePhotos[page][0].alt[language] : heroPhotos.alt[language]);
   const font = language === 'ru' ? '/fonts/cormorant-normal-cyrillic.woff2' : '/fonts/cormorant-normal.woff2';
-  const schema = canonical && (page === 'home' ? hotelSchema(m, language) : isDetail && breadcrumbSchema(language, page));
+  const schema = canonical && (page === 'home' ? hotelSchema(m, language) : (isDetail || dining) && breadcrumbSchema(language, page));
 
   return `<!doctype html>
 <html lang="${language}"${proposal ? ` data-theme="${proposal.key}"` : ''}>
@@ -780,7 +854,8 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1">${isDetail ? detailPage(language, m, r, page, localizedPath, review && !theme)
+  <main id="main" tabindex="-1">${isDetail ? detailPage(language, m, r, page, localizedPath, detail, delivery)
+    : page === 'privacy' ? privacyPage(language, context)
     : isExperience ? experiencePage(language, m, r, page) : panes[page](language, m, r, theme, { desktopArchive })}</main>
   <footer id="contact" class="site-footer">
     <div class="wrap">
@@ -788,6 +863,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
         <div>
           ${wordmark(r.home)}
           <p>${escape(t.footer.tagline)}</p>
+          ${renderSocialLinks(language)}
         </div>
         <div>
           <h2>${escape(t.footer.contact)}</h2>
@@ -801,8 +877,9 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© ${hotel.name} · ${escape(hotel.legalName)} · P. IVA ${hotel.vat} · CIN ${hotel.cin}</p>
+        <p>© ${hotel.name} · ${escape(hotel.legalName)} · P. IVA ${hotel.vat} · CIN ${hotel.cin} · CITR ${hotel.citr}</p>
         <div class="footer-policies">
+          <a href="${r.legal}">${escape(detailPages[language].legal.title)}</a>
           <a href="${r.privacy}">${escape(t.footer.privacy)}</a>
           <a href="${r.cookies}">${escape(detailLabels[language].cookies)}</a>${desktopLink ? `\n          <a href="${desktopLink.href}">${escape(desktopLink.label)}</a>` : ''}
         </div>
@@ -814,17 +891,22 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
 </html>`;
 }
 
-function sitemap(indexedPages) {
+function sitemap(indexedPages, m) {
+  const diningImages = new Map(languages.flatMap(language => Object.keys(diningPhotos).map(page => [
+    routeFor(language, page), experiencePhotos[page],
+  ])));
   const entries = [...indexedPages].map(([route, alternates]) => {
     const alternate = alternates
       .map(([code, url]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${escape(url)}"/>`).join('\n');
+    const images = (diningImages.get(route) ?? []).map(photo =>
+      `\n    <image:image><image:loc>${escape(hotel.site + m.url('/images/' + photo.file))}</image:loc></image:image>`).join('');
     return `  <url>
     <loc>${escape(hotel.site + route)}</loc>
-${alternate}
+${alternate}${images}
   </url>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${entries.join('\n')}
 </urlset>
 `;
@@ -886,7 +968,7 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
   } else {
     await mkdir(join(directory, 'api'), { recursive: true });
     await Promise.all([
-      writeFile(join(directory, 'sitemap.xml'), sitemap(indexedPages)),
+      writeFile(join(directory, 'sitemap.xml'), sitemap(indexedPages, m)),
       writeFile(join(directory, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${hotel.site}/sitemap.xml\n`),
       writeFile(join(directory, '.htaccess'), apacheRedirects()),
       copyFile(new URL('../server/enquiry.php', import.meta.url), join(directory, 'api/enquiry.php')),

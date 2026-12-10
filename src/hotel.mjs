@@ -18,9 +18,10 @@ export const hotel = {
   citr: '008055-ALB-002',
   rating: 3,
   geo: { latitude: 43.813888, longitude: 7.769754 },
-  sameAs: [
-    'https://www.facebook.com/lollipalacehotel',
-    'https://www.instagram.com/lollipalacehotelsanremo/',
+  socialProfiles: [
+    { name: 'Tripadvisor', url: 'https://www.tripadvisor.it/Hotel_Review-g194900-d250480-Reviews-Lolli_Palace_Hotel-Sanremo_Italian_Riviera_Liguria.html' },
+    { name: 'Instagram', url: 'https://www.instagram.com/lollipalacehotelsanremo/' },
+    { name: 'Facebook', url: 'https://www.facebook.com/lollipalacehotel/' },
   ],
   amenities: ['Wi-Fi gratuito', 'Aria condizionata', 'Parcheggio privato su prenotazione', 'Ristorante', 'Solarium', 'Palestra']
     .map(name => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
@@ -42,7 +43,7 @@ export const hotel = {
 export const details = {
   it: {
     roomFacts: [
-      ['Da 25 m²', 'Area salotto in alcune camere', 'Balcone in alcune camere'],
+      ['Da 25 m²', 'Area salotto in alcune camere', 'Balcone in alcune camere', 'Minibar, accappatoio e pantofole in alcune camere'],
       ['Da 20 m²', 'Balcone in alcune camere'],
       ['Vista mare laterale', 'Balcone in alcune camere'],
       ['Senza vista mare', 'Doppi vetri'],
@@ -81,7 +82,7 @@ export const details = {
   },
   en: {
     roomFacts: [
-      ['From 25 m²', 'Sitting area in some rooms', 'Balcony in some rooms'],
+      ['From 25 m²', 'Sitting area in some rooms', 'Balcony in some rooms', 'Minibar, bathrobe and slippers in some rooms'],
       ['From 20 m²', 'Balcony in some rooms'],
       ['Side sea view', 'Balcony in some rooms'],
       ['No sea view', 'Double glazing'],
@@ -120,7 +121,7 @@ export const details = {
   },
   fr: {
     roomFacts: [
-      ['Dès 25 m²', 'Coin salon dans certaines chambres', 'Balcon dans certaines chambres'],
+      ['Dès 25 m²', 'Coin salon dans certaines chambres', 'Balcon dans certaines chambres', 'Minibar, peignoir et chaussons dans certaines chambres'],
       ['Dès 20 m²', 'Balcon dans certaines chambres'],
       ['Vue latérale sur la mer', 'Balcon dans certaines chambres'],
       ['Sans vue sur la mer', 'Double vitrage'],
@@ -159,7 +160,7 @@ export const details = {
   },
   ru: {
     roomFacts: [
-      ['От 25 м²', 'Зона отдыха в некоторых номерах', 'Балкон в некоторых номерах'],
+      ['От 25 м²', 'Зона отдыха в некоторых номерах', 'Балкон в некоторых номерах', 'Мини-бар, халат и тапочки в некоторых номерах'],
       ['От 20 м²', 'Балкон в некоторых номерах'],
       ['Боковой вид на море', 'Балкон в некоторых номерах'],
       ['Без вида на море', 'Окна с двойным остеклением'],

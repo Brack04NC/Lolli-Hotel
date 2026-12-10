@@ -450,6 +450,7 @@ body:has(.gallery-dialog[open]) { overflow: hidden; }
 .footer-top address, .footer-top a:not(.button, .brand) { display: block; font-size: .94rem; }
 .footer-top a:not(.button, .brand) { min-height: 44px; width: fit-content; align-content: center; }
 .footer-top a:not(.button, .brand):hover { text-decoration: underline; text-underline-offset: .2em; }
+.footer-socials { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .55rem; }
 .footer-reservation { justify-self: end; }
 .footer-bottom {
   display: flex;

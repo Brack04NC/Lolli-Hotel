@@ -9,6 +9,7 @@ const sources = {
   quality: officialSite + '/ospitalita-italiana-lolli-hotel-sanremo-certificato/',
 };
 const qualityProgram = 'https://www.isnart.it/it/ospitalita-italiana/';
+const qualityCertificate = '/images/ospitalita-italiana-attestato-2016.jpg';
 const liguriaCyclingGuide = 'https://lamialiguria.it/2025/03/mountain-bike-vista-mare/';
 
 export const guideContent = {
@@ -103,11 +104,14 @@ export const guideContent = {
       sections: [
         {
           heading: 'Il marchio e la struttura',
-          paragraphs: ['Il sito storico del Lolli Palace Hotel dedica una pagina al marchio Ospitalità Italiana. Per informazioni sulle certificazioni attuali della struttura, contatta la reception.'],
+          paragraphs: ['Nell’attestato pubblicato dall’hotel nel 2016, la Camera di Commercio di Imperia riconosce al Lolli Palace Hotel di Sanremo il marchio Ospitalità Italiana. Per conoscere lo stato attuale della certificazione, contatta la reception.'],
         },
       ],
       source: sources.quality,
-      links: [{ label: 'Informazioni sul marchio Ospitalità Italiana', href: qualityProgram }],
+      links: [
+        { label: 'Attestato pubblicato nel 2016 (JPG, italiano)', file: qualityCertificate },
+        { label: 'Informazioni sul marchio Ospitalità Italiana', href: qualityProgram },
+      ],
     },
   },
   en: {
@@ -201,11 +205,14 @@ export const guideContent = {
       sections: [
         {
           heading: 'The quality mark and the hotel',
-          paragraphs: ['The Lolli Palace Hotel’s original website features a page about Ospitalità Italiana. Contact reception for information about the property’s current certifications.'],
+          paragraphs: ['The certificate published by the hotel in 2016 shows that the Imperia Chamber of Commerce awarded the Ospitalità Italiana mark to Lolli Palace Hotel in Sanremo. Contact reception to check the current status of the certification.'],
         },
       ],
       source: sources.quality,
-      links: [{ label: 'About the Ospitalità Italiana quality mark', href: qualityProgram }],
+      links: [
+        { label: 'Certificate published in 2016 (JPG, Italian)', file: qualityCertificate },
+        { label: 'About the Ospitalità Italiana quality mark', href: qualityProgram },
+      ],
     },
   },
   fr: {
@@ -299,11 +306,14 @@ export const guideContent = {
       sections: [
         {
           heading: 'Le label et l’hôtel',
-          paragraphs: ['Le site historique du Lolli Palace Hotel consacre une page au label Ospitalità Italiana. Pour connaître les certifications actuelles de l’établissement, contactez la réception.'],
+          paragraphs: ['L’attestation publiée par l’hôtel en 2016 indique que la Chambre de commerce d’Imperia a décerné le label Ospitalità Italiana au Lolli Palace Hotel de Sanremo. Contactez la réception pour connaître le statut actuel de la certification.'],
         },
       ],
       source: sources.quality,
-      links: [{ label: 'En savoir plus sur le label Ospitalità Italiana', href: qualityProgram }],
+      links: [
+        { label: 'Attestation publiée en 2016 (JPG, en italien)', file: qualityCertificate },
+        { label: 'En savoir plus sur le label Ospitalità Italiana', href: qualityProgram },
+      ],
     },
   },
   ru: {
@@ -397,11 +407,14 @@ export const guideContent = {
       sections: [
         {
           heading: 'Знак качества и отель',
-          paragraphs: ['На первоначальном сайте Lolli Palace Hotel есть страница о знаке Ospitalità Italiana. О действующих сертификатах отеля можно узнать на стойке регистрации.'],
+          paragraphs: ['В свидетельстве, опубликованном отелем в 2016 году, указано, что Торговая палата Империи присвоила отелю Lolli Palace Hotel в Сан-Ремо знак качества Ospitalità Italiana. Текущий статус сертификации можно уточнить на стойке регистрации.'],
         },
       ],
       source: sources.quality,
-      links: [{ label: 'О знаке качества Ospitalità Italiana', href: qualityProgram }],
+      links: [
+        { label: 'Свидетельство, опубликованное в 2016 году (JPG, на итальянском)', file: qualityCertificate },
+        { label: 'О знаке качества Ospitalità Italiana', href: qualityProgram },
+      ],
     },
   },
 };

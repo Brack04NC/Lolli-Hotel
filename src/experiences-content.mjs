@@ -19,6 +19,15 @@ export const experienceCopy = {
         nav: 'Ristorante',
         eyebrow: 'Ristorante Liberty',
         title: 'Cucina ligure con vista mare',
+        seoTitle: 'Ristorante Liberty a Sanremo',
+        seoDescription: 'Scopri il ristorante Liberty del Lolli Palace Hotel a Sanremo. Foto della sala vista mare, dei terrazzini, dei piatti liguri e della pasta fresca.',
+        gallery: {
+          title: 'Le foto del ristorante Liberty',
+          action: 'Guarda le foto',
+          spaces: 'La sala e i terrazzini',
+          food: 'I piatti del Liberty',
+          craft: 'La pasta fatta in casa',
+        },
         lead: 'Pasta fresca, pesce e pasticceria della casa al ristorante Liberty, affacciato sul mare di Sanremo.',
         heading: 'Dalla sala panoramica ai terrazzini',
         body: [
@@ -35,6 +44,15 @@ export const experienceCopy = {
         nav: 'Colazione',
         eyebrow: 'Colazione a buffet',
         title: 'Colazione con vista sul mare',
+        seoTitle: 'Colazione a buffet a Sanremo',
+        seoDescription: 'La colazione del Lolli Palace Hotel a Sanremo, in sala vista mare o sui terrazzini. Sfoglia le foto del buffet dolce e salato e della pasticceria della casa.',
+        gallery: {
+          title: 'Le foto della colazione',
+          action: 'Guarda le foto',
+          spaces: 'La sala e il buffet',
+          sweets: 'Torte, brioche e pasticceria',
+          savoury: 'Le proposte salate',
+        },
         lead: 'Brioche e torte della casa, pane di Triora e un buffet dolce e salato nella sala panoramica.',
         heading: 'Dal forno al buffet',
         body: [
@@ -43,7 +61,7 @@ export const experienceCopy = {
         ],
         highlights: [
           { label: 'Orario', text: 'Dalle 07:30 alle 10:30.' },
-          { label: 'Esigenze alimentari', text: 'Chiedi al personale quali opzioni sono disponibili per allergie o intolleranze.' },
+          { label: 'Esigenze alimentari', text: 'Al buffet trovi latte di soia e prodotti senza glutine. Se hai un’allergia o un’intolleranza, chiedi al personale informazioni sugli ingredienti e sulle possibili contaminazioni incrociate.' },
         ],
         cta: 'Chiama la reception',
       },
@@ -111,6 +129,15 @@ export const experienceCopy = {
         nav: 'Restaurant',
         eyebrow: 'Liberty Restaurant',
         title: 'Ligurian cooking with sea views',
+        seoTitle: 'Liberty Restaurant in Sanremo',
+        seoDescription: 'Explore Liberty Restaurant at Lolli Palace Hotel in Sanremo. See the sea-view dining room, terraces, Ligurian dishes and pasta made in-house.',
+        gallery: {
+          title: 'Liberty Restaurant in photos',
+          action: 'View photos',
+          spaces: 'The dining room and terraces',
+          food: 'Dishes at Liberty',
+          craft: 'Pasta made in-house',
+        },
         lead: 'Fresh pasta, seafood and house-made pastries at Liberty Restaurant, overlooking the coast in Sanremo.',
         heading: 'The sea-view dining room and terraces',
         body: [
@@ -127,6 +154,15 @@ export const experienceCopy = {
         nav: 'Breakfast',
         eyebrow: 'Buffet breakfast',
         title: 'Breakfast overlooking the sea',
+        seoTitle: 'Buffet breakfast in Sanremo',
+        seoDescription: 'See breakfast at Lolli Palace Hotel in Sanremo, from the sea-view dining room and terraces to the sweet and savoury buffet and house-made pastries.',
+        gallery: {
+          title: 'Breakfast in photos',
+          action: 'View photos',
+          spaces: 'The breakfast room and buffet',
+          sweets: 'Cakes, pastries and sweet treats',
+          savoury: 'Savoury breakfast choices',
+        },
         lead: 'House-made pastries, Triora bread and a spread of sweet and savoury dishes in the sea-view dining room.',
         heading: 'From the oven to the buffet',
         body: [
@@ -135,7 +171,7 @@ export const experienceCopy = {
         ],
         highlights: [
           { label: 'Hours', text: 'From 07:30 to 10:30.' },
-          { label: 'Dietary requirements', text: 'Ask the staff about options for any allergies or intolerances.' },
+          { label: 'Dietary requirements', text: 'The buffet includes soya milk and gluten-free products. If you have an allergy or intolerance, ask the staff about ingredients and possible cross-contact.' },
         ],
         cta: 'Call reception',
       },
@@ -203,6 +239,15 @@ export const experienceCopy = {
         nav: 'Restaurant',
         eyebrow: 'Restaurant Liberty',
         title: 'Cuisine ligure avec vue sur la mer',
+        seoTitle: 'Restaurant Liberty à Sanremo',
+        seoDescription: 'Découvrez le restaurant Liberty du Lolli Palace Hotel à Sanremo. Photos de la salle vue mer, des terrasses, des plats ligures et des pâtes maison.',
+        gallery: {
+          title: 'Le restaurant Liberty en photos',
+          action: 'Voir les photos',
+          spaces: 'La salle et les terrasses',
+          food: 'Les plats du Liberty',
+          craft: 'Les pâtes faites maison',
+        },
         lead: 'Pâtes fraîches, poissons et pâtisseries maison au restaurant Liberty, face à la mer de Sanremo.',
         heading: 'La salle panoramique et les terrasses',
         body: [
@@ -219,6 +264,15 @@ export const experienceCopy = {
         nav: 'Petit-déjeuner',
         eyebrow: 'Petit-déjeuner buffet',
         title: 'Petit-déjeuner face à la mer',
+        seoTitle: 'Petit-déjeuner buffet à Sanremo',
+        seoDescription: 'Le petit-déjeuner du Lolli Palace Hotel à Sanremo en photos. Découvrez la salle vue mer, les terrasses, le buffet sucré-salé et les pâtisseries maison.',
+        gallery: {
+          title: 'Le petit-déjeuner en photos',
+          action: 'Voir les photos',
+          spaces: 'La salle et le buffet',
+          sweets: 'Gâteaux, brioches et pâtisseries',
+          savoury: 'Les spécialités salées',
+        },
         lead: 'Brioches et gâteaux maison, pain de Triora et buffet sucré-salé dans la salle panoramique.',
         heading: 'Du four au buffet',
         body: [
@@ -227,7 +281,7 @@ export const experienceCopy = {
         ],
         highlights: [
           { label: 'Horaires', text: 'De 7 h 30 à 10 h 30.' },
-          { label: 'Besoins alimentaires', text: 'En cas d’allergie ou d’intolérance, demandez au personnel quelles options sont disponibles.' },
+          { label: 'Besoins alimentaires', text: 'Le buffet propose du lait de soja et des produits sans gluten. En cas d’allergie ou d’intolérance, renseignez-vous auprès du personnel sur les ingrédients et les risques de contamination croisée.' },
         ],
         cta: 'Appeler la réception',
       },
@@ -295,6 +349,15 @@ export const experienceCopy = {
         nav: 'Ресторан',
         eyebrow: 'Ресторан Liberty',
         title: 'Лигурийская кухня с видом на море',
+        seoTitle: 'Ресторан Liberty в Сан-Ремо',
+        seoDescription: 'Фотографии ресторана Liberty отеля Lolli Palace в Сан-Ремо. Посмотрите зал с видом на море, террасы, блюда лигурийской кухни и свежую пасту.',
+        gallery: {
+          title: 'Ресторан Liberty в фотографиях',
+          action: 'Смотреть фотографии',
+          spaces: 'Зал и террасы',
+          food: 'Блюда ресторана Liberty',
+          craft: 'Как готовят свежую пасту',
+        },
         lead: 'Свежая паста, рыба и домашняя выпечка в ресторане Liberty на побережье Сан-Ремо.',
         heading: 'Панорамный зал и террасы',
         body: [
@@ -311,6 +374,15 @@ export const experienceCopy = {
         nav: 'Завтрак',
         eyebrow: 'Завтрак «шведский стол»',
         title: 'Завтрак с видом на море',
+        seoTitle: 'Завтрак «шведский стол» в Сан-Ремо',
+        seoDescription: 'Завтрак в Lolli Palace Hotel в Сан-Ремо на фотографиях. Зал с видом на море, террасы, свежая выпечка и шведский стол с выбором сладких и несладких блюд.',
+        gallery: {
+          title: 'Завтрак в фотографиях',
+          action: 'Смотреть фотографии',
+          spaces: 'Зал для завтраков и шведский стол',
+          sweets: 'Торты, булочки и выпечка',
+          savoury: 'Несладкие блюда',
+        },
         lead: 'Домашние бриоши и пироги, хлеб из Триоры и шведский стол в панорамном зале.',
         heading: 'Из печи к завтраку',
         body: [
@@ -319,7 +391,7 @@ export const experienceCopy = {
         ],
         highlights: [
           { label: 'Время', text: 'С 07:30 до 10:30.' },
-          { label: 'Особенности питания', text: 'При аллергии или пищевой непереносимости уточните доступные варианты у персонала.' },
+          { label: 'Особенности питания', text: 'На шведском столе есть соевое молоко и безглютеновые продукты. При аллергии или пищевой непереносимости уточните у персонала состав блюд и возможность перекрёстного контакта с аллергенами.' },
         ],
         cta: 'Позвонить в отель',
       },

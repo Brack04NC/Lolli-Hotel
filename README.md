@@ -14,7 +14,9 @@ npm run build
 
 `npm run review` avvia il sito di confronto al percorso `/proposte/`. Lo slider permette di passare tra **Riviera Blu**, **Palazzo Liberty**, **Brezza**, **Arrivo dal mare** e la **Versione di partenza**, disponibile alla radice. Il selettore conserva pagina e lingua quando si passa da una proposta all’altra.
 
-Il form Ericsoft compare dopo la fascia dei contatti in **Riviera Blu**, dopo la storia dell’hotel in **Palazzo Liberty**, dopo le camere in **Brezza** e in chiusura della home in **Arrivo dal mare**. Il pulsante di disponibilità in testata porta direttamente al form. La versione di partenza conserva il form in apertura.
+Il form Ericsoft compare dopo la fascia dei contatti in **Riviera Blu**, dopo la storia dell’hotel in **Palazzo Liberty**, dopo le camere in **Brezza** e dopo i riquadri di visita in **Arrivo dal mare**. Il pulsante di disponibilità in testata porta direttamente al form. La versione di partenza conserva il form in apertura.
+
+Nel confronto, `/proposte/drone/desktop/` conserva la home desktop precedente di **Arrivo dal mare**, con il form in fondo. Il selettore lingua apre le altre tre home d’archivio. I collegamenti interni proseguono sulle pagine del tema Arrivo dal mare.
 
 `npm run build:review` genera `dist-review/` con le proposte e la pagina di confronto. L’anteprima è marcata `noindex` e rimane separata da `dist/`, che usa il tema di partenza.
 
@@ -57,7 +59,7 @@ Per generare il solo tema scelto, con le pagine alle radici delle quattro lingue
 npm run build -- --theme=liberty
 ```
 
-I temi disponibili sono `base`, `riviera`, `liberty`, `brezza` e `drone`. La versione di partenza si trova in `dist/`. Gli altri temi vengono generati in `dist-themes/<tema>/`. Ogni build comprende 36 pagine per lingua, inclusa la conferma della richiesta. `sitemap.xml` elenca 100 URL canonici su `www.lollihotel.it`, con i riferimenti alle traduzioni e `x-default` in italiano. Le tre pagine per gli ospiti, le sette offerte storiche e la conferma della richiesta sono disponibili con `noindex` e sono escluse dalla sitemap.
+I temi disponibili sono `base`, `riviera`, `liberty`, `brezza` e `drone`. La versione di partenza si trova in `dist/`. Gli altri temi vengono generati in `dist-themes/<tema>/`. Ogni build comprende 37 pagine per lingua, inclusa la conferma della richiesta. `sitemap.xml` elenca 104 URL canonici su `www.lollihotel.it`, con i riferimenti alle traduzioni e `x-default` in italiano. Le tre pagine per gli ospiti, le sette offerte storiche e la conferma della richiesta sono disponibili con `noindex` e sono escluse dalla sitemap.
 
 Pubblicare i file del tema scelto nella document root del dominio ufficiale. Su Apache 2.4, la build include un file nascosto `.htaccess` con i redirect 301 dai percorsi WordPress e le 404 localizzate. Le regole preservano la lingua richiesta e i parametri di campagna. Verificare che siano attivi `mod_rewrite` e `AllowOverride FileInfo Indexes` e collaudare la configurazione sul piano Host.it prima del passaggio. Configurare anche CSP e cache secondo le impostazioni del nuovo hosting.
 

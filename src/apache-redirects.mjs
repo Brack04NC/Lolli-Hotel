@@ -1,4 +1,5 @@
 import { legacyAliases, legacyTarget, paths } from './routes.mjs';
+import { securityHeaders } from './headers.mjs';
 
 const languages = Object.keys(paths);
 const redirectOrigin = 'https://www.lollihotel.it';
@@ -23,9 +24,19 @@ function destinations(path, fallback, query = '') {
   return `RewriteRule ${routePattern(path)} - [${flags.join(',')}]`;
 }
 
+function quoted(value) {
+  return '"' + value.replaceAll('\\', '\\\\').replaceAll('"', '\\"') + '"';
+}
+
 export function apacheRedirects() {
   return [
     '# Lolli Palace Hotel | WordPress legacy redirects for Apache 2.4.',
+    '<IfModule mod_headers.c>',
+    ...Object.entries(securityHeaders).flatMap(([name, value]) => [
+      `  Header onsuccess unset ${name}`,
+      `  Header always set ${name} ${quoted(value)}`,
+    ]),
+    '</IfModule>',
     'DirectoryIndex index.html',
     'ErrorDocument 404 /404.html',
     ...languages.filter(language => language !== 'it').flatMap(language => [
