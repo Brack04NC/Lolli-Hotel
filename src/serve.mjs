@@ -7,7 +7,8 @@ import { constants, createBrotliCompress, createGzip } from 'node:zlib';
 import { build, output, reviewOutput } from './build.mjs';
 import { securityHeaders } from './headers.mjs';
 import { handleEnquiryNode } from './enquiry-server.mjs';
-import { languageForRequest, legacyTarget, routeFor } from './routes.mjs';
+import { droneDesktopPath, droneProposal, proposalPath, proposals } from './proposals.mjs';
+import { languageForRequest, legacyTarget, paths, routeFor } from './routes.mjs';
 
 const port = Number(process.env.PORT ?? 3000);
 const review = process.argv.includes('--review');
@@ -30,7 +31,12 @@ const mime = {
   '.txt': 'text/plain; charset=utf-8',
 };
 const fingerprinted = /-[0-9a-f]{12}\.[a-z0-9]+$/;
-const page404 = /^\/(?:[a-z]{2}\/)?404\.html$/;
+const page404 = /\/404\.html$/;
+const reviewHomes = [
+  ...[...proposals, droneProposal].map(theme => proposalPath(theme, '')),
+  droneDesktopPath,
+].flatMap(prefix => Object.keys(paths).map(language => prefix + routeFor(language, 'home')))
+  .sort((a, b) => b.length - a.length);
 
 function isMissing(error) {
   return error.code === 'ENOENT' || error.code === 'ENOTDIR';
@@ -129,7 +135,13 @@ function sendFile(request, response, file, details, status) {
 
 async function notFound(request, response, url) {
   const language = languageForRequest(url);
-  const candidates = new Set([routeFor(language, 'home') + '404.html', '/404.html']);
+  const reviewHome = review && reviewHomes.find(home =>
+    url.pathname.startsWith(home) || url.pathname === home.slice(0, -1));
+  const candidates = new Set([
+    ...(reviewHome ? [reviewHome + '404.html'] : []),
+    routeFor(language, 'home') + '404.html',
+    '/404.html',
+  ]);
   for (const candidate of candidates) {
     const file = resolve(root, '.' + candidate);
     try {

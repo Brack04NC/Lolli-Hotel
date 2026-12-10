@@ -488,10 +488,10 @@ function privacyPage(language, context) {
   </div>`;
 }
 
-function notFoundPage(language) {
+function notFoundPage(language, m, routes) {
   const l = pageText[language];
   return `${intro(l.notFound, l.notFoundText)}
-  <div class="wrap not-found-actions">${link(routeFor(language, 'home'), l.home, 'button')}</div>`;
+  <div class="wrap not-found-actions">${link(routes.home, l.home, 'button')}</div>`;
 }
 
 function pageLabel(language, page) {
@@ -939,9 +939,11 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
   const documents = new Map();
   const indexedPages = new Map();
   for (const language of languages) {
+    const home = routeFor(language, 'home');
     if (reviewThemes.includes(droneProposal)) {
-      documents.set(droneDesktopPath + routeFor(language, 'home'), render(language, 'home', m,
-        { review, reviewThemes, proposal: droneProposal, desktopArchive: true }));
+      const archive = { review, reviewThemes, proposal: droneProposal, desktopArchive: true };
+      documents.set(droneDesktopPath + home, render(language, 'home', m, archive));
+      documents.set(droneDesktopPath + home + '404.html', render(language, 'notFound', m, archive));
     }
     for (const [page, route] of Object.entries(paths[language])) {
       if (review) {
@@ -953,8 +955,14 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
         if (isIndexable(page)) indexedPages.set(route, languageAlternates(page));
       }
     }
-    documents.set(routeFor(language, 'home') + '404.html', render(language, 'notFound', m,
-      review ? { review, reviewThemes, proposal: baselineProposal } : { proposal: theme }));
+    if (review) {
+      // Pages uses the nearest 404.html in the path hierarchy.
+      for (const proposal of reviewThemes) {
+        documents.set(proposalPath(proposal, home) + '404.html', render(language, 'notFound', m, { review, reviewThemes, proposal }));
+      }
+    } else {
+      documents.set(home + '404.html', render(language, 'notFound', m, { proposal: theme }));
+    }
   }
   if (review) documents.set('/proposte/', renderReview(m, reviewThemes));
   await validateSite(documents, new Set([...Object.values(assets.urls), '/api/enquiry']), review ? 'http://localhost' : hotel.site, { indexedPages, review });
