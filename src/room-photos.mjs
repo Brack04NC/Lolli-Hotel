@@ -13,6 +13,10 @@ function roomCover(name, alt, width = 1536, height = 1024) {
   };
 }
 
+export function roomSocialPath(cover) {
+  return '/social-' + cover.file.replace(/\.webp$/, '.jpg');
+}
+
 export const heroPhotos = {
   file: 'hero-1280.webp',
   width: 1280,

@@ -16,10 +16,11 @@ import { renderDroneReviews } from './drone-reviews.mjs';
 import { details, hotel } from './hotel.mjs';
 import { libertyMenuCopy } from './liberty-menu-copy.mjs';
 import { libertyWines } from './liberty-wines.mjs';
+import { localizedSeo } from './localized-seo.mjs';
 import { cookiesFor, privacyFor, privacyTexts } from './privacy.mjs';
 import { baselineProposal, droneDesktopPath, droneProposal, proposalPath, proposals } from './proposals.mjs';
 import { droneDesktopLink, renderReview, renderReviewBar, reviewNavigationLabel } from './review.mjs';
-import { heroPhotos, roomPhotos } from './room-photos.mjs';
+import { heroPhotos, roomPhotos, roomSocialPath } from './room-photos.mjs';
 import { paths, routeFor } from './routes.mjs';
 import { renderSocialLinks } from './social-links.mjs';
 
@@ -511,6 +512,10 @@ function detailParent(page) {
 }
 
 function breadcrumbSchema(language, page) {
+  const labels = {
+    home: { it: 'Home', en: 'Home', fr: 'Accueil', ru: 'Главная' }[language],
+    overview: locales[language].nav.hotel,
+  };
   const trail = [page];
   for (let parent = detailParent(page); parent !== 'home'; parent = detailRelations[parent]?.parent ?? 'home') {
     trail.unshift(parent);
@@ -520,7 +525,8 @@ function breadcrumbSchema(language, page) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: trail.map((key, index) => ({
-      '@type': 'ListItem', position: index + 1, name: pageLabel(language, key), item: hotel.site + routeFor(language, key),
+      '@type': 'ListItem', position: index + 1, name: labels[key] ?? pageLabel(language, key),
+      item: hotel.site + routeFor(language, key),
     })),
   };
 }
@@ -657,6 +663,8 @@ function detailPage(language, m, routes, page, localizedPath, detail, delivery) 
 }
 
 function metadata(language, page, detail) {
+  const localized = localizedSeo[language]?.[page];
+  if (localized) return localized;
   if (detail) return { title: page === 'overview' ? detail.title : `${detail.title} | ${hotel.name}`, description: detail.description };
   const experience = experienceCopy[language].pages[page];
   if (experience) return {
@@ -704,14 +712,14 @@ const amenityNames = {
   },
 };
 
-function hotelSchema(m, language) {
+function hotelSchema(m, language, description) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Hotel',
     '@id': hotel.site + '/#hotel',
     name: hotel.name,
     url: hotel.site + routeFor(language, 'home'),
-    description: locales[language].meta.description,
+    description,
     image: ['hotel.webp', 'dining.webp', ...roomPhotos.map(([cover]) => cover.file)]
       .map(file => hotel.site + m.url('/images/' + file)),
     address: {
@@ -784,11 +792,14 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
     current: candidate.key === proposal?.key,
   }));
   const socialOrigin = review ? 'https://lolli-hotel.pages.dev' : hotel.site;
-  const dining = Object.hasOwn(diningPhotos, page);
-  const social = socialOrigin + m.url(dining ? `/social-${page}.jpg` : '/social.jpg');
-  const socialAlt = escape(dining ? experiencePhotos[page][0].alt[language] : heroPhotos.alt[language]);
+  const diningPage = page === 'menu' ? 'restaurant' : Object.hasOwn(diningPhotos, page) ? page : null;
+  const [roomCover] = roomPhotos[page === 'rooms' ? 0 : roomIndex] ?? [];
+  const socialPath = diningPage ? `/social-${diningPage}.jpg` : roomCover ? roomSocialPath(roomCover) : '/social.jpg';
+  const social = socialOrigin + m.url(socialPath);
+  const socialPhoto = diningPage ? experiencePhotos[diningPage][0] : roomCover ?? heroPhotos;
+  const socialAlt = escape(socialPhoto.alt[language]);
   const font = language === 'ru' ? '/fonts/cormorant-normal-cyrillic.woff2' : '/fonts/cormorant-normal.woff2';
-  const schema = canonical && (page === 'home' ? hotelSchema(m, language) : (isDetail || dining) && breadcrumbSchema(language, page));
+  const schema = canonical && (page === 'home' ? hotelSchema(m, language, meta.description) : breadcrumbSchema(language, page));
 
   return `<!doctype html>
 <html lang="${language}"${proposal ? ` data-theme="${proposal.key}"` : ''}>
@@ -892,13 +903,17 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
 }
 
 function sitemap(indexedPages, m) {
-  const diningImages = new Map(languages.flatMap(language => Object.keys(diningPhotos).map(page => [
-    routeFor(language, page), experiencePhotos[page],
-  ])));
+  const galleries = [
+    ...Object.keys(diningPhotos).map(page => [page, experiencePhotos[page]]),
+    ['rooms', roomPhotos.map(([cover]) => cover)],
+    ...roomPages.map((page, index) => [page, roomPhotos[index]]),
+  ];
+  const imagesByRoute = new Map(languages.flatMap(language =>
+    galleries.map(([page, photos]) => [routeFor(language, page), photos])));
   const entries = [...indexedPages].map(([route, alternates]) => {
     const alternate = alternates
       .map(([code, url]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${escape(url)}"/>`).join('\n');
-    const images = (diningImages.get(route) ?? []).map(photo =>
+    const images = (imagesByRoute.get(route) ?? []).map(photo =>
       `\n    <image:image><image:loc>${escape(hotel.site + m.url('/images/' + photo.file))}</image:loc></image:image>`).join('');
     return `  <url>
     <loc>${escape(hotel.site + route)}</loc>

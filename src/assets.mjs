@@ -7,6 +7,7 @@ import sharp from 'sharp';
 import { diningPhotos, experiencePhotos } from './experience-photos.mjs';
 import { guidePhotos } from './guide-photos.mjs';
 import { droneProposal } from './proposals.mjs';
+import { roomPhotos, roomSocialPath } from './room-photos.mjs';
 
 const imageExtensions = new Set(['.webp', '.jpg', '.jpeg', '.png', '.avif', '.gif']);
 const fingerprintedExtensions = new Set([
@@ -118,6 +119,7 @@ export async function prepareAssets(publicDir, outDir, { review = false, theme }
   const socialCovers = [
     ['/social.jpg', 'hero-1536.webp'],
     ...diningPages.map(page => [`/social-${page}.jpg`, experiencePhotos[page][0].file]),
+    ...roomPhotos.map(([cover]) => [roomSocialPath(cover), cover.file]),
   ];
   await Promise.all(socialCovers.map(async ([path, file]) => {
     const bytes = await sharp(join(source, 'images', file))
