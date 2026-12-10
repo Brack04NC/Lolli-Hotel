@@ -272,7 +272,7 @@ function homePage(language, m, routes, theme, { desktopArchive = false } = {}) {
         </li>`).join('')}
       </ul>
     </div>
-  </section>${immersiveDrone ? '\n  ' + renderDroneReviews(language, reviews, l.reviews) : ''}
+  </section>${immersiveDrone ? '\n  ' + renderDroneReviews(language) : ''}
   ${theme?.key === 'brezza' ? previewAvailability(language) : ''}
   <section id="dining" class="section dining-section" aria-labelledby="dining-title">
     <div class="wrap split">

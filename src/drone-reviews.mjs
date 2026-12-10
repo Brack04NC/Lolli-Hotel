@@ -1,37 +1,45 @@
-import { currentGuestReviews } from './drone-review-data.mjs';
+import { currentGuestReviews, guestReviewSources } from './drone-review-data.mjs';
 
 const copy = {
   it: {
-    heading: 'Le recensioni su Tripadvisor',
-    all: 'Tutte le recensioni su Tripadvisor',
-    selection: 'Questi estratti sono stati scelti tra le recensioni favorevoli pubblicate su Tripadvisor. La selezione si basa sui testi pubblici, senza confronto con le prenotazioni dell’hotel.',
+    heading: 'Le recensioni degli ospiti',
+    all: 'Tutte le recensioni su {source}',
+    sources: 'Siti delle recensioni',
+    selection: 'Una selezione di estratti e sintesi da recensioni favorevoli. L’hotel non ha confrontato gli autori con i propri dati di prenotazione.',
+    summary: 'Sintesi della recensione',
     language: 'Lingua originale', translation: 'Traduzione automatica', original: 'Mostra l’estratto originale',
     hideOriginal: 'Nascondi l’estratto originale',
     previous: 'Recensione precedente', next: 'Recensione successiva',
     pause: 'Pausa', play: 'Riprendi', position: 'Recensione {current} di {total}',
   },
   en: {
-    heading: 'Reviews on Tripadvisor',
-    all: 'All reviews on Tripadvisor',
-    selection: 'These excerpts were selected from positive reviews on Tripadvisor. The selection is based on the published reviews, without matching authors to hotel booking records.',
+    heading: 'Guest reviews',
+    all: 'All reviews on {source}',
+    sources: 'Review sites',
+    selection: 'Selected excerpts and summaries of positive reviews. The hotel has not matched reviewers to its booking records.',
+    summary: 'Review summary',
     language: 'Original language', translation: 'Machine translation', original: 'Show the original excerpt',
     hideOriginal: 'Hide the original excerpt',
     previous: 'Previous review', next: 'Next review',
     pause: 'Pause', play: 'Resume', position: 'Review {current} of {total}',
   },
   fr: {
-    heading: 'Les avis sur Tripadvisor',
-    all: 'Tous les avis sur Tripadvisor',
-    selection: 'Ces extraits proviennent d’une sélection d’avis favorables publiés sur Tripadvisor, sans rapprochement avec les réservations de l’hôtel.',
+    heading: 'Les avis des clients',
+    all: 'Tous les avis sur {source}',
+    sources: 'Sites d’avis',
+    selection: 'Une sélection d’extraits et de résumés d’avis favorables. L’hôtel n’a pas rapproché les auteurs de ses données de réservation.',
+    summary: 'Résumé de l’avis',
     language: 'Langue d’origine', translation: 'Traduction automatique', original: 'Afficher l’extrait original',
     hideOriginal: 'Masquer l’extrait original',
     previous: 'Avis précédent', next: 'Avis suivant',
     pause: 'Pause', play: 'Reprendre', position: 'Avis {current} sur {total}',
   },
   ru: {
-    heading: 'Отзывы на Tripadvisor',
-    all: 'Все отзывы на Tripadvisor',
-    selection: 'Мы выбрали отрывки из положительных отзывов на Tripadvisor по опубликованным текстам, без сверки с данными о бронированиях отеля.',
+    heading: 'Отзывы гостей',
+    all: 'Все отзывы на {source}',
+    sources: 'Сайты с отзывами',
+    selection: 'Подборка цитат и кратких пересказов положительных отзывов. Отель не сверял данные авторов с записями о бронировании.',
+    summary: 'Краткий пересказ отзыва',
     language: 'Язык оригинала', translation: 'Автоматический перевод', original: 'Показать отрывок в оригинале',
     hideOriginal: 'Скрыть отрывок в оригинале',
     previous: 'Предыдущий отзыв', next: 'Следующий отзыв',
@@ -46,10 +54,10 @@ function escape(value) {
 }
 
 function renderCard(review, language, labels, languageNames, dates) {
-  const { author, original, originalLanguage, translations, source, url, date } = review;
-  const translated = language !== originalLanguage;
-  const quote = translated ? translations[language] : original;
-  if (!quote) throw new Error(`Missing ${language} review translation for ${url}`);
+  const { author, original, originalLanguage, translations, summaries, source, url, date } = review;
+  const translated = !summaries && language !== originalLanguage;
+  const text = summaries ? summaries[language] : translated ? translations[language] : original;
+  if (!text) throw new Error(`Missing ${language} review text for ${url}`);
   const dateMarkup = date ? ` · <time datetime="${date}">${dates.format(new Date(date))}</time>` : '';
   return `<li class="drone-review-card">
     <div class="drone-review-meta">
@@ -59,8 +67,9 @@ function renderCard(review, language, labels, languageNames, dates) {
       </div>
       <p class="drone-review-language">${labels.language}<strong>${escape(languageNames.of(originalLanguage))}</strong></p>
     </div>
-    ${translated ? `<p class="drone-review-translation">${labels.translation}</p>` : ''}
-    <blockquote cite="${escape(url)}"><p><q>${escape(quote)}</q></p></blockquote>
+    ${summaries ? `<p class="drone-review-translation">${labels.summary}</p>
+    <p class="drone-review-summary">${escape(text)}</p>` : `${translated ? `<p class="drone-review-translation">${labels.translation}</p>` : ''}
+    <blockquote cite="${escape(url)}"><p><q>${escape(text)}</q></p></blockquote>`}
     ${translated ? `<details class="drone-review-original">
       <summary><span>${labels.original}</span><span>${labels.hideOriginal}</span></summary>
       <p lang="${originalLanguage}"><q>${escape(original)}</q></p>
@@ -68,13 +77,15 @@ function renderCard(review, language, labels, languageNames, dates) {
   </li>`;
 }
 
-export function renderDroneReviews(language, googleReviews, googleLabel) {
+export function renderDroneReviews(language) {
   const labels = copy[language];
   const guestReviews = currentGuestReviews();
-  const sourceUrl = 'https://www.tripadvisor.it/Hotel_Review-g194900-d250480-Reviews-Lolli_Palace_Hotel-Sanremo_Italian_Riviera_Liguria.html';
-  const sourceLink = `<a class="text-link" href="${escape(sourceUrl)}">${labels.all}</a>`;
+  const sourceLinks = `<ul class="drone-review-sources" aria-label="${labels.sources}">
+    ${Object.entries(guestReviewSources).map(([source, href]) =>
+      `<li><a href="${escape(href)}" aria-label="${escape(labels.all.replace('{source}', source))}">${escape(source)}</a></li>`).join('')}
+  </ul>`;
   if (!guestReviews.length) {
-    return `<section class="section"><div class="wrap"><h2>${labels.heading}</h2>${sourceLink}</div></section>`;
+    return `<section class="section"><div class="wrap"><h2>${labels.heading}</h2>${sourceLinks}</div></section>`;
   }
   const languageNames = new Intl.DisplayNames(language, { type: 'language' });
   const dates = new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -83,7 +94,7 @@ export function renderDroneReviews(language, googleReviews, googleLabel) {
       <div class="drone-review-intro">
         <h2 id="drone-reviews-title">${labels.heading}</h2>
         <p>${labels.selection}</p>
-        ${sourceLink}
+        ${sourceLinks}
       </div>
       <ul class="drone-review-track" id="drone-review-track" data-drone-review-track tabindex="0" role="list" aria-labelledby="drone-reviews-title">
         ${guestReviews.map(review => renderCard(review, language, labels, languageNames, dates)).join('\n      ')}
@@ -95,7 +106,6 @@ export function renderDroneReviews(language, googleReviews, googleLabel) {
         <button type="button" data-drone-review-pause data-label-play="${labels.play}" data-label-pause="${labels.pause}" aria-controls="drone-review-track">${labels.pause}</button>
         <span class="visually-hidden" role="status" data-drone-review-status="${labels.position}"></span>
       </div>
-      <a class="text-link drone-review-all" href="${escape(googleReviews)}">${escape(googleLabel)}</a>
     </div>
   </section>`;
 }

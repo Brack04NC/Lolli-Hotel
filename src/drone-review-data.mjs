@@ -1,3 +1,9 @@
+export const guestReviewSources = {
+  Tripadvisor: 'https://www.tripadvisor.it/Hotel_Review-g194900-d250480-Reviews-Lolli_Palace_Hotel-Sanremo_Italian_Riviera_Liguria.html',
+  Google: 'https://www.google.com/travel/hotels/entity/ChcIgrOugviU-8wiGgsvZy8xdG1taGtmcRAB/reviews',
+  'Trip.com': 'https://www.trip.com/hotels/san-remo-hotel-detail-3724269/lolli-palace-hotel/#outerReviewList',
+};
+
 function tripadvisor(domain, reviewId) {
   return {
     source: 'Tripadvisor',
@@ -5,7 +11,7 @@ function tripadvisor(domain, reviewId) {
   };
 }
 
-// Original excerpts and machine translations kept together so each quote can be traced to its source.
+// Each excerpt or editorial summary records its public source and original language.
 export const guestReviews = [
   {
     ...tripadvisor('it', 1077544873),
@@ -17,6 +23,19 @@ export const guestReviews = [
       en: 'Great view from the rooftop, with comfortable seating to relax in.',
       fr: 'Superbe vue depuis le toit-terrasse, avec des sièges pour se détendre.',
       ru: 'Прекрасный вид с крыши, где можно отдохнуть в удобных креслах.',
+    },
+  },
+  {
+    source: 'Google',
+    url: guestReviewSources.Google,
+    author: 'Valter Ravesio',
+    date: '2025-08-14',
+    originalLanguage: 'it',
+    summaries: {
+      it: 'Ha apprezzato la tranquillità e la pulizia dell’hotel, la vicinanza al mare e al centro e la premura del personale.',
+      en: 'Praised the quiet, clean hotel, its proximity to the sea and town centre, and the attentive staff.',
+      fr: 'A apprécié le calme, la propreté, la proximité de la mer et du centre ainsi que l’attention du personnel.',
+      ru: 'Отметил тишину, чистоту, близость к морю и центру, а также внимательность персонала.',
     },
   },
   {
@@ -41,6 +60,19 @@ export const guestReviews = [
       it: 'La posizione è perfetta e il personale molto cordiale.',
       en: 'The location is perfect and the staff are very pleasant.',
       ru: 'Расположение идеальное, персонал очень приветливый.',
+    },
+  },
+  {
+    source: 'Google',
+    url: guestReviewSources.Google,
+    author: 'C Otero',
+    date: '2025-07-02',
+    originalLanguage: 'en',
+    summaries: {
+      it: 'Ha apprezzato la vista dalla camera e dalla terrazza panoramica, oltre alla comodità del letto.',
+      en: 'Highlighted the views from the room and the rooftop terrace, as well as the comfortable bed.',
+      fr: 'A apprécié la vue depuis la chambre et le toit-terrasse ainsi que le confort du lit.',
+      ru: 'Отметил вид из номера и с террасы на крыше, а также удобную кровать.',
     },
   },
   {
@@ -78,6 +110,19 @@ export const guestReviews = [
       en: 'You can also have breakfast on a beautiful balcony overlooking the sea.',
       fr: 'On peut aussi prendre le petit-déjeuner sur un très beau balcon avec vue sur la mer.',
       ru: 'Позавтракать можно и на прекрасном балконе с видом на море.',
+    },
+  },
+  {
+    source: 'Google',
+    url: guestReviewSources.Google,
+    author: 'JV TV',
+    date: '2023-08-05',
+    originalLanguage: 'en',
+    summaries: {
+      it: 'Ha apprezzato la pulizia e le dotazioni della camera, in particolare il balcone.',
+      en: 'Praised the cleanliness and amenities of the room, especially its balcony.',
+      fr: 'A apprécié la propreté et l’équipement de la chambre, en particulier le balcon.',
+      ru: 'Отметил чистоту и оснащение номера, особенно наличие балкона.',
     },
   },
   {
@@ -127,6 +172,19 @@ export const guestReviews = [
       en: 'The reception staff gave us an excellent welcome and were very helpful when we arrived.',
       fr: 'Excellent accueil et très bonne assistance du personnel de la réception à notre arrivée.',
       ru: 'По прибытии сотрудники стойки регистрации прекрасно нас встретили и помогли.',
+    },
+  },
+  {
+    source: 'Google',
+    url: guestReviewSources.Google,
+    author: 'Isabella Ferro',
+    date: '2023-03-14',
+    originalLanguage: 'it',
+    summaries: {
+      it: 'Ha segnalato la cortesia del personale, la pulizia delle camere e la posizione dell’hotel.',
+      en: 'Highlighted the friendly staff, clean rooms and hotel location.',
+      fr: 'A souligné l’amabilité du personnel, la propreté des chambres et l’emplacement de l’hôtel.',
+      ru: 'Отметила приветливый персонал, чистые номера и расположение отеля.',
     },
   },
   {
