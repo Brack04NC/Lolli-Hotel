@@ -302,7 +302,7 @@ const processing = {
   },
 };
 
-export function privacyFor(language, { review = false, delivery = {}, reviews = review } = {}) {
+export function privacyFor(language, { review = false, delivery = {} } = {}) {
   const notice = privacyTexts[language];
   const copy = processing[language];
   const { useResend = false, test = true, recipient } = delivery;
@@ -339,7 +339,7 @@ export function privacyFor(language, { review = false, delivery = {}, reviews = 
         ],
         ...(review ? { links: [{ label: copy.cloudflareLink, href: providerUrls.cloudflare }] } : {}),
       },
-      ...(reviews ? [{ heading: copy.reviews, paragraphs: [copy.reviewSource, copy.reviewPurpose] }] : []),
+      { heading: copy.reviews, paragraphs: [copy.reviewSource, copy.reviewPurpose] },
       rights,
     ],
   };

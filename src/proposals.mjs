@@ -103,3 +103,8 @@ export const droneDesktopPath = '/proposte/drone/desktop';
 export function proposalPath(theme, route) {
   return theme.key === baselineProposal.key ? route : `/proposte/${theme.key}${route}`;
 }
+
+export function archivePath(theme, route) {
+  const prefix = theme.key === droneProposal.key ? droneDesktopPath : `/proposte/archivio/${theme.key}`;
+  return prefix + route;
+}

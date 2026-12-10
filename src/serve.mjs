@@ -7,7 +7,7 @@ import { constants, createBrotliCompress, createGzip } from 'node:zlib';
 import { build, output, reviewOutput } from './build.mjs';
 import { securityHeaders } from './headers.mjs';
 import { handleEnquiryNode } from './enquiry-server.mjs';
-import { droneDesktopPath, droneProposal, proposalPath, proposals } from './proposals.mjs';
+import { archivePath, baselineProposal, droneProposal, proposalPath, proposals } from './proposals.mjs';
 import { languageForRequest, legacyTarget, paths, routeFor } from './routes.mjs';
 
 const port = Number(process.env.PORT ?? 3000);
@@ -34,7 +34,7 @@ const fingerprinted = /-[0-9a-f]{12}\.[a-z0-9]+$/;
 const page404 = /\/404\.html$/;
 const reviewHomes = [
   ...[...proposals, droneProposal].map(theme => proposalPath(theme, '')),
-  droneDesktopPath,
+  ...[baselineProposal, ...proposals, droneProposal].map(theme => archivePath(theme, '')),
 ].flatMap(prefix => Object.keys(paths).map(language => prefix + routeFor(language, 'home')))
   .sort((a, b) => b.length - a.length);
 

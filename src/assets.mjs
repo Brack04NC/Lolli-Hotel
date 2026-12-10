@@ -66,15 +66,18 @@ export async function prepareAssets(publicDir, outDir, { review = false, theme }
   const output = outDir instanceof URL ? fileURLToPath(outDir) : outDir;
   const urls = {};
   const photos = {};
-  const themedFiles = new Set(theme ? [
+  const themedFiles = new Set([
     '/themes/availability.css',
-    theme.film?.stylesheet ?? `/themes/${theme.key}.css`,
-    theme.film?.file,
-    theme.film?.script,
-    theme.reviewsScript,
-    theme.hero.file,
-    ...(theme.hero.sources ?? []).map(({ file }) => file),
-  ] : []);
+    droneProposal.reviewsScript,
+    ...(theme?.key === droneProposal.key ? [] : ['/themes/home-layout.css']),
+    ...(theme ? [
+      theme.film?.stylesheet ?? `/themes/${theme.key}.css`,
+      theme.film?.file,
+      theme.film?.script,
+      theme.hero.file,
+      ...(theme.hero.sources ?? []).map(({ file }) => file),
+    ] : []),
+  ]);
   const files = (await publicFiles(source))
     .filter(path => review || !path.startsWith('/themes/') || themedFiles.has(path))
     .sort();

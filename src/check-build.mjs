@@ -1,5 +1,5 @@
 import { parse } from 'parse5';
-import { baselineProposal, droneProposal, proposalPath, proposals } from './proposals.mjs';
+import { archivePath, baselineProposal, droneProposal, proposalPath, proposals } from './proposals.mjs';
 import { paths } from './routes.mjs';
 
 const linkAttributes = new Set(['href', 'src', 'action', 'poster', 'data-film-source']);
@@ -50,7 +50,8 @@ export async function validateSite(documents, assets, origin, { indexedPages, re
     if (tags.filter(tag => tag.tagName === 'h1').length !== 1) failures.push(`${path} must have one h1`);
     const footer = nodes.find(node => node.tagName === 'footer');
     const footerLinks = footer ? elements(footer).filter(node => node.tagName === 'a').map(node => attributes(node).href) : [];
-    const theme = review && [...proposals, droneProposal].find(proposal => path.startsWith(proposalPath(proposal, '/')));
+    const theme = review && [...proposals, droneProposal].find(proposal =>
+      path.startsWith(proposalPath(proposal, '/')) || path.startsWith(archivePath(proposal, '/')));
     if (paths[lang]) {
       for (const page of ['legal', 'privacy', 'cookies']) {
         const target = proposalPath(theme || baselineProposal, paths[lang][page]);

@@ -14,9 +14,17 @@ npm run build
 
 `npm run review` avvia il sito di confronto al percorso `/proposte/`. Lo slider permette di passare tra **Riviera Blu**, **Palazzo Liberty**, **Brezza**, **Arrivo dal mare** e la **Versione di partenza**, disponibile alla radice. Il selettore conserva pagina e lingua quando si passa da una proposta all’altra.
 
-Il form Ericsoft compare dopo la fascia dei contatti in **Riviera Blu**, dopo la storia dell’hotel in **Palazzo Liberty**, dopo le camere in **Brezza** e dopo i riquadri di visita in **Arrivo dal mare**. Il pulsante di disponibilità in testata porta direttamente al form. La versione di partenza conserva il form in apertura.
+Le cinque homepage mostrano la fascia con il mare, le indicazioni e la reception prima del form Ericsoft. Seguono i servizi con icone, le camere e il carosello delle recensioni. Il pulsante di disponibilità in testata porta al form. Ogni proposta usa la propria copertina, palette e animazioni.
 
-Nel confronto, `/proposte/drone/desktop/` conserva la home desktop precedente di **Arrivo dal mare**, con il form in fondo. Il selettore lingua apre le altre tre home d’archivio. I collegamenti interni proseguono sulle pagine del tema Arrivo dal mare.
+| Proposta | Homepage nel confronto | Homepage precedente |
+| --- | --- | --- |
+| Versione di partenza | `/` | `/proposte/archivio/base/` |
+| Riviera Blu | `/proposte/riviera/` | `/proposte/archivio/riviera/` |
+| Palazzo Liberty | `/proposte/liberty/` | `/proposte/archivio/liberty/` |
+| Brezza | `/proposte/brezza/` | `/proposte/archivio/brezza/` |
+| Arrivo dal mare | `/proposte/drone/` | `/proposte/drone/desktop/` |
+
+I percorsi indicati aprono l’italiano. Aggiungi `en/`, `fr/` o `ru/` per aprire un’altra lingua. I quattro nuovi archivi sono raggiungibili tramite link diretto. Il selettore lingua apre le altre home dello stesso archivio. I link alle pagine interne aprono le pagine del tema corrispondente. La home Arrivo dal mare e il suo archivio desktop mantengono gli indirizzi esistenti.
 
 `npm run build:review` genera `dist-review/` con le proposte e la pagina di confronto. L’anteprima è marcata `noindex` e rimane separata da `dist/`, che usa il tema di partenza.
 
