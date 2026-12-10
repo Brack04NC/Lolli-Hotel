@@ -116,3 +116,32 @@ function attachHeroFilm(media) {
 
 const heroFilm = document.querySelector('[data-hero-film]');
 if (heroFilm) attachHeroFilm(heroFilm);
+
+function arrangeDroneHome(home) {
+  const mobile = matchMedia('(max-width: 700px), (orientation: landscape) and (max-height: 520px) and (max-width: 1024px)');
+  const visit = home.querySelector('main > .visit');
+  const sea = visit.querySelector('.drone-visit-sea');
+  const directions = visit.querySelector('.drone-visit-directions');
+  const booking = home.querySelector('main > #availability');
+  const location = home.querySelector('main > #location');
+
+  const arrange = () => {
+    const focused = document.activeElement;
+    if (mobile.matches) {
+      directions.before(sea);
+      visit.after(booking);
+    } else {
+      sea.before(directions);
+      location.after(booking);
+    }
+    if (focused && focused !== document.body && document.activeElement !== focused) {
+      focused.focus({ preventScroll: true });
+    }
+  };
+
+  if (mobile.matches) arrange();
+  mobile.addEventListener('change', arrange);
+}
+
+const droneHome = document.querySelector('.drone-home');
+if (droneHome) arrangeDroneHome(droneHome);

@@ -58,6 +58,7 @@ export const proposals = [
 export const droneProposal = {
   key: 'drone',
   name: 'Arrivo dal mare',
+  reviewsScript: '/themes/drone/reviews.js',
   description: 'Una ripresa dal drone apre il sito e accompagna lo sguardo dal mare fino all’hotel. Il visitatore può mettere in pausa il video in ogni momento.',
   palette: ['#143B34', '#1D5B50', '#F8F6EC'],
   headline: {

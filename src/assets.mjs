@@ -66,6 +66,7 @@ export async function prepareAssets(publicDir, outDir, { review = false, theme }
     theme.film?.stylesheet ?? `/themes/${theme.key}.css`,
     theme.film?.file,
     theme.film?.script,
+    theme.reviewsScript,
     theme.hero.file,
     ...(theme.hero.sources ?? []).map(({ file }) => file),
   ] : []);

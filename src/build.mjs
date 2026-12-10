@@ -11,6 +11,8 @@ import { experienceCopy } from './experiences-content.mjs';
 import { experiencePhotos } from './experience-photos.mjs';
 import { renderEnquiry } from './enquiry.mjs';
 import { guidePhotos } from './guide-photos.mjs';
+import { renderDroneAmenities } from './drone-amenities.mjs';
+import { renderDroneReviews } from './drone-reviews.mjs';
 import { details, hotel } from './hotel.mjs';
 import { libertyMenuCopy } from './liberty-menu-copy.mjs';
 import { libertyWines } from './liberty-wines.mjs';
@@ -201,6 +203,7 @@ function homePage(language, m, routes, theme) {
   const hero = theme?.hero ?? heroPhotos;
   const [title1, title2] = theme?.headline?.[language] ?? [t.hero.title1, t.hero.title2];
   const roomFocus = theme?.key === 'brezza';
+  const isDrone = theme?.key === 'drone';
   const heroMedia = `<div class="hero-media${theme?.film ? ' drone-media' : ''}"${theme?.film ? ' data-hero-film' : ''}>
         ${m.image(hero, {
           alt: hero.alt[language], eager: true, className: 'hero-image',
@@ -224,9 +227,9 @@ function homePage(language, m, routes, theme) {
     </div>
   </section>
   <div class="visit"><div class="wrap visit-grid">
-    <a class="visit-item" href="${routes.location}">${icon('pin')}<span><strong>${escape(l.locationDetails)}</strong><small>${escape(hotel.address)}</small></span></a>
-    <a class="visit-item" href="${routes.location}">${icon('sea')}<span><strong>${escape(l.sea)}</strong><small>${escape(l.promenade)}</small></span></a>
-    <a class="visit-item" href="tel:${hotel.tel}">${icon('phone')}<span><strong>${escape(l.info)}</strong><small>${escape(hotel.phone)}</small></span></a>
+    <a class="visit-item${isDrone ? ' drone-visit-directions' : ''}" href="${routes.location}">${icon('pin')}<span><strong>${escape(l.locationDetails)}</strong><small>${escape(hotel.address)}</small></span></a>
+    <a class="visit-item${isDrone ? ' drone-visit-sea' : ''}" href="${routes.location}">${icon('sea')}<span><strong>${escape(l.sea)}</strong><small>${escape(l.promenade)}</small></span></a>
+    <a class="visit-item${isDrone ? ' drone-visit-reception' : ''}" href="tel:${hotel.tel}">${icon('phone')}<span><strong>${escape(l.info)}</strong><small>${escape(hotel.phone)}</small></span>${isDrone ? `<span class="drone-reception-arrow">${icon('arrow')}</span>` : ''}</a>
   </div></div>
   ${theme?.key === 'riviera' ? previewAvailability(language) : ''}
   <section id="hotel" class="section" aria-labelledby="hotel-title">
@@ -237,9 +240,9 @@ function homePage(language, m, routes, theme) {
         <p>${escape(t.hotel.description)}</p>
         <p>${escape(t.hotel.detail)}</p>
         <h3 class="fact-heading">${escape(l.services)}</h3>
-        ${list(d.services)}
+        ${list(d.services, isDrone ? 'fact-list drone-desktop-services' : 'fact-list')}${isDrone ? '\n        ' + renderDroneAmenities(language) : ''}
         ${link(routes.overview, t.hero.discover)}
-        ${link(reviews, l.reviews, 'text-link', 'external')}
+        ${link(reviews, l.reviews, isDrone ? 'text-link drone-desktop-reviews' : 'text-link', 'external')}
       </div>
       ${photo(m, 'hotel', l.photos.hotel, 'heritage-photo')}
     </div>
@@ -268,7 +271,7 @@ function homePage(language, m, routes, theme) {
         </li>`).join('')}
       </ul>
     </div>
-  </section>
+  </section>${isDrone ? '\n  ' + renderDroneReviews(language, reviews, l.reviews) : ''}
   ${theme?.key === 'brezza' ? previewAvailability(language) : ''}
   <section id="dining" class="section dining-section" aria-labelledby="dining-title">
     <div class="wrap split">
@@ -749,9 +752,10 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   <link rel="stylesheet" href="${m.url(theme.film?.stylesheet ?? `/themes/${theme.key}.css`)}">` : ''}
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>` : ''}
   <script src="${m.url('/site.js')}" defer></script>
-  ${hasBookingForm ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${page === 'home' && theme?.film ? `\n  <script src="${m.url(theme.film.script)}" defer></script>` : ''}
+  ${hasBookingForm ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${page === 'home' && theme?.film ? `\n  <script src="${m.url(theme.film.script)}" defer></script>
+  <script src="${m.url(theme.reviewsScript)}" defer></script>` : ''}
 </head>
-<body>
+<body${page === 'home' && theme?.key === 'drone' ? ' class="drone-home"' : ''}>
   <a class="skip" href="#main">${escape(t.ui.skip)}</a>
   ${review ? renderReviewBar(proposal, comparisons, language) : ''}
   <header class="site-header">
