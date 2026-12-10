@@ -1,4 +1,5 @@
-import { proposalPath } from './proposals.mjs';
+import { droneDesktopPath, droneProposal, proposalPath } from './proposals.mjs';
+import { routeFor } from './routes.mjs';
 
 const navigationLabels = {
   it: { name: 'Confronto delle proposte', change: 'Cambia proposta', back: 'Tutte le proposte', previous: 'Proposta precedente', next: 'Proposta successiva' },
@@ -9,6 +10,20 @@ const navigationLabels = {
 
 export function reviewNavigationLabel(language) {
   return (navigationLabels[language] ?? navigationLabels.it).change;
+}
+
+const droneDesktopLabels = {
+  it: { archive: 'Versione desktop precedente', current: 'Versione attuale di Arrivo dal mare' },
+  en: { archive: 'Previous desktop version', current: 'Current From the Sea version' },
+  fr: { archive: 'Version précédente pour ordinateur', current: 'Version actuelle de l’arrivée par la mer' },
+  ru: { archive: 'Предыдущая версия для компьютеров', current: 'Текущая версия «С моря»' },
+};
+
+export function droneDesktopLink(language, desktopArchive) {
+  const home = routeFor(language, 'home');
+  return desktopArchive
+    ? { href: proposalPath(droneProposal, home), label: droneDesktopLabels[language].current }
+    : { href: droneDesktopPath + home, label: droneDesktopLabels[language].archive };
 }
 
 function escape(value) {
@@ -30,6 +45,7 @@ export function renderReview(m, themes) {
         <p>${escape(theme.description)}</p>
         <ul class="review-palette" aria-label="Palette colori">${theme.palette.map(color => `<li><span aria-hidden="true"></span>${escape(color.toUpperCase())}</li>`).join('')}</ul>
         <a class="review-card-action" href="${escape(proposalPath(theme, '/'))}">Esplora ${escape(theme.name)} <span aria-hidden="true">→</span></a>
+        ${theme === droneProposal ? `<a href="${droneDesktopPath}/">${escape(droneDesktopLabels.it.archive)}</a>` : ''}
       </div>
     </article>`).join('\n    ');
 

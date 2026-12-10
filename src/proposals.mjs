@@ -98,6 +98,8 @@ export const baselineProposal = {
   hero: heroPhotos,
 };
 
+export const droneDesktopPath = '/proposte/drone/desktop';
+
 export function proposalPath(theme, route) {
   return theme.key === baselineProposal.key ? route : `/proposte/${theme.key}${route}`;
 }
