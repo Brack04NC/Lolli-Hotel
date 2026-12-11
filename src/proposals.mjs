@@ -1,6 +1,6 @@
 import { heroPhotos, roomPhotos } from './room-photos.mjs';
 
-const solarium = {
+export const solarium = {
   file: '/themes/riviera/solarium-1280.webp',
   sources: [768, 1280, 1536].map(width => ({ file: `/themes/riviera/solarium-${width}.webp` })),
   alt: {
@@ -99,6 +99,14 @@ export const baselineProposal = {
 };
 
 export const droneDesktopPath = '/proposte/drone/desktop';
+export const droneV1Path = '/proposte/drone/v1';
+
+export const dronePremium = {
+  navigationStyles: '/themes/drone/premium-navigation.css',
+  bookingScript: '/themes/drone/premium-booking.js',
+  chaptersStyles: '/themes/drone/chapters.css',
+  chaptersScript: '/themes/drone/chapters.js',
+};
 
 export function proposalPath(theme, route) {
   return theme.key === baselineProposal.key ? route : `/proposte/${theme.key}${route}`;

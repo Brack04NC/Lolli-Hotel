@@ -1,0 +1,207 @@
+:where(html[data-theme="drone"] body.drone-home) .premium-hero {
+  display: grid;
+  grid-template-areas: 'hero';
+  isolation: isolate;
+  color: #f8f6ef;
+  background: #f8f6ef;
+}
+
+:where(html[data-theme="drone"] body.drone-home) .premium-hero-media {
+  position: relative;
+  grid-area: hero;
+  height: clamp(26rem, 65svh, 44rem);
+  overflow: hidden;
+  background: #27403a;
+}
+
+:where(html[data-theme="drone"] body.drone-home) .premium-hero-media::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: '';
+  background:
+    radial-gradient(ellipse 42% 71% at 8% 100%, #081c17eb 0%, #081c17aa 40%, transparent 100%),
+    linear-gradient(to top, #081c176e, transparent 31%);
+  pointer-events: none;
+}
+
+:where(html[data-theme="drone"] body.drone-home) :is(.premium-hero-poster, .premium-hero-film) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+}
+
+:where(html[data-theme="drone"] body.drone-home) .premium-hero-film {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+  pointer-events: none;
+}
+
+:where(html[data-theme="drone"] body.drone-home) [data-frame-visible] .premium-hero-film {
+  opacity: 1;
+}
+
+:where(html[data-theme="drone"] body.drone-home) .premium-hero-copy {
+  z-index: 2;
+  grid-area: hero;
+  align-self: end;
+  padding-block: 0 clamp(2rem, 5svh, 3.6rem);
+  pointer-events: none;
+}
+
+:where(html[data-theme="drone"] body.drone-home) .premium-hero-copy h1 {
+  font-size: clamp(3.55rem, 5.2vw, 5.4rem);
+  line-height: .98;
+  letter-spacing: -.035em;
+  text-shadow: 0 2px 20px #081c17bf, 0 1px 5px #081c1780;
+  animation: premium-title-in 340ms ease-out both;
+}
+
+:where(html[data-theme="drone"] body.drone-home) .premium-hero-copy em {
+  display: block;
+  font-weight: inherit;
+}
+
+:where(html[data-theme="drone"] body.drone-home) .premium-hero-copy p {
+  max-width: 44ch;
+  margin-top: .9rem;
+  color: inherit;
+  line-height: 1.5;
+  text-shadow: 0 1px 5px #081c17;
+}
+
+:where(html[data-theme="drone"] body.drone-home) .premium-film-actions {
+  position: absolute;
+  z-index: 3;
+  right: max(var(--edge), var(--safe-inline), calc((100% - 1312px) / 2));
+  bottom: clamp(1.05rem, 3.2svh, 2.2rem);
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  color: #f8f6ef;
+}
+
+:where(html[data-theme="drone"] body.drone-home) :is(.premium-film-original, .premium-film-toggle) {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f8f6ef70;
+  color: inherit;
+  background: #142a24d9;
+  transition: background-color 160ms ease-out;
+}
+
+:where(html[data-theme="drone"] body.drone-home) .premium-film-original {
+  gap: .3rem;
+  padding-inline: .65rem;
+  border-radius: .2rem;
+  font: 500 .78rem/1.2 var(--sans);
+  text-underline-offset: .25em;
+}
+
+:where(html[data-theme="drone"] body.drone-home) .premium-film-toggle {
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1rem;
+}
+
+:where(html[data-theme="drone"] body.drone-home) :is(.premium-film-toggle[hidden], .premium-film-pause-icon, [data-playing] .premium-film-play-icon) {
+  display: none;
+}
+
+:where(html[data-theme="drone"] body.drone-home) [data-playing] .premium-film-pause-icon {
+  display: block;
+}
+
+:where(html[data-theme="drone"] body.drone-home) :is(.premium-film-original, .premium-film-toggle):hover {
+  background: #142a24;
+}
+
+:where(html[data-theme="drone"] body.drone-home) .premium-film-original:hover {
+  text-decoration: underline;
+}
+
+:where(html[data-theme="drone"] body.drone-home) :is(.premium-film-original, .premium-film-toggle):focus-visible {
+  outline: 2px solid #f8f6ef;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #1c3b32;
+}
+
+@keyframes premium-title-in {
+  from { opacity: .78; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 899px) {
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero {
+    grid-template-areas: 'hero' 'copy';
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-media::after {
+    content: none;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) :is(.premium-hero-poster, .premium-hero-film) {
+    object-position: center;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy {
+    grid-area: copy;
+    padding-block: 1.25rem 1.6rem;
+    color: #1c3b32;
+    pointer-events: auto;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy h1 {
+    font-size: clamp(2.5rem, 11vw, 4.5rem);
+    text-shadow: none;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy p {
+    margin-top: .65rem;
+    text-shadow: none;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-film-actions {
+    right: max(.75rem, var(--safe-inline));
+    bottom: .75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-media {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 899px) {
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-media {
+    height: clamp(11rem, 56svh, 18rem);
+    aspect-ratio: auto;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy {
+    padding-block: .9rem 1.15rem;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy h1 {
+    font-size: clamp(2.05rem, 6vw, 3.2rem);
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy em { display: inline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy h1 { animation: none; }
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-film { transition: none; }
+}

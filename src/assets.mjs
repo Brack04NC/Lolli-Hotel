@@ -5,8 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { transform } from 'esbuild';
 import sharp from 'sharp';
 import { diningPhotos, experiencePhotos } from './experience-photos.mjs';
+import { premiumHero } from './drone-premium-hero.mjs';
 import { guidePhotos } from './guide-photos.mjs';
-import { droneProposal } from './proposals.mjs';
+import { dronePremium, droneProposal, solarium } from './proposals.mjs';
 import { roomPhotos, roomSocialPath } from './room-photos.mjs';
 
 const imageExtensions = new Set(['.webp', '.jpg', '.jpeg', '.png', '.avif', '.gif']);
@@ -22,6 +23,7 @@ const responsiveWidths = new Map([
     `/images/${file}`, index === 0 ? [320, 480, 640, 768, 1024] : [320, 480, 768, 1024],
   ])),
   [droneProposal.hero.file, [768, 1200]],
+  [premiumHero.poster.file, [480, 768, 1080]],
 ]);
 
 async function publicFiles(root, prefix = '/') {
@@ -70,6 +72,11 @@ export async function prepareAssets(publicDir, outDir, { review = false, theme }
     '/themes/availability.css',
     droneProposal.reviewsScript,
     ...(theme?.key === droneProposal.key ? [] : ['/themes/home-layout.css']),
+    ...(theme?.key === droneProposal.key ? [
+      ...Object.values(dronePremium),
+      ...premiumHero.assets,
+      ...solarium.sources.map(({ file }) => file),
+    ] : []),
     ...(theme ? [
       theme.film?.stylesheet ?? `/themes/${theme.key}.css`,
       theme.film?.file,

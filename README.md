@@ -14,7 +14,7 @@ npm run build
 
 `npm run review` avvia il sito di confronto al percorso `/proposte/`. Lo slider permette di passare tra **Riviera Blu**, **Palazzo Liberty**, **Brezza**, **Arrivo dal mare** e la **Versione di partenza**, disponibile alla radice. Il selettore conserva pagina e lingua quando si passa da una proposta all’altra.
 
-Le cinque homepage mostrano la fascia con il mare, le indicazioni e la reception prima del form Ericsoft. Seguono i servizi con icone, le camere e il carosello delle recensioni. Il pulsante di disponibilità in testata porta al form. Ogni proposta usa la propria copertina, palette e animazioni.
+Arrivo dal mare mostra il form Ericsoft subito dopo il filmato e collega la reception sotto il modulo. Nelle altre proposte la fascia con il mare, le indicazioni e la reception precede il form. Il pulsante di disponibilità in testata porta al form. Ogni proposta usa la propria copertina, palette e animazioni.
 
 | Proposta | Homepage nel confronto | Homepage precedente |
 | --- | --- | --- |
@@ -22,13 +22,13 @@ Le cinque homepage mostrano la fascia con il mare, le indicazioni e la reception
 | Riviera Blu | `/proposte/riviera/` | `/proposte/archivio/riviera/` |
 | Palazzo Liberty | `/proposte/liberty/` | `/proposte/archivio/liberty/` |
 | Brezza | `/proposte/brezza/` | `/proposte/archivio/brezza/` |
-| Arrivo dal mare | `/proposte/drone/` | `/proposte/drone/desktop/` |
+| Arrivo dal mare | `/proposte/drone/` | `/proposte/drone/v1/` e `/proposte/drone/desktop/` |
 
-I percorsi indicati aprono l’italiano. Aggiungi `en/`, `fr/` o `ru/` per aprire un’altra lingua. I quattro nuovi archivi sono raggiungibili tramite link diretto. Il selettore lingua apre le altre home dello stesso archivio. I link alle pagine interne aprono le pagine del tema corrispondente. La home Arrivo dal mare e il suo archivio desktop mantengono gli indirizzi esistenti.
+I percorsi indicati aprono l’italiano. Aggiungi `en/`, `fr/` o `ru/` per aprire un’altra lingua. Gli archivi base, Riviera, Liberty, Brezza e Drone desktop conservano le rispettive home. L’archivio Drone `v1` comprende anche le pagine interne e riproduce la proposta del commit `7cce87f`.
 
 `npm run build:review` genera `dist-review/` con le proposte e la pagina di confronto. L’anteprima è marcata `noindex` e rimane separata da `dist/`, che usa il tema di partenza.
 
-**Arrivo dal mare** usa l’intero estratto del Volo drone n. 1 fornito dall’utente, dal minuto 0:30 al minuto 1:05 del girato, già accelerato a 1,5×. Il filmato ottimizzato e il primo fotogramma si trovano in `public/themes/drone/`. Il video parte una volta nella home di questa proposta, senza audio. È disponibile un comando per riprodurlo o metterlo in pausa. La foto di copertina resta visibile con movimento ridotto, risparmio dati o riproduzione automatica bloccata. La build ordinaria esclude i materiali della revisione.
+**Arrivo dal mare** apre con una ripresa continua ricavata dagli ultimi secondi del filmato del repository. Il visitatore può aprire l’estratto originale di 23,32 secondi dal link «Guarda il volo completo». Le risorse si trovano in `public/themes/drone/`. Il video breve parte una volta senza audio e il comando permette di riprodurlo o metterlo in pausa. La foto di copertina resta visibile con movimento ridotto, risparmio dati o riproduzione automatica bloccata. Il tema Drone standalone mantiene la stessa home e le stesse pagine interne, senza barra di confronto. La build ordinaria esclude i video Drone.
 
 - `src/content.mjs`, `src/hotel.mjs` e `src/privacy.mjs` contengono i testi localizzati, i dati dell’hotel e l’informativa.
 - `src/room-photos.mjs` associa le foto ufficiali alle camere, con testi alternativi in quattro lingue. La facciata in testata proviene dall’[originale del sito ufficiale](https://www.lollihotel.it/wp-content/uploads/2016/07/facciata-lolli-hotel-sanremo.jpg). Le gallerie delle camere provengono dalle schede ufficiali elencate in `src/hotel.mjs`. La mappa usa dati [OpenStreetMap](https://www.openstreetmap.org/copyright).
