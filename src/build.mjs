@@ -217,7 +217,7 @@ function premiumHome(language, m, routes) {
   })}`;
 }
 
-function homePage(language, m, routes, theme, { archive = false, autoReviews = false } = {}) {
+function homePage(language, m, routes, theme, { archive = false, autoReviews = false, standardDroneHome = false } = {}) {
   const t = locales[language];
   const l = pageText[language];
   const d = details[language];
@@ -228,7 +228,7 @@ function homePage(language, m, routes, theme, { archive = false, autoReviews = f
   const desktopArchive = archive && theme?.key === droneProposal.key;
   const directions = `<a class="visit-item" href="${routes.location}">${icon('pin')}<span><strong>${escape(l.locationDetails)}</strong><small>${escape(hotel.address)}</small></span></a>`;
   const sea = `<a class="visit-item${archive ? '' : ' drone-visit-sea'}" href="${routes.location}">${icon('sea')}<span><strong>${escape(l.sea)}</strong><small>${escape(l.promenade)}</small></span></a>`;
-  const heroMedia = `<div class="hero-media${theme?.film ? ' drone-media' : ''}"${theme?.film ? ' data-hero-film' : ''}>
+  const heroMedia = !standardDroneHome && `<div class="hero-media${theme?.film ? ' drone-media' : ''}"${theme?.film ? ' data-hero-film' : ''}>
         ${m.image(hero, {
           alt: hero.alt[language], eager: true, className: 'hero-image',
           sizes: theme?.heroSizes ?? '(min-width: 1000px) 54vw, (min-width: 701px) 48vw, 92vw',
@@ -237,7 +237,12 @@ function homePage(language, m, routes, theme, { archive = false, autoReviews = f
           alt: theme.heroDetail.alt[language], className: 'hero-detail',
         }) : ''}${theme?.film ? '\n        ' + filmPlayer(language, m, theme.film) : ''}
       </div>`;
-  return `<section class="hero${heroBooking ? ' hero--with-booking' : ''}" aria-labelledby="hero-title">
+  const heroSection = standardDroneHome ? renderPremiumHero(language, m, {
+    heading: [escape(title1), escape(title2)],
+    intro: escape(t.hero.description),
+    location: escape(t.hero.eyebrow),
+    discover: link('#hotel', t.hero.discover, 'text-link standard-drone-discover', 'down'),
+  }) : `<section class="hero${heroBooking ? ' hero--with-booking' : ''}" aria-labelledby="hero-title">
     <div class="wrap hero-grid">${theme?.film ? '\n      ' + heroMedia : ''}
       <div class="hero-inner">
         <div class="hero-message">
@@ -249,7 +254,8 @@ function homePage(language, m, routes, theme, { archive = false, autoReviews = f
         ${link(roomFocus ? '#rooms' : '#hotel', roomFocus ? t.rooms.link : t.hero.discover, 'text-link', 'down')}
       </div>${theme?.film ? '' : '\n      ' + heroMedia}
     </div>
-  </section>
+  </section>`;
+  return `${heroSection}
   <div class="visit"><div class="wrap visit-grid">
     ${archive ? [directions, sea].join('\n    ') : [sea, directions].join('\n    ')}
     <a class="visit-item${archive ? '' : ' drone-visit-reception'}" href="tel:${hotel.tel}">${icon('phone')}<span><strong>${escape(l.info)}</strong><small>${escape(hotel.phone)}</small></span>${archive ? '' : `<span class="drone-reception-arrow">${icon('arrow')}</span>`}</a>
@@ -794,6 +800,8 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   const autoReviews = immersiveDrone && droneVersionPath !== droneV1Path;
   const premiumDrone = drone && !archive && (!review || droneVersionPath === droneV2Path);
   const premiumDroneHome = currentHome && premiumDrone;
+  const standardDroneHome = immersiveDrone && review && !droneVersionPath;
+  const filmScript = premiumDroneHome || standardDroneHome ? premiumHero.script : page === 'home' && theme?.film?.script;
   const sharedHome = currentHome && !drone;
   const desktopArchive = archive && drone;
   const desktopLink = review && (immersiveDrone || desktopArchive) && droneDesktopLink(language, desktopArchive);
@@ -804,6 +812,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   if (sharedHome) themeStyles.push('/themes/home-layout.css');
   if (premiumDrone) themeStyles.push(dronePremium.navigationStyles, dronePremium.searchStyles, dronePremium.footerStyles);
   if (premiumDroneHome) themeStyles.push(premiumHero.stylesheet, dronePremium.chaptersStyles);
+  if (standardDroneHome) themeStyles.push(premiumHero.stylesheet, '/themes/drone/standard-film.css');
   const localizedPath = (code, pane) => {
     const route = routeFor(code, pane);
     if (droneVersionPath) return droneVersionPath + route;
@@ -910,8 +919,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   ${themeStyles.map(path => `<link rel="stylesheet" href="${m.url(path)}">`).join('\n  ')}
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>` : ''}
   <script src="${m.url('/site.js')}" defer></script>${premiumDrone ? `\n  <script src="${m.url(dronePremium.searchScript)}" defer></script>` : ''}
-  ${hasBookingForm ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${premiumDrone && hasBookingForm ? `\n  <script src="${m.url(dronePremium.bookingScript)}" defer></script>` : ''}${premiumDroneHome ? `\n  <script src="${m.url(premiumHero.script)}" defer></script>
-  <script src="${m.url(dronePremium.chaptersScript)}" defer></script>` : page === 'home' && theme?.film ? `\n  <script src="${m.url(theme.film.script)}" defer></script>` : ''}${autoReviews ? `\n  <script src="${m.url(droneAutoReviews.script)}" defer></script>` : currentHome ? `\n  <script src="${m.url(droneProposal.reviewsScript)}" defer></script>` : ''}
+  ${hasBookingForm ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${premiumDrone && hasBookingForm ? `\n  <script src="${m.url(dronePremium.bookingScript)}" defer></script>` : ''}${filmScript ? `\n  <script src="${m.url(filmScript)}" defer></script>` : ''}${premiumDroneHome ? `\n  <script src="${m.url(dronePremium.chaptersScript)}" defer></script>` : ''}${autoReviews ? `\n  <script src="${m.url(droneAutoReviews.script)}" defer></script>` : currentHome ? `\n  <script src="${m.url(droneProposal.reviewsScript)}" defer></script>` : ''}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
   <a class="skip" href="#main">${escape(t.ui.skip)}</a>
@@ -935,7 +943,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   <main id="main" tabindex="-1">${isDetail ? detailPage(language, m, r, page, localizedPath, detail, delivery, premiumDrone)
     : page === 'privacy' ? privacyPage(language, context)
     : isExperience ? experiencePage(language, m, r, page, photos, { cover: premiumSolarium ? solarium : undefined, premiumDrone })
-      : premiumDroneHome ? premiumHome(language, m, r) : panes[page](language, m, r, theme, { archive, premiumDrone, autoReviews })}</main>
+      : premiumDroneHome ? premiumHome(language, m, r) : panes[page](language, m, r, theme, { archive, premiumDrone, autoReviews, standardDroneHome })}</main>
   <footer id="contact" class="site-footer">
     <div class="wrap">
       <div class="footer-top">${premiumDrone ? `

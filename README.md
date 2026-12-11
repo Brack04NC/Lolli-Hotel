@@ -24,11 +24,11 @@ La versione `v2` di Arrivo dal mare mostra il form Ericsoft subito dopo il filma
 | Brezza | `/proposte/brezza/` | `/proposte/archivio/brezza/` |
 | Arrivo dal mare | `/proposte/drone/` | `/proposte/drone/v1/` e `/proposte/drone/desktop/` |
 
-I percorsi indicati aprono l’italiano. Aggiungi `en/`, `fr/` o `ru/` per aprire un’altra lingua. Gli archivi base, Riviera, Liberty, Brezza e Drone desktop conservano le rispettive home. `/proposte/drone/` e `/proposte/drone/v1/` mostrano la proposta del commit `7cce87f`. La versione in lavorazione si trova su `/proposte/drone/v2/`. Tutti e tre i percorsi comprendono le pagine interne nelle quattro lingue.
+I percorsi indicati aprono l’italiano. Aggiungi `en/`, `fr/` o `ru/` per aprire un’altra lingua. Gli archivi base, Riviera, Liberty, Brezza e Drone desktop conservano le rispettive home. `/proposte/drone/` è la versione standard. `/proposte/drone/v1/` conserva la proposta del commit `7cce87f`, mentre la versione in lavorazione si trova su `/proposte/drone/v2/`. Tutti e tre i percorsi comprendono le pagine interne nelle quattro lingue.
 
 `npm run build:review` genera `dist-review/` con le proposte e la pagina di confronto. L’anteprima è marcata `noindex` e rimane separata da `dist/`, che usa il tema di partenza.
 
-**Arrivo dal mare v2** apre con una ripresa continua ricavata dagli ultimi secondi del filmato del repository. Il visitatore può aprire l’estratto originale di 23,32 secondi dal link «Guarda il volo completo». Le risorse si trovano in `public/themes/drone/`. Il video breve parte una volta senza audio e il comando permette di riprodurlo o metterlo in pausa. La foto di copertina resta visibile con movimento ridotto, risparmio dati o riproduzione automatica bloccata. Il tema Drone standalone genera la versione `v2` senza barra di confronto. La build ordinaria esclude i video Drone.
+La versione standard e la `v2` di **Arrivo dal mare** usano la stessa ripresa continua ricavata dagli ultimi secondi del filmato del repository. Il visitatore può aprire l’estratto originale di 23,32 secondi dal link «Guarda il volo completo». Le risorse si trovano in `public/themes/drone/`. Il video breve parte una volta senza audio e il comando permette di riprodurlo o metterlo in pausa. La foto di copertina resta visibile con movimento ridotto, risparmio dati o riproduzione automatica bloccata. Il tema Drone standalone genera la versione `v2` senza barra di confronto. La build ordinaria esclude i video Drone.
 
 La pagina Solarium di Arrivo dal mare `v2` usa la copertina e le sette foto distinte della [galleria ufficiale del Lolli Palace Hotel](https://www.lollihotel.it/solarium-lolli-hotel-sanremo/).
 

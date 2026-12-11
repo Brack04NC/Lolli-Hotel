@@ -1,0 +1,30 @@
+.standard-drone-hero .premium-hero-copy > .standard-drone-location {
+  margin-block: 0 .45rem;
+}
+
+.standard-drone-hero .standard-drone-discover {
+  min-height: 44px;
+  pointer-events: auto;
+}
+
+@media (min-width: 900px) {
+  .standard-drone-hero .premium-hero-copy {
+    padding-bottom: clamp(44px, 5svh, 3.6rem);
+  }
+
+  .standard-drone-hero .standard-drone-discover {
+    position: absolute;
+    left: var(--film-gutter);
+    bottom: 0;
+    text-shadow: 0 1px 5px #111914;
+  }
+
+  .standard-drone-hero .standard-drone-discover:focus-visible {
+    outline-color: #f8f6ef;
+    outline-offset: -2px;
+  }
+}
+
+@media (max-width: 899px) {
+  .standard-drone-hero .premium-film-original { margin-inline-end: 1.15rem; }
+}

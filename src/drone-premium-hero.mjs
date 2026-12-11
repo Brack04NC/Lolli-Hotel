@@ -38,10 +38,11 @@ function controlIcon(path, className = '') {
   return `<svg class="icon ${className}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 }
 
-export function renderPremiumHero(language, m) {
+export function renderPremiumHero(language, m, standard) {
   const { city, view, welcome, original } = copy[language];
+  const { heading = [city, view], intro = welcome, location = '', discover = '' } = standard ?? {};
   const { play, pause, replay } = droneProposal.film.controls[language];
-  return `<section class="premium-hero" aria-labelledby="hero-title">
+  return `<section class="premium-hero${standard ? ' standard-drone-hero' : ''}" aria-labelledby="hero-title">
     <div class="premium-hero-media" data-premium-film>
       ${m.image(poster, {
         alt: droneProposal.hero.alt[language], eager: true, className: 'premium-hero-poster',
@@ -53,9 +54,9 @@ export function renderPremiumHero(language, m) {
       </button>
     </div>
     <div class="wrap premium-hero-copy">
-      <h1 id="hero-title">${city} <em>${view}</em></h1>
-      <p>${welcome}</p>
-      <a class="premium-film-original" href="${m.url(droneProposal.film.file)}" target="_blank" rel="noopener">${original}${controlIcon('M4 12 12 4M5 4h7v7')}</a>
+      ${location ? `<p class="eyebrow standard-drone-location">${location}</p>\n      ` : ''}<h1 id="hero-title">${heading[0]} <em>${heading[1]}</em></h1>
+      <p>${intro}</p>
+      <a class="premium-film-original" href="${m.url(droneProposal.film.file)}" target="_blank" rel="noopener">${original}${controlIcon('M4 12 12 4M5 4h7v7')}</a>${discover ? '\n      ' + discover : ''}
     </div>
   </section>`;
 }
