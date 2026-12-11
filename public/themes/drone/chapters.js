@@ -65,15 +65,21 @@ function attachRoomPicker(root) {
   select(0);
 }
 
-function attachManualReviews(root) {
+function attachReviewCarousel(root) {
   const track = root.querySelector('[data-drone-review-track]');
   const cards = [...track.children];
   if (cards.length < 2) return;
 
   const controls = root.querySelector('[data-drone-review-controls]');
+  const rotationButton = controls.querySelector('[data-drone-review-pause]');
   const position = root.querySelector('[data-drone-review-position]');
   const status = root.querySelector('[data-drone-review-status]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0;
+  let rotating = !motion.matches;
+  let visible = false;
+  let hovered = false;
+  let rotationTimer;
   let settleTimer;
 
   function offset(card) {
@@ -98,25 +104,71 @@ function attachManualReviews(root) {
     }
   }
 
-  function show(next) {
+  function show(next, manual = false) {
+    if (manual) setRotation(false);
     const destination = (next + cards.length) % cards.length;
-    track.scrollLeft += offset(cards[destination]);
-    activate(destination, true);
+    const wraps = next !== destination;
+    track.scrollTo({
+      left: track.scrollLeft + offset(cards[destination]),
+      behavior: wraps || motion.matches ? 'instant' : 'smooth',
+    });
+    activate(destination, manual);
   }
 
   function syncScroll() {
     const nearest = cards.reduce((nearest, card, candidate) =>
       Math.abs(offset(card)) < Math.abs(offset(cards[nearest])) ? candidate : nearest, index);
-    activate(nearest);
+    activate(nearest, !rotating);
   }
 
-  root.querySelector('[data-drone-review-prev]').addEventListener('click', () => show(index - 1));
-  root.querySelector('[data-drone-review-next]').addEventListener('click', () => show(index + 1));
+  function scheduleRotation() {
+    clearTimeout(rotationTimer);
+    if (!rotating || !visible || hovered || document.hidden) return;
+    rotationTimer = setTimeout(() => {
+      show(index + 1);
+      scheduleRotation();
+    }, 9000);
+  }
+
+  function setRotation(enabled) {
+    rotating = enabled && !motion.matches;
+    rotationButton.hidden = motion.matches;
+    rotationButton.textContent = rotating ? rotationButton.dataset.labelPause : rotationButton.dataset.labelPlay;
+    root.toggleAttribute('data-rotating', rotating);
+    scheduleRotation();
+  }
+
+  rotationButton.addEventListener('click', () => setRotation(!rotating));
+  root.querySelector('[data-drone-review-prev]').addEventListener('click', () => show(index - 1, true));
+  root.querySelector('[data-drone-review-next]').addEventListener('click', () => show(index + 1, true));
   track.addEventListener('keydown', event => {
     if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
-    show(index + (event.key === 'ArrowRight' ? 1 : -1));
+    show(index + (event.key === 'ArrowRight' ? 1 : -1), true);
   });
+  track.addEventListener('pointerdown', () => setRotation(false), { passive: true });
+
+  root.addEventListener('focusin', event => {
+    // Let pointer activation of the rotation control toggle its current state.
+    if (event.target !== rotationButton || event.target.matches(':focus-visible')) setRotation(false);
+  });
+  for (const type of ['pointerenter', 'pointerleave']) {
+    root.addEventListener(type, event => {
+      if (event.pointerType !== 'mouse') return;
+      hovered = type === 'pointerenter';
+      scheduleRotation();
+    });
+  }
+  document.addEventListener('visibilitychange', scheduleRotation);
+  motion.addEventListener('change', () => setRotation(rotating));
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .35;
+      scheduleRotation();
+    }, { threshold: .35 });
+    observer.observe(track);
+  }
   if ('onscrollend' in track) {
     track.addEventListener('scrollend', syncScroll);
   } else {
@@ -128,8 +180,10 @@ function attachManualReviews(root) {
 
   for (const card of cards.slice(1)) card.inert = true;
   syncScroll();
+  root.setAttribute('data-drone-reviews-ready', '');
   controls.hidden = false;
+  setRotation(rotating);
 }
 
 for (const picker of document.querySelectorAll('[data-drone-room-picker]')) attachRoomPicker(picker);
-for (const reviews of document.querySelectorAll('[data-drone-reviews-manual]')) attachManualReviews(reviews);
+for (const reviews of document.querySelectorAll('[data-drone-reviews-carousel]')) attachReviewCarousel(reviews);
