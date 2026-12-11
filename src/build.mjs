@@ -815,6 +815,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   if (standardDrone) themeStyles.push('/themes/drone/standard-search.css');
   if (premiumDroneHome) themeStyles.push(premiumHero.stylesheet, dronePremium.chaptersStyles);
   if (standardDroneHome) themeStyles.push(premiumHero.stylesheet, '/themes/drone/standard-film.css');
+  if (standardDrone) themeStyles.push('/themes/drone/standard-interactions.css');
   const localizedPath = (code, pane) => {
     const route = routeFor(code, pane);
     if (droneVersionPath) return droneVersionPath + route;
@@ -867,8 +868,10 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   const socialAlt = escape(socialPhoto.alt[language]);
   const font = language === 'ru' ? '/fonts/cormorant-normal-cyrillic.woff2' : '/fonts/cormorant-normal.woff2';
   const schema = canonical && (page === 'home' ? hotelSchema(m, language, meta.description) : breadcrumbSchema(language, page));
-  const bodyClass = premiumDroneHome ? 'drone-home drone-premium'
-    : premiumDrone ? 'drone-premium' : immersiveDrone ? 'drone-home' : sharedHome ? 'home-layout' : '';
+  const bodyClass = [
+    immersiveDrone && 'drone-home', premiumDrone && 'drone-premium',
+    standardDrone && 'drone-standard', sharedHome && 'home-layout',
+  ].filter(Boolean).join(' ');
   const archiveLink = review && premiumDroneHome
     ? `\n          <a href="${droneV1Path + routeFor(language, 'home')}">${escape(premiumLabels[language].v1)}</a>`
     : '';
@@ -920,7 +923,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   <script src="${m.url('/themes/review.js')}" defer></script>` : ''}
   ${themeStyles.map(path => `<link rel="stylesheet" href="${m.url(path)}">`).join('\n  ')}
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>` : ''}
-  <script src="${m.url('/site.js')}" defer></script>${premiumDrone || standardDrone ? `\n  <script src="${m.url(dronePremium.searchScript)}" defer></script>` : ''}
+  <script src="${m.url('/site.js')}" defer></script>${premiumDrone || standardDrone ? `\n  <script src="${m.url(dronePremium.searchScript)}" defer></script>` : ''}${standardDrone ? `\n  <script src="${m.url('/themes/drone/standard-interactions.js')}" defer></script>` : ''}
   ${hasBookingForm ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${premiumDrone && hasBookingForm ? `\n  <script src="${m.url(dronePremium.bookingScript)}" defer></script>` : ''}${filmScript ? `\n  <script src="${m.url(filmScript)}" defer></script>` : ''}${premiumDroneHome ? `\n  <script src="${m.url(dronePremium.chaptersScript)}" defer></script>` : ''}${autoReviews ? `\n  <script src="${m.url(droneAutoReviews.script)}" defer></script>` : currentHome ? `\n  <script src="${m.url(droneProposal.reviewsScript)}" defer></script>` : ''}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>

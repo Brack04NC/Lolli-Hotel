@@ -1,11 +1,31 @@
+[data-drone-reviews-auto] .drone-review-viewport {
+  min-width: 0;
+  width: 100%;
+  margin-block-start: .85rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+}
+
+@media (min-width: 880px) and (min-height: 521px), (min-width: 1025px) {
+  .drone-standard [data-drone-reviews-auto] .drone-review-viewport {
+    margin-block-start: 0;
+  }
+}
+
+[data-drone-reviews-auto] .drone-review-viewport::-webkit-scrollbar {
+  display: none;
+}
+
 [data-drone-reviews-auto] .drone-review-track {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: min(93%, clamp(20rem, 27vw, 22rem));
-  min-width: 0;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-behavior: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
   scroll-snap-type: none;
 }
 
@@ -69,20 +89,14 @@
   order: 2;
 }
 
-[data-drone-reviews-auto][data-drone-reviews-ready] .drone-review-track {
-  padding-block-end: 0;
-  scrollbar-width: none;
-}
-
-[data-drone-reviews-auto][data-drone-reviews-ready] .drone-review-track::-webkit-scrollbar {
-  display: none;
+[data-drone-reviews-auto]:is([data-reviews-static], :not([data-drone-reviews-ready])) .drone-review-viewport {
+  overflow: visible;
 }
 
 [data-drone-reviews-auto]:is([data-reviews-static], :not([data-drone-reviews-ready])) .drone-review-track {
   grid-auto-flow: row;
   grid-auto-columns: auto;
   grid-template-columns: minmax(0, 1fr);
-  overflow: visible;
 }
 
 [data-drone-reviews-auto]:is([data-reviews-static], :not([data-drone-reviews-ready])) .drone-review-card {

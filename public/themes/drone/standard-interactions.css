@@ -1,0 +1,98 @@
+.drone-standard {
+  --press-surface: #102b24;
+  --press-shadow: inset 0 2px 6px #00000036;
+}
+
+.drone-standard :is(.button, .header-actions summary, .standard-search button, .premium-film-toggle, .gallery-control, .photo-trigger) {
+  transform: none;
+  transition: background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out;
+}
+
+.drone-standard :is(.gallery-control, .photo-trigger, .header-actions summary) {
+  --press-surface: #dae3d8;
+  --press-shadow: inset 0 2px 5px #1c3b3226;
+}
+
+.drone-standard .button-gold {
+  --press-surface: #e1bf8e;
+}
+
+.drone-standard .button-accent:not(.booking-submit) {
+  --press-surface: var(--accent-dark);
+}
+
+.drone-standard .header-actions summary {
+  border-radius: .25rem;
+}
+
+.drone-standard .header-actions details[open] > summary {
+  color: var(--pine);
+  background-color: #e8eee5;
+}
+
+.drone-standard :is(.button, .header-actions summary, .standard-search button, .premium-film-toggle, .gallery-control, .photo-trigger):is(:active, [data-touch-pressed]):not(:disabled, [aria-disabled="true"]) {
+  transform: none;
+  background-color: var(--press-surface);
+  box-shadow: var(--press-shadow);
+  transition-duration: 70ms;
+}
+
+.drone-standard :is(.header-actions summary, .gallery-control, .photo-trigger):is(:active, [data-touch-pressed]) {
+  color: var(--pine);
+}
+
+.drone-standard .premium-film-toggle:focus-visible:is(:active, [data-touch-pressed]) {
+  box-shadow: var(--press-shadow), 0 0 0 7px #1c3b32;
+}
+
+.drone-standard :is(.header-actions summary, .standard-search button):focus-visible {
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .drone-standard .header-actions details:not([open]) > summary:hover:not(:active, [data-touch-pressed]) {
+    color: var(--pine);
+    background-color: #eef1e8;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drone-standard :is(.header-actions summary, .premium-film-toggle, .gallery-control, .photo-trigger) .icon {
+    transition: scale 140ms ease-out, transform var(--motion-feedback) var(--motion-out);
+  }
+
+  .drone-standard :is(.header-actions summary, .premium-film-toggle, .gallery-control, .photo-trigger):is(:active, [data-touch-pressed]) .icon {
+    scale: .88;
+    transition-duration: 70ms;
+  }
+
+  .drone-standard .standard-drone-hero .premium-hero-copy :is(h1, p) {
+    animation: standard-drone-copy-in 360ms var(--motion-out) both;
+  }
+
+  .drone-standard .standard-drone-hero .premium-hero-copy h1 {
+    animation-delay: 35ms;
+  }
+
+  .drone-standard .standard-drone-hero .premium-hero-copy p:not(.standard-drone-location) {
+    animation-delay: 75ms;
+  }
+
+  .drone-standard main [data-reveal].is-in-view {
+    animation: standard-drone-copy-in 420ms var(--motion-out);
+  }
+
+  .drone-standard :is(.language[open] ul, .mobile-menu[open] nav, .standard-search[open] .standard-search-panel) {
+    animation: standard-drone-panel-in 180ms ease-out;
+  }
+}
+
+@keyframes standard-drone-copy-in {
+  from { opacity: .94; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes standard-drone-panel-in {
+  from { opacity: .8; }
+  to { opacity: 1; }
+}

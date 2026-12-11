@@ -405,10 +405,13 @@ html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-track {
   gap: 1rem;
+}
+
+html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-viewport {
   margin-block-start: 1rem;
 }
 
-html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-track:focus-visible {
+html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-viewport:focus-visible {
   outline-offset: -2px;
 }
 

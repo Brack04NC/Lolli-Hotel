@@ -97,6 +97,9 @@ export function renderDroneReviews(language, { auto = false } = {}) {
   const track = `<ul class="drone-review-track" id="drone-review-track" data-drone-review-track${auto ? '' : ' tabindex="0"'} role="list" aria-labelledby="drone-reviews-title">
         ${guestReviews.map(review => renderCard(review, language, labels, languageNames, dates, auto)).join('\n      ')}
       </ul>`;
+  const reviewList = auto ? `<div class="drone-review-viewport" data-drone-review-viewport role="group" aria-labelledby="drone-reviews-title">
+        ${track}
+      </div>` : track;
   const status = `<span class="visually-hidden" role="status" data-drone-review-status="${labels.position}"></span>`;
   const controls = auto ? status : `<div class="drone-review-controls" data-drone-review-controls hidden>
         <button type="button" data-drone-review-prev aria-controls="drone-review-track" aria-label="${labels.previous}">←</button>
@@ -112,7 +115,7 @@ export function renderDroneReviews(language, { auto = false } = {}) {
         <p>${labels.selection}</p>
         ${sourceLinks}
       </div>
-      ${track}
+      ${reviewList}
       ${controls}
     </div>
   </section>`;
