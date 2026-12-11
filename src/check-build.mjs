@@ -16,10 +16,42 @@ function textContent(node) {
   return (node.childNodes ?? []).map(child => child.value ?? '').join('').trim();
 }
 
-export async function validateSite(documents, assets, origin, { indexedPages, review }) {
+function visibleBreadcrumbs(nodes) {
+  const nav = nodes.find(node => node.tagName === 'nav' && attributes(node).class === 'breadcrumbs');
+  const list = nav?.childNodes.find(node => node.tagName === 'ol');
+  return list?.childNodes.filter(node => node.tagName === 'li').map(node => {
+    const item = node.childNodes.find(child => child.tagName === 'a' || attributes(child)['aria-current'] === 'page');
+    const attr = attributes(item);
+    return { name: item ? textContent(item) : '', href: attr.href, current: attr['aria-current'] === 'page' };
+  });
+}
+
+function sitemapImages(main, photoAssets) {
+  const images = new Set();
+
+  function collect(node, galleryPhoto) {
+    if (node.tagName === 'template' || node.tagName === 'dialog') return;
+    const attr = attributes(node);
+    if (attr['aria-hidden'] === 'true') return;
+
+    if (node.tagName === 'img' && attr.alt?.trim()) {
+      const photo = galleryPhoto ?? attr.src;
+      if (photoAssets.has(photo)) images.add(photo);
+    }
+    // Gallery thumbnails link to the same photo at its full-size URL.
+    if (attr['data-gallery-open'] && photoAssets.has(attr.href)) galleryPhoto = attr.href;
+    for (const child of node.childNodes ?? []) collect(child, galleryPhoto);
+  }
+
+  collect(main);
+  return [...images];
+}
+
+export async function validateSite(documents, assets, origin, { indexedPages, review, photoAssets }) {
   const failures = [];
   const pages = new Map();
   const indexMetadata = new Map();
+  const imagesByPage = new Map();
 
   for (const [path, html] of documents) {
     const doc = parse(html, {
@@ -79,7 +111,15 @@ export async function validateSite(documents, assets, origin, { indexedPages, re
       }
     }
     const expected = indexedPages.get(path);
+    const indexedInterior = Boolean(expected && path !== paths[lang]?.home);
+    const breadcrumbs = visibleBreadcrumbs(nodes);
+    if (breadcrumbs && (breadcrumbs.length < 2 || breadcrumbs.some(({ name, href, current }, index) => {
+      const last = index === breadcrumbs.length - 1;
+      return !name || current !== last || (last ? href !== undefined : !href?.startsWith('/'));
+    }))) failures.push(`${path} has invalid breadcrumb navigation`);
     if (expected) {
+      const main = nodes.find(node => node.tagName === 'main');
+      if (main) imagesByPage.set(path, sitemapImages(main, photoAssets));
       for (const [field, value] of [['title', titles[0]], ['description', descriptions[0]?.attr.content]]) {
         if (!value) continue;
         const key = [lang, field, value.replace(/\s+/g, ' ').trim().toLowerCase()].join('\0');
@@ -100,22 +140,29 @@ export async function validateSite(documents, assets, origin, { indexedPages, re
         failures.push(`${path} must stay outside the index`);
       }
     }
+    let breadcrumbSchemas = 0;
     for (const node of nodes.filter(node => node.tagName === 'script' && attributes(node).type === 'application/ld+json')) {
       try {
         const data = JSON.parse(textContent(node));
         if (data?.['@type'] === 'Hotel' && data.url !== origin + path) {
           failures.push(`${path} Hotel JSON-LD URL does not match the page`);
         }
-        if (data?.['@type'] === 'BreadcrumbList' && (!Array.isArray(data.itemListElement) ||
-          data.itemListElement.some((item, index) => !item?.name ||
-            item.position !== index + 1 || typeof item.item !== 'string' ||
-            !item.item.startsWith(origin + '/') || !indexedPages.has(item.item.slice(origin.length))) ||
-          data.itemListElement.at(-1)?.item !== origin + path)) {
-          failures.push(`${path} has a breadcrumb with invalid positions or target URLs`);
+        if (data?.['@type'] === 'BreadcrumbList') {
+          breadcrumbSchemas += 1;
+          const items = data.itemListElement;
+          if (data['@context'] !== 'https://schema.org' || !Array.isArray(items) || !breadcrumbs ||
+            items.length !== breadcrumbs.length || items.some((item, index) => {
+              const { href = path, name } = breadcrumbs[index];
+              return item?.['@type'] !== 'ListItem' || item.name !== name || item.position !== index + 1 ||
+                item.item !== origin + href || !indexedPages.has(href);
+            })) failures.push(`${path} breadcrumb schema does not match the visible canonical trail`);
         }
       } catch {
         failures.push(`${path} has invalid JSON-LD syntax`);
       }
+    }
+    if (breadcrumbSchemas !== Number(indexedInterior)) {
+      failures.push(`${path} must have ${Number(indexedInterior)} BreadcrumbList entries`);
     }
 
     pages.set(path, { tags, ids, lang });
@@ -159,4 +206,5 @@ export async function validateSite(documents, assets, origin, { indexedPages, re
   }
 
   if (failures.length) throw new Error(`HTML validation failed:\n${failures.join('\n')}`);
+  return imagesByPage;
 }

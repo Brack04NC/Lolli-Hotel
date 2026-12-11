@@ -70,6 +70,7 @@ export async function prepareAssets(publicDir, outDir, { review = false, theme }
   const photos = {};
   const themedFiles = new Set([
     '/themes/availability.css',
+    '/themes/breadcrumbs.css',
     droneProposal.reviewsScript,
     ...(theme?.key === droneProposal.key ? [] : ['/themes/home-layout.css']),
     ...(theme?.key === droneProposal.key ? [

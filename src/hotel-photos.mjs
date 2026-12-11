@@ -1,0 +1,92 @@
+export const hotelPhotoAlts = {
+  'hero-1280.webp': {
+    it: 'La facciata Liberty del Lolli Palace Hotel a Sanremo, con balconi in ferro battuto e palme',
+    en: 'The Art Nouveau façade of Lolli Palace Hotel in Sanremo, with wrought-iron balconies and palm trees',
+    fr: 'La façade Art nouveau du Lolli Palace Hotel à Sanremo, avec ses balcons en fer forgé et ses palmiers',
+    ru: 'Фасад отеля Lolli Palace в стиле модерн в Сан-Ремо с коваными балконами и пальмами',
+  },
+  'hotel.webp': {
+    it: 'Palazzo Riviera, sede del Lolli Palace Hotel a Sanremo, visto dalla strada',
+    en: 'Street-level view of Palazzo Riviera, home of Lolli Palace Hotel in Sanremo',
+    fr: 'Le Palazzo Riviera, qui abrite le Lolli Palace Hotel à Sanremo, vu de la rue',
+    ru: 'Вид с улицы на Палаццо Ривьера, в котором находится отель Lolli Palace в Сан-Ремо',
+  },
+  'location.webp': {
+    it: 'La Passeggiata Imperatrice a Sanremo, con il Lolli Palace Hotel dietro le palme',
+    en: 'Lolli Palace Hotel behind the palms on the Passeggiata Imperatrice in Sanremo',
+    fr: 'Le Lolli Palace Hotel derrière les palmiers de la promenade de l’Impératrice à Sanremo',
+    ru: 'Отель Lolli Palace за пальмами на променаде Императриче в Сан-Ремо',
+  },
+  'cycle-path.webp': {
+    it: 'Un ciclista sulla pista ciclabile rossa davanti al Lolli Palace Hotel di Sanremo',
+    en: 'A cyclist on the red seafront cycle path outside Lolli Palace Hotel in Sanremo',
+    fr: 'Un cycliste sur la piste rouge devant le Lolli Palace Hotel à Sanremo',
+    ru: 'Велосипедист на красной велодорожке у отеля Lolli Palace в Сан-Ремо',
+  },
+  'hotel-reception.webp': {
+    it: 'Divani chiari e quadri nella hall del Lolli Palace Hotel',
+    en: 'Cream sofas and framed paintings in the lobby of Lolli Palace Hotel',
+    fr: 'Des canapés clairs et des tableaux dans le hall du Lolli Palace Hotel',
+    ru: 'Светлые диваны и картины в холле отеля Lolli Palace',
+  },
+  '/themes/drone/arrivo-dal-mare-poster.webp': {
+    it: 'Il Lolli Palace Hotel al centro di una veduta aerea di Sanremo, con le colline sullo sfondo',
+    en: 'Lolli Palace Hotel at the centre of an aerial view of Sanremo, with hills in the background',
+    fr: 'Le Lolli Palace Hotel au centre d’une vue aérienne de Sanremo, avec les collines en arrière-plan',
+    ru: 'Отель Lolli Palace в центре панорамы Сан-Ремо с воздуха, на фоне холмов',
+  },
+  'room-front.webp': {
+    it: 'Camera Superior del Lolli Palace Hotel con letto matrimoniale e due finestre affacciate sul mare',
+    en: 'A Superior room at Lolli Palace Hotel with a double bed and two windows looking out to sea',
+    fr: 'Chambre Supérieure du Lolli Palace Hotel avec lit double et deux fenêtres donnant sur la mer',
+    ru: 'Улучшенный номер в отеле Lolli Palace с двуспальной кроватью и двумя окнами с видом на море',
+  },
+  'room-partial.webp': {
+    it: 'Camera Superior del Lolli Palace Hotel con copriletto blu, scrivania e parete decorata',
+    en: 'A Superior room at Lolli Palace Hotel with a blue bedspread, a desk and a patterned wall',
+    fr: 'Chambre Supérieure du Lolli Palace Hotel avec couvre-lit bleu, bureau et mur décoré',
+    ru: 'Улучшенный номер в отеле Lolli Palace с синим покрывалом, письменным столом и узором на стене',
+  },
+  'room-side.webp': {
+    it: 'Letto matrimoniale con copriletto blu e tende abbinate in una camera del Lolli Palace Hotel',
+    en: 'A double bed with a blue bedspread and matching curtains in a room at Lolli Palace Hotel',
+    fr: 'Un lit double avec couvre-lit bleu et rideaux assortis dans une chambre du Lolli Palace Hotel',
+    ru: 'Двуспальная кровать с синим покрывалом и синие шторы в номере отеля Lolli Palace',
+  },
+  'room-economy.webp': {
+    it: 'Camera Economy del Lolli Palace Hotel con poltrona verde e parquet a spina di pesce',
+    en: 'An Economy room at Lolli Palace Hotel with a green armchair and herringbone parquet',
+    fr: 'Chambre Économique du Lolli Palace Hotel avec fauteuil vert et parquet en chevrons',
+    ru: 'Номер экономкласса в отеле Lolli Palace с зелёным креслом и паркетом ёлочкой',
+  },
+  'room-family.webp': {
+    it: 'Camera da letto della suite Chiesa Russa del Lolli Palace Hotel, con poltrona a righe gialle',
+    en: 'A bedroom in the Chiesa Russa family suite at Lolli Palace Hotel, with a yellow striped armchair',
+    fr: 'Une chambre de la suite familiale Chiesa Russa du Lolli Palace Hotel, avec un fauteuil à rayures jaunes',
+    ru: 'Спальня семейного люкса Chiesa Russa в отеле Lolli Palace с креслом в жёлтую полоску',
+  },
+  'solarium-terrace.webp': {
+    it: 'Poltrone sul solarium del Lolli Palace Hotel, con la costa di Sanremo sullo sfondo',
+    en: 'Armchairs on the Lolli Palace Hotel sun terrace, with the Sanremo coast behind them',
+    fr: 'Des fauteuils sur la terrasse du Lolli Palace Hotel, avec le littoral de Sanremo en arrière-plan',
+    ru: 'Кресла на террасе отеля Lolli Palace на фоне побережья Сан-Ремо',
+  },
+  '/themes/riviera/solarium-1280.webp': {
+    it: 'Sedute sul solarium del Lolli Palace Hotel, con il Mar Ligure oltre la balaustra',
+    en: 'Seats on the Lolli Palace Hotel sun terrace, with the Ligurian Sea beyond the railings',
+    fr: 'Des sièges sur la terrasse du Lolli Palace Hotel, avec la mer Ligure au-delà de la balustrade',
+    ru: 'Кресла на террасе отеля Lolli Palace и Лигурийское море за оградой',
+  },
+  'restaurant-gallery-sunset-table.webp': {
+    it: 'Al tramonto, un tavolo apparecchiato davanti alle vetrate del ristorante Liberty del Lolli Palace Hotel',
+    en: 'Sunset through the arched windows beside a set table at Lolli Palace Hotel’s Liberty Restaurant',
+    fr: 'Au coucher du soleil, une table dressée devant les fenêtres cintrées du restaurant Liberty du Lolli Palace Hotel',
+    ru: 'Сервированный стол у арочных окон ресторана Liberty в отеле Lolli Palace на закате',
+  },
+  'breakfast-buffet-panorama.webp': {
+    it: 'Torte, frutta e succhi sul buffet della colazione nella sala panoramica del Lolli Palace Hotel',
+    en: 'Cakes, fruit and juices on the breakfast buffet in the panoramic dining room at Lolli Palace Hotel',
+    fr: 'Gâteaux, fruits et jus au buffet du petit-déjeuner dans la salle panoramique du Lolli Palace Hotel',
+    ru: 'Пироги, фрукты и соки на шведском столе в панорамном зале отеля Lolli Palace',
+  },
+};

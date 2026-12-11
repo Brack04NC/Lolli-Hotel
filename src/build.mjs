@@ -17,6 +17,7 @@ import { premiumHero, renderPremiumHero } from './drone-premium-hero.mjs';
 import { renderDroneReviews } from './drone-reviews.mjs';
 import { droneSearchIndex, renderDroneSearch, renderDroneSearchDisclosure } from './drone-search.mjs';
 import { details, hotel } from './hotel.mjs';
+import { hotelPhotoAlts } from './hotel-photos.mjs';
 import { libertyMenuCopy } from './liberty-menu-copy.mjs';
 import { libertyWines } from './liberty-wines.mjs';
 import { localizedSeo } from './localized-seo.mjs';
@@ -87,13 +88,17 @@ function wordmark(home) {
   </a>`;
 }
 
-function media(assets) {
+function media(assets, language) {
   function url(path) {
     if (!assets.urls[path]) throw new Error(`Missing asset ${path}`);
     return assets.urls[path];
   }
 
   const imagePath = file => file.startsWith('/') ? file : '/images/' + file;
+
+  function photoAlt(photo, fallback) {
+    return language && fallback ? hotelPhotoAlts[photo.file]?.[language] ?? fallback : fallback;
+  }
 
   function image(photo, {
     alt, eager = false, sizes = '(min-width: 1000px) 48vw, 92vw', className = '',
@@ -104,11 +109,11 @@ function media(assets) {
       const source = imagePath(file);
       return `${url(source)} ${assets.photos[source].width}w`;
     });
-    return `<img${className ? ` class="${className}"` : ''} src="${url(path)}"${sources ? ` srcset="${sources.join(', ')}" sizes="${sizes}"` : ''} width="${width}" height="${height}" alt="${escape(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+    return `<img${className ? ` class="${className}"` : ''} src="${url(path)}"${sources ? ` srcset="${sources.join(', ')}" sizes="${sizes}"` : ''} width="${width}" height="${height}" alt="${escape(photoAlt(photo, alt))}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
   }
 
   const has = path => Object.hasOwn(assets.urls, path);
-  return { url, image, has };
+  return { url, image, photoAlt, has };
 }
 
 function photo(m, name, alt, extra = '') {
@@ -120,7 +125,7 @@ function roomPhoto(m, language, index, detailsPage, sizes = '(min-width: 1000px)
   const [cover, ...others] = group;
   const { gallery } = pageText[language];
   const open = (photoInfo, position, className, content) => {
-    const label = `${gallery.open} · ${photoInfo.alt[language]}`;
+    const label = `${gallery.open} · ${m.photoAlt(photoInfo, photoInfo.alt[language])}`;
     return `<a class="${className}" href="${m.url('/images/' + photoInfo.file)}" data-gallery-open="${roomIds[index]}" data-gallery-start="${position}" aria-label="${escape(label)}">${content}</a>`;
   };
 
@@ -134,7 +139,7 @@ function roomPhoto(m, language, index, detailsPage, sizes = '(min-width: 1000px)
         const thumbnail = image.file.replace('.webp', '-thumb.webp');
         return open(image, i + 1, 'room-thumbnail', m.image({
           file: thumbnail, sources: [{ file: thumbnail }, { file: image.file }],
-        }, { alt: image.alt[language], sizes: '(min-width: 1000px) 15vw, 30vw' }));
+        }, { alt: m.photoAlt(image, image.alt[language]), sizes: '(min-width: 1000px) 15vw, 30vw' }));
       }).join('')}
     </div>` : ''}
   </div>`;
@@ -149,7 +154,7 @@ function galleryMarkup(m, language, experience, roomIndex, photos) {
     ? [{ key: roomIds[index], title: t.rooms.items[index].name, photos }]
     : []);
   return `${groups.map(({ key, title, photos }) => `<template data-room-gallery="${key}" data-title="${escape(title)}">
-    ${photos.map(photo => `<a href="${m.url('/images/' + photo.file)}">${escape(photo.alt[language])}</a>`).join('')}
+    ${photos.map(photo => `<a href="${m.url('/images/' + photo.file)}">${escape(m.photoAlt(photo, photo.alt[language]))}</a>`).join('')}
   </template>`).join('')}
   <dialog class="gallery-dialog" id="room-gallery" aria-labelledby="gallery-title">
     <div class="gallery-toolbar">
@@ -451,7 +456,7 @@ function experienceGallery(language, m, page, photos, dining) {
           : featured && index === 0 ? `${wideSizes}, (min-width: 620px) 60vw, 92vw`
           : featured && index === 1 ? `${wideSizes}, (min-width: 620px) 30vw, 45vw` : smallSizes;
         return `<figure>
-          <a href="${m.url('/images/' + photo.file)}" data-gallery-open="${page}" data-gallery-start="${photos.indexOf(photo)}" aria-label="${escape(open + ' · ' + photo.alt[language])}">
+          <a href="${m.url('/images/' + photo.file)}" data-gallery-open="${page}" data-gallery-start="${photos.indexOf(photo)}" aria-label="${escape(open + ' · ' + m.photoAlt(photo, photo.alt[language]))}">
             ${m.image(photo, { alt: photo.alt[language], sizes })}
             <span class="experience-photo-icon">${icon('expand')}</span>
           </a>
@@ -533,25 +538,48 @@ function detailDirectory(items) {
 }
 
 function detailParent(page) {
-  return detailRelations[page]?.parent ?? (roomPages.includes(page) ? 'rooms' : 'offers');
+  return detailRelations[page]?.parent ?? (roomPages.includes(page) ? 'rooms' : offerPages.includes(page) ? 'offers' : 'home');
 }
 
-function breadcrumbSchema(language, page) {
-  const labels = {
-    home: { it: 'Home', en: 'Home', fr: 'Accueil', ru: 'Главная' }[language],
-    overview: locales[language].nav.hotel,
-  };
+const breadcrumbLabels = {
+  it: { home: 'Home', navigation: 'Percorso di navigazione' },
+  en: { home: 'Home', navigation: 'Breadcrumb' },
+  fr: { home: 'Accueil', navigation: 'Fil d’Ariane' },
+  ru: { home: 'Главная', navigation: 'Путь навигации' },
+};
+
+function breadcrumbTrail(language, page, routes) {
   const trail = [page];
-  for (let parent = detailParent(page); parent !== 'home'; parent = detailRelations[parent]?.parent ?? 'home') {
+  for (let parent = detailParent(page); parent !== 'home'; parent = detailParent(parent)) {
     trail.unshift(parent);
   }
   trail.unshift('home');
+  return trail.map(key => ({
+    label: key === 'home' ? breadcrumbLabels[language].home
+      : key === 'overview' ? locales[language].nav.hotel : pageLabel(language, key),
+    href: routes[key],
+  }));
+}
+
+function breadcrumbNavigation(language, trail) {
+  const items = trail.map(({ label, href }, index) => {
+    const separator = index ? '<span class="breadcrumb-separator" aria-hidden="true">›</span>' : '';
+    const item = index === trail.length - 1 ? `<span aria-current="page">${escape(label)}</span>`
+      : `<a href="${escape(href)}">${escape(label)}</a>`;
+    return `<li>${separator}${item}</li>`;
+  });
+  return `<nav class="breadcrumbs" aria-label="${escape(breadcrumbLabels[language].navigation)}">
+    <ol class="wrap breadcrumbs-list" role="list">${items.join('')}</ol>
+  </nav>`;
+}
+
+function breadcrumbSchema(trail) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: trail.map((key, index) => ({
-      '@type': 'ListItem', position: index + 1, name: labels[key] ?? pageLabel(language, key),
-      item: hotel.site + routeFor(language, key),
+    itemListElement: trail.map(({ label, href }, index) => ({
+      '@type': 'ListItem', position: index + 1, name: label,
+      item: hotel.site + href,
     })),
   };
 }
@@ -609,7 +637,7 @@ function libertyMenu(language) {
   </section>`;
 }
 
-function detailPage(language, m, routes, page, localizedPath, detail, delivery, premiumDrone) {
+function detailPage(language, m, routes, page, localizedPath, detail, { delivery, premiumDrone, breadcrumbs }) {
   const t = locales[language];
   const l = pageText[language];
   const { related: relatedTitle, gallery, call, email } = detailLabels[language];
@@ -639,7 +667,7 @@ function detailPage(language, m, routes, page, localizedPath, detail, delivery, 
     <header class="detail-hero${photoMarkup ? ' detail-hero--photo' : ''}">
       <div class="wrap detail-hero-inner">
         <div class="detail-copy">
-          ${link(routes[parent], pageLabel(language, parent), 'detail-parent text-link', 'left')}
+          ${breadcrumbs ? '' : link(routes[parent], pageLabel(language, parent), 'detail-parent text-link', 'left')}
           <h1>${escape(detail.title)}</h1>
           <p class="detail-intro">${escape(detail.intro ?? detail.description)}</p>
           ${isMenu ? `<div class="detail-actions">
@@ -667,8 +695,8 @@ function detailPage(language, m, routes, page, localizedPath, detail, delivery, 
         ${isRoom ? `<section class="detail-section">
           <h2>${escape(gallery)}</h2>
           <div class="room-thumbnails">
-            ${photos.map((photo, index) => `<a class="room-thumbnail" href="${m.url('/images/' + photo.file)}" data-gallery-open="${roomIds[roomIndex]}" data-gallery-start="${index + 1}" aria-label="${escape(`${l.gallery.open} · ${photo.alt[language]}`)}">
-              ${m.image({ file: photo.file.replace('.webp', '-thumb.webp') }, { alt: photo.alt[language] })}
+            ${photos.map((photo, index) => `<a class="room-thumbnail" href="${m.url('/images/' + photo.file)}" data-gallery-open="${roomIds[roomIndex]}" data-gallery-start="${index + 1}" aria-label="${escape(`${l.gallery.open} · ${m.photoAlt(photo, photo.alt[language])}`)}">
+              ${m.image({ file: photo.file.replace('.webp', '-thumb.webp') }, { alt: m.photoAlt(photo, photo.alt[language]) })}
             </a>`).join('')}
           </div>
         </section>` : ''}
@@ -823,6 +851,9 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
     return review ? proposalPath(proposal, route) : route;
   };
   const r = Object.fromEntries(Object.keys(paths[language]).map(pane => [pane, localizedPath(language, pane)]));
+  const breadcrumbs = isIndexable(page) && page !== 'home' && (!review || standardDrone || premiumDrone)
+    ? breadcrumbTrail(language, page, r) : null;
+  if (breadcrumbs) themeStyles.push('/themes/breadcrumbs.css');
   const delivery = enquiryDelivery({ review, useResend: review && !theme });
   const context = { review, delivery };
   const detail = page === 'cookies' ? cookiesFor(language, context)
@@ -865,9 +896,9 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   const socialPath = diningPage ? `/social-${diningPage}.jpg` : roomCover ? roomSocialPath(roomCover) : '/social.jpg';
   const social = socialOrigin + m.url(socialPath);
   const socialPhoto = diningPage ? experiencePhotos[diningPage][0] : roomCover ?? heroPhotos;
-  const socialAlt = escape(socialPhoto.alt[language]);
+  const socialAlt = escape(m.photoAlt(socialPhoto, socialPhoto.alt[language]));
   const font = language === 'ru' ? '/fonts/cormorant-normal-cyrillic.woff2' : '/fonts/cormorant-normal.woff2';
-  const schema = canonical && (page === 'home' ? hotelSchema(m, language, meta.description) : breadcrumbSchema(language, page));
+  const schema = canonical && (breadcrumbs ? breadcrumbSchema(breadcrumbs) : hotelSchema(m, language, meta.description));
   const bodyClass = [
     immersiveDrone && 'drone-home', premiumDrone && 'drone-premium',
     standardDrone && 'drone-standard', sharedHome && 'home-layout',
@@ -945,7 +976,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
       </div>`}
     </div>
   </header>
-  <main id="main" tabindex="-1">${isDetail ? detailPage(language, m, r, page, localizedPath, detail, delivery, premiumDrone)
+  <main id="main" tabindex="-1">${breadcrumbs ? `\n  ${breadcrumbNavigation(language, breadcrumbs)}\n  ` : ''}${isDetail ? detailPage(language, m, r, page, localizedPath, detail, { delivery, premiumDrone, breadcrumbs })
     : page === 'privacy' ? privacyPage(language, context)
     : isExperience ? experiencePage(language, m, r, page, photos, { cover: premiumSolarium ? solarium : undefined, premiumDrone })
       : premiumDroneHome ? premiumHome(language, m, r) : panes[page](language, m, r, theme, { archive, premiumDrone, autoReviews, standardDroneHome })}</main>
@@ -1001,19 +1032,12 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
 </html>`;
 }
 
-function sitemap(indexedPages, m) {
-  const galleries = [
-    ...Object.keys(diningPhotos).map(page => [page, experiencePhotos[page]]),
-    ['rooms', roomPhotos.map(([cover]) => cover)],
-    ...roomPages.map((page, index) => [page, roomPhotos[index]]),
-  ];
-  const imagesByRoute = new Map(languages.flatMap(language =>
-    galleries.map(([page, photos]) => [routeFor(language, page), photos])));
+function sitemap(indexedPages, imagesByPage) {
   const entries = [...indexedPages].map(([route, alternates]) => {
     const alternate = alternates
       .map(([code, url]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${escape(url)}"/>`).join('\n');
-    const images = (imagesByRoute.get(route) ?? []).map(photo =>
-      `\n    <image:image><image:loc>${escape(hotel.site + m.url('/images/' + photo.file))}</image:loc></image:image>`).join('');
+    const images = (imagesByPage.get(route) ?? []).map(photo =>
+      `\n    <image:image><image:loc>${escape(hotel.site + photo)}</image:loc></image:image>`).join('');
     return `  <url>
     <loc>${escape(hotel.site + route)}</loc>
 ${alternate}${images}
@@ -1056,6 +1080,7 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
   const searchPrefixes = theme === droneProposal ? [''] : reviewThemes.includes(droneProposal)
     ? [proposalPath(droneProposal, ''), droneV2Path] : [];
   for (const language of languages) {
+    const hotelMedia = media(assets, language);
     const home = routeFor(language, 'home');
     for (const prefix of searchPrefixes) {
       searchIndexes.set(droneSearchIndex(prefix + home), searchEntries(language, prefix));
@@ -1069,15 +1094,17 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
     for (const [page, route] of Object.entries(paths[language])) {
       if (review) {
         for (const proposal of reviewThemes) {
-          documents.set(proposalPath(proposal, route), render(language, page, m, { review, reviewThemes, proposal }));
+          const currentMedia = proposal === droneProposal ? hotelMedia : m;
+          documents.set(proposalPath(proposal, route), render(language, page, currentMedia, { review, reviewThemes, proposal }));
           if (proposal === droneProposal) {
             for (const droneVersionPath of [droneV1Path, droneV2Path]) {
-              documents.set(droneVersionPath + route, render(language, page, m, { review, reviewThemes, proposal, droneVersionPath }));
+              const versionMedia = droneVersionPath === droneV2Path ? hotelMedia : m;
+              documents.set(droneVersionPath + route, render(language, page, versionMedia, { review, reviewThemes, proposal, droneVersionPath }));
             }
           }
         }
       } else {
-        documents.set(route, render(language, page, m, { proposal: theme }));
+        documents.set(route, render(language, page, hotelMedia, { proposal: theme }));
         if (isIndexable(page)) indexedPages.set(route, languageAlternates(page));
       }
     }
@@ -1096,7 +1123,13 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
     }
   }
   if (review) documents.set('/proposte/', renderReview(m, reviewThemes));
-  await validateSite(documents, new Set([...Object.values(assets.urls), ...searchIndexes.keys(), '/api/enquiry']), review ? 'http://localhost' : hotel.site, { indexedPages, review });
+  const photoAssets = new Set(Object.keys(assets.photos)
+    .filter(path => (path.startsWith('/images/') || path.startsWith('/themes/')) && path !== '/images/sanremo-map.webp')
+    .map(path => assets.urls[path]));
+  const siteAssets = new Set([...Object.values(assets.urls), ...searchIndexes.keys(), '/api/enquiry']);
+  const imagesByPage = await validateSite(documents, siteAssets, review ? 'http://localhost' : hotel.site, {
+    indexedPages, review, photoAssets,
+  });
   await Promise.all([...documents].map(async ([route, html]) => {
     const filename = join(directory, route, route.endsWith('/') ? 'index.html' : '');
     await mkdir(dirname(filename), { recursive: true });
@@ -1109,7 +1142,7 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
   } else {
     await mkdir(join(directory, 'api'), { recursive: true });
     await Promise.all([
-      writeFile(join(directory, 'sitemap.xml'), sitemap(indexedPages, m)),
+      writeFile(join(directory, 'sitemap.xml'), sitemap(indexedPages, imagesByPage)),
       writeFile(join(directory, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${hotel.site}/sitemap.xml\n`),
       writeFile(join(directory, '.htaccess'), apacheRedirects()),
       copyFile(new URL('../server/enquiry.php', import.meta.url), join(directory, 'api/enquiry.php')),

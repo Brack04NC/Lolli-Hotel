@@ -1,0 +1,60 @@
+.breadcrumbs {
+  color: var(--subtle);
+  background: var(--paper);
+  border-block-end: 1px solid var(--rule);
+}
+
+.breadcrumbs-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .45rem;
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .86rem;
+  line-height: 1.4;
+}
+
+.breadcrumbs-list > li {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.breadcrumb-separator {
+  flex: none;
+  font-size: 1.12em;
+  line-height: 1;
+}
+
+.breadcrumbs-list :is(a, [aria-current="page"]) {
+  display: grid;
+  align-content: center;
+  min-inline-size: 0;
+  padding-block: .3rem;
+  color: var(--ink);
+}
+
+.breadcrumbs-list a {
+  min-block-size: 44px;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.breadcrumbs-list a:hover {
+  color: var(--accent-dark);
+}
+
+.breadcrumbs-list a:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 2px;
+}
+
+.breadcrumbs-list [aria-current="page"] {
+  min-block-size: 32px;
+  font-weight: 600;
+}
