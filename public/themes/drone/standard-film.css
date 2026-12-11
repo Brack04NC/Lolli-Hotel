@@ -8,6 +8,22 @@
 }
 
 @media (min-width: 900px) {
+  .standard-drone-hero .standard-drone-location {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+  }
+
+  .standard-drone-hero .standard-drone-location::after {
+    position: absolute;
+    z-index: -1;
+    inset: -.35rem -.6rem;
+    content: '';
+    background: #111914cc;
+    filter: blur(.45rem);
+    pointer-events: none;
+  }
+
   .standard-drone-hero .premium-hero-copy {
     padding-bottom: clamp(44px, 5svh, 3.6rem);
   }
