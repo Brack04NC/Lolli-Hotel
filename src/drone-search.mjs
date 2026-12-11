@@ -25,6 +25,16 @@ export function droneSearchIndex(home) {
   return home + 'search-index.json';
 }
 
+export function renderDroneSearchDisclosure(language, home) {
+  const { label } = copy[language];
+  return `<details class="standard-search" data-disclosure>
+          <summary aria-label="${label}">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          </summary>
+          <div class="standard-search-panel">${renderDroneSearch(language, home)}</div>
+        </details>`;
+}
+
 export function renderDroneSearch(language, home) {
   const { label, submit, loading, count, empty, error } = copy[language];
   return `<div class="drone-search" data-drone-search="${droneSearchIndex(home)}" hidden>

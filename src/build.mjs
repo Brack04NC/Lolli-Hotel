@@ -15,7 +15,7 @@ import { renderDroneAmenities } from './drone-amenities.mjs';
 import { renderDronePremiumContent } from './drone-premium-content.mjs';
 import { premiumHero, renderPremiumHero } from './drone-premium-hero.mjs';
 import { renderDroneReviews } from './drone-reviews.mjs';
-import { droneSearchIndex, renderDroneSearch } from './drone-search.mjs';
+import { droneSearchIndex, renderDroneSearch, renderDroneSearchDisclosure } from './drone-search.mjs';
 import { details, hotel } from './hotel.mjs';
 import { libertyMenuCopy } from './liberty-menu-copy.mjs';
 import { libertyWines } from './liberty-wines.mjs';
@@ -774,7 +774,7 @@ function isIndexable(page) {
   return page !== 'notFound' && !noIndexPages.has(page);
 }
 
-function searchEntries(language, review) {
+function searchEntries(language, prefix) {
   return Object.entries(paths[language]).filter(([page]) => isIndexable(page)).map(([page, route]) => {
     const detail = detailPages[language][page];
     const experience = experienceCopy[language].pages[page];
@@ -782,7 +782,7 @@ function searchEntries(language, review) {
     const sections = detail?.sections?.flatMap(({ heading, paragraphs = [], items = [] }) =>
       [heading, ...paragraphs, ...items]) ?? [];
     return {
-      href: review ? droneV2Path + route : route,
+      href: prefix + route,
       title: page === 'home' ? hotel.name : pageLabel(language, page) ?? title,
       description,
       text: [...sections, ...(experience?.body ?? []), ...(experience?.highlights ?? []).flatMap(({ label, text }) => [label, text])].join(' '),
@@ -800,7 +800,8 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   const autoReviews = immersiveDrone && droneVersionPath !== droneV1Path;
   const premiumDrone = drone && !archive && (!review || droneVersionPath === droneV2Path);
   const premiumDroneHome = currentHome && premiumDrone;
-  const standardDroneHome = immersiveDrone && review && !droneVersionPath;
+  const standardDrone = drone && review && !archive && !droneVersionPath;
+  const standardDroneHome = currentHome && standardDrone;
   const filmScript = premiumDroneHome || standardDroneHome ? premiumHero.script : page === 'home' && theme?.film?.script;
   const sharedHome = currentHome && !drone;
   const desktopArchive = archive && drone;
@@ -811,6 +812,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   if (autoReviews) themeStyles.push(droneAutoReviews.stylesheet);
   if (sharedHome) themeStyles.push('/themes/home-layout.css');
   if (premiumDrone) themeStyles.push(dronePremium.navigationStyles, dronePremium.searchStyles, dronePremium.footerStyles);
+  if (standardDrone) themeStyles.push('/themes/drone/standard-search.css');
   if (premiumDroneHome) themeStyles.push(premiumHero.stylesheet, dronePremium.chaptersStyles);
   if (standardDroneHome) themeStyles.push(premiumHero.stylesheet, '/themes/drone/standard-film.css');
   const localizedPath = (code, pane) => {
@@ -918,7 +920,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   <script src="${m.url('/themes/review.js')}" defer></script>` : ''}
   ${themeStyles.map(path => `<link rel="stylesheet" href="${m.url(path)}">`).join('\n  ')}
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>` : ''}
-  <script src="${m.url('/site.js')}" defer></script>${premiumDrone ? `\n  <script src="${m.url(dronePremium.searchScript)}" defer></script>` : ''}
+  <script src="${m.url('/site.js')}" defer></script>${premiumDrone || standardDrone ? `\n  <script src="${m.url(dronePremium.searchScript)}" defer></script>` : ''}
   ${hasBookingForm ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${premiumDrone && hasBookingForm ? `\n  <script src="${m.url(dronePremium.bookingScript)}" defer></script>` : ''}${filmScript ? `\n  <script src="${m.url(filmScript)}" defer></script>` : ''}${premiumDroneHome ? `\n  <script src="${m.url(dronePremium.chaptersScript)}" defer></script>` : ''}${autoReviews ? `\n  <script src="${m.url(droneAutoReviews.script)}" defer></script>` : currentHome ? `\n  <script src="${m.url(droneProposal.reviewsScript)}" defer></script>` : ''}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
@@ -933,7 +935,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
       ${link(booking, premiumLabels[language].book, 'button header-book', 'down')}` : `
       ${wordmark(r.home)}
       <nav class="desktop-nav" aria-label="${escape(t.ui.menu)}">${navigation}</nav>
-      <div class="header-actions">
+      <div class="header-actions">${standardDrone ? `\n        ${renderDroneSearchDisclosure(language, r.home)}` : ''}
         ${languageMenu}
         ${link(booking, t.booking.action, 'button header-book', hasBookingForm ? 'down' : 'arrow')}
         ${mobileMenu}
@@ -1048,11 +1050,12 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
   const documents = new Map();
   const indexedPages = new Map();
   const searchIndexes = new Map();
+  const searchPrefixes = theme === droneProposal ? [''] : reviewThemes.includes(droneProposal)
+    ? [proposalPath(droneProposal, ''), droneV2Path] : [];
   for (const language of languages) {
     const home = routeFor(language, 'home');
-    if (theme === droneProposal || reviewThemes.includes(droneProposal)) {
-      const localHome = review ? droneV2Path + home : home;
-      searchIndexes.set(droneSearchIndex(localHome), searchEntries(language, review));
+    for (const prefix of searchPrefixes) {
+      searchIndexes.set(droneSearchIndex(prefix + home), searchEntries(language, prefix));
     }
     for (const proposal of reviewThemes) {
       const archive = { review, reviewThemes, proposal, archive: true };
