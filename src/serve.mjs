@@ -7,7 +7,7 @@ import { constants, createBrotliCompress, createGzip } from 'node:zlib';
 import { build, output, reviewOutput } from './build.mjs';
 import { securityHeaders } from './headers.mjs';
 import { handleEnquiryNode } from './enquiry-server.mjs';
-import { archivePath, baselineProposal, droneProposal, droneV1Path, proposalPath, proposals } from './proposals.mjs';
+import { archivePath, baselineProposal, droneProposal, droneV1Path, droneV2Path, proposalPath, proposals } from './proposals.mjs';
 import { languageForRequest, legacyTarget, paths, routeFor } from './routes.mjs';
 
 const port = Number(process.env.PORT ?? 3000);
@@ -36,6 +36,7 @@ const reviewHomes = [
   ...[...proposals, droneProposal].map(theme => proposalPath(theme, '')),
   ...[baselineProposal, ...proposals, droneProposal].map(theme => archivePath(theme, '')),
   droneV1Path,
+  droneV2Path,
 ].flatMap(prefix => Object.keys(paths).map(language => prefix + routeFor(language, 'home')))
   .sort((a, b) => b.length - a.length);
 

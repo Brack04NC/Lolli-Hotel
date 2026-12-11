@@ -1,5 +1,5 @@
 import { parse } from 'parse5';
-import { archivePath, baselineProposal, droneProposal, droneV1Path, proposalPath, proposals } from './proposals.mjs';
+import { archivePath, baselineProposal, droneProposal, droneV1Path, droneV2Path, proposalPath, proposals } from './proposals.mjs';
 import { paths } from './routes.mjs';
 
 const linkAttributes = new Set(['href', 'src', 'action', 'poster', 'data-film-source', 'data-film-compact', 'data-drone-search']);
@@ -52,10 +52,11 @@ export async function validateSite(documents, assets, origin, { indexedPages, re
     const footerLinks = footer ? elements(footer).filter(node => node.tagName === 'a').map(node => attributes(node).href) : [];
     const theme = review && [...proposals, droneProposal].find(proposal =>
       path.startsWith(proposalPath(proposal, '/')) || path.startsWith(archivePath(proposal, '/')));
+    const droneVersionPath = review && [droneV1Path, droneV2Path].find(prefix => path.startsWith(prefix + '/'));
     if (paths[lang]) {
       for (const page of ['legal', 'privacy', 'cookies']) {
-        const target = review && path.startsWith(droneV1Path + '/')
-          ? droneV1Path + paths[lang][page]
+        const target = droneVersionPath
+          ? droneVersionPath + paths[lang][page]
           : proposalPath(theme || baselineProposal, paths[lang][page]);
         if (!footerLinks.includes(target)) failures.push(`${path} lacks the localized footer link to ${target}`);
       }

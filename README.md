@@ -14,7 +14,7 @@ npm run build
 
 `npm run review` avvia il sito di confronto al percorso `/proposte/`. Lo slider permette di passare tra **Riviera Blu**, **Palazzo Liberty**, **Brezza**, **Arrivo dal mare** e la **Versione di partenza**, disponibile alla radice. Il selettore conserva pagina e lingua quando si passa da una proposta all’altra.
 
-Arrivo dal mare mostra il form Ericsoft subito dopo il filmato e collega la reception sotto il modulo. Nelle altre proposte la fascia con il mare, le indicazioni e la reception precede il form. Il pulsante di disponibilità in testata porta al form. Ogni proposta usa la propria copertina, palette e animazioni.
+La versione `v2` di Arrivo dal mare mostra il form Ericsoft subito dopo il filmato e collega la reception sotto il modulo. Ogni proposta usa la propria copertina, palette e animazioni.
 
 | Proposta | Homepage nel confronto | Homepage precedente |
 | --- | --- | --- |
@@ -24,13 +24,13 @@ Arrivo dal mare mostra il form Ericsoft subito dopo il filmato e collega la rece
 | Brezza | `/proposte/brezza/` | `/proposte/archivio/brezza/` |
 | Arrivo dal mare | `/proposte/drone/` | `/proposte/drone/v1/` e `/proposte/drone/desktop/` |
 
-I percorsi indicati aprono l’italiano. Aggiungi `en/`, `fr/` o `ru/` per aprire un’altra lingua. Gli archivi base, Riviera, Liberty, Brezza e Drone desktop conservano le rispettive home. L’archivio Drone `v1` comprende anche le pagine interne e riproduce la proposta del commit `7cce87f`.
+I percorsi indicati aprono l’italiano. Aggiungi `en/`, `fr/` o `ru/` per aprire un’altra lingua. Gli archivi base, Riviera, Liberty, Brezza e Drone desktop conservano le rispettive home. `/proposte/drone/` e `/proposte/drone/v1/` mostrano la proposta del commit `7cce87f`. La versione in lavorazione si trova su `/proposte/drone/v2/`. Tutti e tre i percorsi comprendono le pagine interne nelle quattro lingue.
 
 `npm run build:review` genera `dist-review/` con le proposte e la pagina di confronto. L’anteprima è marcata `noindex` e rimane separata da `dist/`, che usa il tema di partenza.
 
-**Arrivo dal mare** apre con una ripresa continua ricavata dagli ultimi secondi del filmato del repository. Il visitatore può aprire l’estratto originale di 23,32 secondi dal link «Guarda il volo completo». Le risorse si trovano in `public/themes/drone/`. Il video breve parte una volta senza audio e il comando permette di riprodurlo o metterlo in pausa. La foto di copertina resta visibile con movimento ridotto, risparmio dati o riproduzione automatica bloccata. Il tema Drone standalone mantiene la stessa home e le stesse pagine interne, senza barra di confronto. La build ordinaria esclude i video Drone.
+**Arrivo dal mare v2** apre con una ripresa continua ricavata dagli ultimi secondi del filmato del repository. Il visitatore può aprire l’estratto originale di 23,32 secondi dal link «Guarda il volo completo». Le risorse si trovano in `public/themes/drone/`. Il video breve parte una volta senza audio e il comando permette di riprodurlo o metterlo in pausa. La foto di copertina resta visibile con movimento ridotto, risparmio dati o riproduzione automatica bloccata. Il tema Drone standalone genera la versione `v2` senza barra di confronto. La build ordinaria esclude i video Drone.
 
-La pagina Solarium di Arrivo dal mare usa la copertina e le sette foto distinte della [galleria ufficiale del Lolli Palace Hotel](https://www.lollihotel.it/solarium-lolli-hotel-sanremo/).
+La pagina Solarium di Arrivo dal mare `v2` usa la copertina e le sette foto distinte della [galleria ufficiale del Lolli Palace Hotel](https://www.lollihotel.it/solarium-lolli-hotel-sanremo/).
 
 - `src/content.mjs`, `src/hotel.mjs` e `src/privacy.mjs` contengono i testi localizzati, i dati dell’hotel e l’informativa.
 - `src/room-photos.mjs` associa le foto ufficiali alle camere, con testi alternativi in quattro lingue. La facciata in testata proviene dall’[originale del sito ufficiale](https://www.lollihotel.it/wp-content/uploads/2016/07/facciata-lolli-hotel-sanremo.jpg). Le gallerie delle camere provengono dalle schede ufficiali elencate in `src/hotel.mjs`. La mappa usa dati [OpenStreetMap](https://www.openstreetmap.org/copyright).

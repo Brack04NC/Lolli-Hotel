@@ -21,7 +21,7 @@ import { libertyMenuCopy } from './liberty-menu-copy.mjs';
 import { libertyWines } from './liberty-wines.mjs';
 import { localizedSeo } from './localized-seo.mjs';
 import { cookiesFor, privacyFor, privacyTexts } from './privacy.mjs';
-import { archivePath, baselineProposal, dronePremium, droneProposal, droneV1Path, proposalPath, proposals, solarium } from './proposals.mjs';
+import { archivePath, baselineProposal, dronePremium, droneProposal, droneV1Path, droneV2Path, proposalPath, proposals, solarium } from './proposals.mjs';
 import { droneDesktopLink, renderReview, renderReviewBar, reviewNavigationLabel } from './review.mjs';
 import { heroPhotos, roomPhotos, roomSocialPath } from './room-photos.mjs';
 import { paths, routeFor } from './routes.mjs';
@@ -776,7 +776,7 @@ function searchEntries(language, review) {
     const sections = detail?.sections?.flatMap(({ heading, paragraphs = [], items = [] }) =>
       [heading, ...paragraphs, ...items]) ?? [];
     return {
-      href: review ? proposalPath(droneProposal, route) : route,
+      href: review ? droneV2Path + route : route,
       title: page === 'home' ? hotel.name : pageLabel(language, page) ?? title,
       description,
       text: [...sections, ...(experience?.body ?? []), ...(experience?.highlights ?? []).flatMap(({ label, text }) => [label, text])].join(' '),
@@ -784,14 +784,14 @@ function searchEntries(language, review) {
   });
 }
 
-function render(language, page, m, { review = false, reviewThemes = [], proposal, archive = false, droneV1 = false } = {}) {
+function render(language, page, m, { review = false, reviewThemes = [], proposal, archive = false, droneVersionPath } = {}) {
   const t = locales[language];
   const l = pageText[language];
   const theme = proposal?.key === baselineProposal.key ? undefined : proposal;
   const currentHome = page === 'home' && !archive;
   const drone = theme?.key === droneProposal.key;
   const immersiveDrone = currentHome && drone;
-  const premiumDrone = drone && !archive && !droneV1;
+  const premiumDrone = drone && !archive && (!review || droneVersionPath === droneV2Path);
   const premiumDroneHome = currentHome && premiumDrone;
   const sharedHome = currentHome && !drone;
   const desktopArchive = archive && drone;
@@ -804,7 +804,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   if (premiumDroneHome) themeStyles.push(premiumHero.stylesheet, dronePremium.chaptersStyles);
   const localizedPath = (code, pane) => {
     const route = routeFor(code, pane);
-    if (droneV1) return droneV1Path + route;
+    if (droneVersionPath) return droneVersionPath + route;
     if (archive && pane === 'home') return archivePath(proposal, route);
     return review ? proposalPath(proposal, route) : route;
   };
@@ -840,7 +840,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   </details>`;
   const comparisons = reviewThemes.map(candidate => ({
     name: candidate.name,
-    href: (archive || droneV1) && candidate === proposal
+    href: (archive || droneVersionPath) && candidate === proposal
       ? localizedPath(language, archive || page === 'notFound' ? 'home' : page)
       : proposalPath(candidate, routeFor(language, page === 'notFound' ? 'home' : page)),
     current: candidate.key === proposal?.key,
@@ -1041,7 +1041,7 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
   for (const language of languages) {
     const home = routeFor(language, 'home');
     if (theme === droneProposal || reviewThemes.includes(droneProposal)) {
-      const localHome = review ? proposalPath(droneProposal, home) : home;
+      const localHome = review ? droneV2Path + home : home;
       searchIndexes.set(droneSearchIndex(localHome), searchEntries(language, review));
     }
     for (const proposal of reviewThemes) {
@@ -1055,7 +1055,9 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
         for (const proposal of reviewThemes) {
           documents.set(proposalPath(proposal, route), render(language, page, m, { review, reviewThemes, proposal }));
           if (proposal === droneProposal) {
-            documents.set(droneV1Path + route, render(language, page, m, { review, reviewThemes, proposal, droneV1: true }));
+            for (const droneVersionPath of [droneV1Path, droneV2Path]) {
+              documents.set(droneVersionPath + route, render(language, page, m, { review, reviewThemes, proposal, droneVersionPath }));
+            }
           }
         }
       } else {
@@ -1068,7 +1070,9 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
       for (const proposal of reviewThemes) {
         documents.set(proposalPath(proposal, home) + '404.html', render(language, 'notFound', m, { review, reviewThemes, proposal }));
         if (proposal === droneProposal) {
-          documents.set(droneV1Path + home + '404.html', render(language, 'notFound', m, { review, reviewThemes, proposal, droneV1: true }));
+          for (const droneVersionPath of [droneV1Path, droneV2Path]) {
+            documents.set(droneVersionPath + home + '404.html', render(language, 'notFound', m, { review, reviewThemes, proposal, droneVersionPath }));
+          }
         }
       }
     } else {
