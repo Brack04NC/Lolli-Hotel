@@ -20,14 +20,30 @@
 [data-drone-reviews-auto] .drone-review-rating {
   order: -1;
   margin-block-end: .8rem;
-  color: #8c510d;
+  color: #9c6019;
   font: 600 clamp(1.35rem, 2vw, 1.65rem)/1 system-ui, sans-serif;
   letter-spacing: .13em;
-  text-shadow:
-    0 0 .1em #ffe6a1,
-    0 0 .28em rgb(255 179 36 / .76),
-    0 0 .62em rgb(243 157 27 / .45);
   white-space: nowrap;
+}
+
+@supports (background-clip: text) and (-webkit-text-stroke: 1px currentColor) {
+  [data-drone-reviews-auto] .drone-review-rating span {
+    display: inline-block;
+    background: linear-gradient(180deg, #ffe9a7 12%, #edb849 55%, #c37b1d 88%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: .6px #935313;
+    filter: drop-shadow(0 0 .1em #ffdf97) drop-shadow(0 0 .26em rgb(241 164 37 / .57));
+  }
+}
+
+@media (forced-colors: active) {
+  [data-drone-reviews-auto] .drone-review-rating span {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke: 0;
+    filter: none;
+  }
 }
 
 [data-drone-reviews-auto] .drone-review-card :is(blockquote, .drone-review-summary) {
