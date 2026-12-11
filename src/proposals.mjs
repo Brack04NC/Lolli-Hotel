@@ -102,6 +102,11 @@ export const droneDesktopPath = '/proposte/drone/desktop';
 export const droneV1Path = '/proposte/drone/v1';
 export const droneV2Path = '/proposte/drone/v2';
 
+export const droneAutoReviews = {
+  stylesheet: '/themes/drone/review-carousel.css',
+  script: '/themes/drone/review-carousel.js',
+};
+
 export const dronePremium = {
   footerStyles: '/themes/drone/premium-footer.css',
   searchStyles: '/themes/drone/search.css',

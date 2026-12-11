@@ -175,7 +175,7 @@ export function renderDronePremiumContent(language, m, routes, { roomPhoto, link
       </article>
     </div>
   </section>
-  ${renderDroneReviews(language, { carousel: true })}
+  ${renderDroneReviews(language, { auto: true })}
   <section class="drone-chapter drone-location" id="location" aria-labelledby="location-title">
     <div class="drone-chapter-wrap">
       <div class="drone-chapter-copy">

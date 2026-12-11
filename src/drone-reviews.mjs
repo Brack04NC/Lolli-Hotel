@@ -77,7 +77,7 @@ function renderCard(review, language, labels, languageNames, dates) {
   </li>`;
 }
 
-export function renderDroneReviews(language, { carousel = false } = {}) {
+export function renderDroneReviews(language, { auto = false } = {}) {
   const labels = copy[language];
   const guestReviews = currentGuestReviews();
   const sourceLinks = `<ul class="drone-review-sources" aria-label="${labels.sources}">
@@ -89,24 +89,26 @@ export function renderDroneReviews(language, { carousel = false } = {}) {
   }
   const languageNames = new Intl.DisplayNames(language, { type: 'language' });
   const dates = new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const track = `<ul class="drone-review-track" id="drone-review-track" data-drone-review-track tabindex="0" role="list" aria-labelledby="drone-reviews-title">
+  const track = `<ul class="drone-review-track" id="drone-review-track" data-drone-review-track${auto ? '' : ' tabindex="0"'} role="list" aria-labelledby="drone-reviews-title">
         ${guestReviews.map(review => renderCard(review, language, labels, languageNames, dates)).join('\n      ')}
       </ul>`;
-  const rotate = `<button type="button" data-drone-review-pause data-label-play="${labels.play}" data-label-pause="${labels.pause}" aria-controls="drone-review-track">${labels.pause}</button>`;
-  const controls = `<div class="drone-review-controls" data-drone-review-controls hidden>
-        ${carousel ? rotate + '\n        ' : ''}<button type="button" data-drone-review-prev aria-controls="drone-review-track" aria-label="${labels.previous}">←</button>
+  const status = `<span class="visually-hidden" role="status" data-drone-review-status="${labels.position}"></span>`;
+  const controls = auto ? status : `<div class="drone-review-controls" data-drone-review-controls hidden>
+        <button type="button" data-drone-review-prev aria-controls="drone-review-track" aria-label="${labels.previous}">←</button>
         <span data-drone-review-position>1 / ${guestReviews.length}</span>
-        <button type="button" data-drone-review-next aria-controls="drone-review-track" aria-label="${labels.next}">→</button>${carousel ? '' : '\n        ' + rotate}
-        <span class="visually-hidden" role="status" data-drone-review-status="${labels.position}"></span>
+        <button type="button" data-drone-review-next aria-controls="drone-review-track" aria-label="${labels.next}">→</button>
+        <button type="button" data-drone-review-pause data-label-play="${labels.play}" data-label-pause="${labels.pause}" aria-controls="drone-review-track">${labels.pause}</button>
+        ${status}
       </div>`;
-  return `<section class="section drone-reviews" data-drone-reviews${carousel ? ' data-drone-reviews-carousel' : ''} aria-labelledby="drone-reviews-title">
+  return `<section class="section drone-reviews" data-drone-reviews${auto ? ' data-drone-reviews-auto' : ''} aria-labelledby="drone-reviews-title">
     <div class="wrap">
       <div class="drone-review-intro">
         <h2 id="drone-reviews-title">${labels.heading}</h2>
         <p>${labels.selection}</p>
         ${sourceLinks}
       </div>
-      ${carousel ? controls + '\n      ' + track : track + '\n      ' + controls}
+      ${track}
+      ${controls}
     </div>
   </section>`;
 }

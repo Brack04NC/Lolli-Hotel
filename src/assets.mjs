@@ -7,7 +7,7 @@ import sharp from 'sharp';
 import { diningPhotos, experiencePhotos } from './experience-photos.mjs';
 import { premiumHero } from './drone-premium-hero.mjs';
 import { guidePhotos } from './guide-photos.mjs';
-import { dronePremium, droneProposal, solarium } from './proposals.mjs';
+import { droneAutoReviews, dronePremium, droneProposal, solarium } from './proposals.mjs';
 import { roomPhotos, roomSocialPath } from './room-photos.mjs';
 
 const imageExtensions = new Set(['.webp', '.jpg', '.jpeg', '.png', '.avif', '.gif']);
@@ -73,6 +73,7 @@ export async function prepareAssets(publicDir, outDir, { review = false, theme }
     droneProposal.reviewsScript,
     ...(theme?.key === droneProposal.key ? [] : ['/themes/home-layout.css']),
     ...(theme?.key === droneProposal.key ? [
+      ...Object.values(droneAutoReviews),
       ...Object.values(dronePremium),
       ...premiumHero.assets,
       ...solarium.sources.map(({ file }) => file),
