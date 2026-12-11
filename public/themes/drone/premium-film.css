@@ -1,4 +1,9 @@
 :where(html[data-theme="drone"] body.drone-home) .premium-hero {
+  --film-gutter: max(var(--edge), var(--safe-inline), calc((100% - 1312px) / 2));
+  --film-control-bottom: clamp(1.05rem, 3.2svh, 2.2rem);
+  --film-height: clamp(26rem, 65svh, 44rem);
+  --film-shadow-width: 40%;
+  position: relative;
   display: grid;
   grid-template-areas: 'hero';
   isolation: isolate;
@@ -9,7 +14,7 @@
 :where(html[data-theme="drone"] body.drone-home) .premium-hero-media {
   position: relative;
   grid-area: hero;
-  height: clamp(26rem, 65svh, 44rem);
+  height: var(--film-height);
   overflow: hidden;
   background: #27403a;
 }
@@ -20,8 +25,8 @@
   inset: 0;
   content: '';
   background:
-    radial-gradient(ellipse 42% 71% at 8% 100%, #081c17eb 0%, #081c17aa 40%, transparent 100%),
-    linear-gradient(to top, #081c176e, transparent 31%);
+    radial-gradient(ellipse var(--film-shadow-width) 67% at calc(var(--film-gutter) + 4rem) 99%, #111914e8, #111914b8 32%, #11191475 75%, transparent),
+    linear-gradient(to top, #11191476, transparent 24%);
   pointer-events: none;
 }
 
@@ -31,17 +36,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 12%;
+  /* The 16:9 frame is 56.25vw tall at full width. Keep its façade in shallow crops. */
+  object-position: center min(0px, calc((var(--film-height) - 56.25vw) * .08), calc(var(--film-height) - 41.875vw));
+  filter: brightness(1.055) saturate(1.055);
 }
 
 :where(html[data-theme="drone"] body.drone-home) .premium-hero-film {
   opacity: 0;
-  transition: opacity 180ms ease-out;
   pointer-events: none;
 }
 
 :where(html[data-theme="drone"] body.drone-home) [data-frame-visible] .premium-hero-film {
   opacity: 1;
+  transition: opacity 180ms ease-out;
 }
 
 :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy {
@@ -53,11 +60,11 @@
 }
 
 :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy h1 {
-  font-size: clamp(3.55rem, 5.2vw, 5.4rem);
+  font-size: clamp(3.55rem, 5.55vw, 5.65rem);
   line-height: .98;
   letter-spacing: -.035em;
-  text-shadow: 0 2px 20px #081c17bf, 0 1px 5px #081c1780;
-  animation: premium-title-in 340ms ease-out both;
+  text-shadow: 0 2px 20px #111914bf, 0 1px 5px #11191480;
+  animation: premium-title-in 280ms cubic-bezier(.2, .75, .25, 1) both;
 }
 
 :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy em {
@@ -66,22 +73,12 @@
 }
 
 :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy p {
-  max-width: 44ch;
-  margin-top: .9rem;
+  max-width: 41ch;
+  margin-top: .85rem;
   color: inherit;
   line-height: 1.5;
-  text-shadow: 0 1px 5px #081c17;
-}
-
-:where(html[data-theme="drone"] body.drone-home) .premium-film-actions {
-  position: absolute;
-  z-index: 3;
-  right: max(var(--edge), var(--safe-inline), calc((100% - 1312px) / 2));
-  bottom: clamp(1.05rem, 3.2svh, 2.2rem);
-  display: flex;
-  align-items: center;
-  gap: .45rem;
-  color: #f8f6ef;
+  text-shadow: 0 1px 5px #111914;
+  text-wrap: balance;
 }
 
 :where(html[data-theme="drone"] body.drone-home) :is(.premium-film-original, .premium-film-toggle) {
@@ -90,24 +87,36 @@
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  border: 1px solid #f8f6ef70;
   color: inherit;
-  background: #142a24d9;
-  transition: background-color 160ms ease-out;
 }
 
 :where(html[data-theme="drone"] body.drone-home) .premium-film-original {
-  gap: .3rem;
-  padding-inline: .65rem;
-  border-radius: .2rem;
-  font: 500 .78rem/1.2 var(--sans);
-  text-underline-offset: .25em;
+  position: absolute;
+  right: calc(var(--film-gutter) + 56px);
+  bottom: var(--film-control-bottom);
+  gap: .4rem;
+  padding-inline: .55rem;
+  border-radius: .12rem;
+  background: #17241de8;
+  font: 500 .8125rem/1.2 var(--sans);
+  text-decoration: underline;
+  text-decoration-color: #f8f6ef88;
+  text-underline-offset: .24em;
+  pointer-events: auto;
+  transition: text-decoration-color 160ms ease-out;
 }
 
 :where(html[data-theme="drone"] body.drone-home) .premium-film-toggle {
+  position: absolute;
+  z-index: 3;
+  right: var(--film-gutter);
+  bottom: var(--film-control-bottom);
   padding: 0;
+  border: 1px solid #f8f6ef80;
   border-radius: 50%;
+  background: #17241de8;
   font-size: 1rem;
+  transition: background-color 160ms ease-out;
 }
 
 :where(html[data-theme="drone"] body.drone-home) :is(.premium-film-toggle[hidden], .premium-film-pause-icon, [data-playing] .premium-film-play-icon) {
@@ -118,12 +127,12 @@
   display: block;
 }
 
-:where(html[data-theme="drone"] body.drone-home) :is(.premium-film-original, .premium-film-toggle):hover {
-  background: #142a24;
+:where(html[data-theme="drone"] body.drone-home) .premium-film-toggle:hover {
+  background: #17241d;
 }
 
 :where(html[data-theme="drone"] body.drone-home) .premium-film-original:hover {
-  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 :where(html[data-theme="drone"] body.drone-home) :is(.premium-film-original, .premium-film-toggle):focus-visible {
@@ -133,8 +142,12 @@
 }
 
 @keyframes premium-title-in {
-  from { opacity: .78; transform: translateY(5px); }
+  from { opacity: .92; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 90rem) {
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero { --film-shadow-width: 36rem; }
 }
 
 @media (max-width: 899px) {
@@ -157,30 +170,52 @@
 
   :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy {
     grid-area: copy;
-    padding-block: 1.25rem 1.6rem;
+    padding-block: 1.125rem .625rem;
     color: #1c3b32;
     pointer-events: auto;
   }
 
   :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy h1 {
-    font-size: clamp(2.5rem, 11vw, 4.5rem);
+    font-size: clamp(2.5rem, 11.6vw, 4.5rem);
     text-shadow: none;
   }
 
   :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy p {
-    margin-top: .65rem;
+    margin-top: .55rem;
     text-shadow: none;
+    text-wrap: pretty;
   }
 
-  :where(html[data-theme="drone"] body.drone-home) .premium-film-actions {
+  :where(html[data-theme="drone"] body.drone-home) .premium-film-toggle {
     right: max(.75rem, var(--safe-inline));
     bottom: .75rem;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-film-original {
+    position: static;
+    padding-inline: 0;
+    color: #1c3b32;
+    background: none;
+    text-decoration-color: #983f30;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-film-original:focus-visible {
+    outline-color: #983f30;
+    box-shadow: none;
   }
 }
 
 @media (max-width: 600px) {
   :where(html[data-theme="drone"] body.drone-home) .premium-hero-media {
     aspect-ratio: 4 / 3;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy {
+    padding-block: 1rem 0;
+  }
+
+  :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy p {
+    margin-top: .375rem;
   }
 }
 
@@ -203,5 +238,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   :where(html[data-theme="drone"] body.drone-home) .premium-hero-copy h1 { animation: none; }
-  :where(html[data-theme="drone"] body.drone-home) .premium-hero-film { transition: none; }
+  :where(html[data-theme="drone"] body.drone-home) [data-frame-visible] .premium-hero-film { transition: none; }
 }

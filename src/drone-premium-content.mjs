@@ -6,7 +6,7 @@ import { experiencePhotos } from './experience-photos.mjs';
 import { guidePhotos } from './guide-photos.mjs';
 import { details, hotel } from './hotel.mjs';
 import { solarium } from './proposals.mjs';
-import { heroPhotos, roomPhotos } from './room-photos.mjs';
+import { heroPhotos } from './room-photos.mjs';
 
 const copy = {
   it: {
@@ -105,8 +105,8 @@ export function renderDronePremiumContent(language, m, routes, { roomPhoto, link
         </ul>
       </div>
       <div class="drone-heritage-photos">
-        ${figure(heroPhotos, 'drone-heritage-facade', '(min-width: 900px) 42vw, 70vw')}
-        ${figure(guidePhotos.history, 'drone-heritage-archive', '(min-width: 900px) 24vw, 50vw')}
+        ${figure(heroPhotos, 'drone-heritage-facade', '(min-width: 900px) 46vw, 74vw')}
+        ${figure(guidePhotos.history, 'drone-heritage-archive', '(min-width: 900px) 17vw, 31vw')}
       </div>
     </div>
   </section>
@@ -116,7 +116,7 @@ export function renderDronePremiumContent(language, m, routes, { roomPhoto, link
         <h2 id="rooms-title">${escape(c.rooms)}</h2>
         ${link(routes.rooms, t.rooms.link)}
       </div>
-      <div data-drone-room-picker>
+      <div class="drone-room-layout" data-drone-room-picker>
         <nav class="drone-room-options" aria-labelledby="rooms-title">
           <ul>${roomItems.map(({ name, index, href }) =>
             `<li><a id="drone-room-option-${index}" href="${escape(href)}">${escape(name)}</a></li>`).join('')}</ul>
@@ -134,12 +134,14 @@ export function renderDronePremiumContent(language, m, routes, { roomPhoto, link
   </section>
   <section class="drone-chapter drone-terrace" aria-labelledby="drone-terrace-title">
     <div class="drone-chapter-wrap">
-      <div class="drone-chapter-copy">
+      ${figure(solarium, 'drone-chapter-image', '(min-width: 1480px) 1312px, 90vw')}
+      <div class="drone-terrace-caption">
         <h2 id="drone-terrace-title">${escape(c.terrace)}</h2>
-        <p>${escape(experiences.solarium.lead)}</p>
-        <div class="drone-chapter-links">${link(routes.solarium, c.terraceLink)}</div>
+        <div class="drone-chapter-copy">
+          <p>${escape(experiences.solarium.lead)}</p>
+          ${link(routes.solarium, c.terraceLink)}
+        </div>
       </div>
-      ${figure(solarium)}
     </div>
   </section>
   <section class="drone-chapter drone-dining" id="dining" aria-labelledby="dining-title">
@@ -147,31 +149,29 @@ export function renderDronePremiumContent(language, m, routes, { roomPhoto, link
       <div class="drone-chapter-copy">
         <h2 id="dining-title">${escape(t.dining.eyebrow)}</h2>
         <p>${escape(experiences.restaurant.lead)}</p>
-        <div class="drone-chapter-links">
-          ${link(routes.restaurant, l.diningDetails)}
-          ${link(routes.menu, detailPages[language].menu.title)}
-          ${link(routes.breakfast, experiences.breakfast.nav)}
-        </div>
+        <ul class="drone-dining-links">
+          <li>${link(routes.restaurant, l.diningDetails)}</li>
+          <li>${link(routes.menu, detailPages[language].menu.title)}</li>
+          <li>${link(routes.breakfast, experiences.breakfast.nav)}</li>
+        </ul>
       </div>
       ${figure(experiencePhotos.restaurant[0])}
     </div>
   </section>
   <section class="drone-chapter drone-stays" id="esperienze" aria-label="${escape(experienceCopy[language].directoryTitle)}">
     <div class="drone-chapter-wrap drone-stays-layout">
-      <article class="drone-stay">
-        ${figure(roomPhotos[4][1], 'drone-chapter-image', '(min-width: 900px) 44vw, 90vw')}
+      <article class="drone-family">
+        ${figure(guidePhotos.cycling, 'drone-chapter-image', '(min-width: 900px) 48vw, 90vw')}
         <div class="drone-chapter-copy">
           <h2>${escape(c.family)}</h2>
           <p>${escape(c.familyText)}</p>
           <div class="drone-chapter-links">${link(routes.family, experiences.family.title)}</div>
         </div>
       </article>
-      <article class="drone-stay">
-        <div class="drone-chapter-copy">
-          <h2>${escape(c.offers)}</h2>
-          <p>${escape(c.offersText)}</p>
-          <div class="drone-chapter-links">${link(routes.offers, experiences.offers.title)}</div>
-        </div>
+      <article class="drone-offers">
+        <h2>${escape(c.offers)}</h2>
+        <p>${escape(c.offersText)}</p>
+        ${link(routes.offers, experiences.offers.title)}
       </article>
     </div>
   </section>
@@ -182,14 +182,19 @@ export function renderDronePremiumContent(language, m, routes, { roomPhoto, link
         <h2 id="location-title">${escape(c.location)}</h2>
         <p>${escape(t.location.description)}</p>
         <address>${escape(hotel.address)}<br>${escape(l.city)}</address>
-        <div class="drone-chapter-links drone-location-contacts">
-          ${link(routes.location, l.locationDetails)}
+        <div class="drone-location-contacts">
           <a class="text-link" href="tel:${hotel.tel}">${escape(hotel.phone)}</a>
           <a class="text-link" href="mailto:${hotel.email}">${escape(hotel.email)}</a>
         </div>
-        ${link('#availability', c.dates, 'button')}
+        <div class="drone-chapter-links">
+          ${link('#availability', c.dates, 'button')}
+          ${link(routes.location, l.locationDetails)}
+        </div>
       </div>
-      ${figure({ file: 'sanremo-map.webp', alt: { [language]: l.mapAlt } })}
+      <figure class="drone-location-map">
+        ${m.image({ file: 'sanremo-map.webp' }, { alt: l.mapAlt, sizes: '(min-width: 900px) 57vw, 90vw' })}
+        <figcaption>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></figcaption>
+      </figure>
     </div>
   </section>`;
 }

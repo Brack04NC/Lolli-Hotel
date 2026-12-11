@@ -1,6 +1,6 @@
 html[data-theme="drone"] body.drone-home :where(.drone-chapter, .drone-reviews[data-drone-reviews-manual]) {
   --chapter-highlight: var(--accent);
-  padding-block: clamp(2.15rem, 4.2vw, 4rem);
+  padding-block: clamp(2.125rem, 3.8vw, 3.75rem);
   color: var(--pine);
   background: var(--paper);
 }
@@ -10,32 +10,32 @@ html[data-theme="drone"] body.drone-home :is(.drone-chapter-wrap, .drone-reviews
   margin-inline: auto;
 }
 
-html[data-theme="drone"] body.drone-home :is(.drone-chapter, .drone-reviews[data-drone-reviews-manual]) h2 {
+html[data-theme="drone"] body.drone-home :where(.drone-chapter, .drone-reviews[data-drone-reviews-manual]) h2 {
   color: inherit;
-  font-size: clamp(2.7rem, 5vw, 5rem);
+  font-size: clamp(2.75rem, 5.25vw, 5.35rem);
   letter-spacing: -.035em;
   line-height: .98;
   text-wrap: balance;
 }
 
-html[data-theme="drone"] body.drone-home :is(.drone-chapter-copy, .drone-rooms-heading, .drone-room-info, .drone-stay) {
+html[data-theme="drone"] body.drone-home .drone-chapter-copy {
   display: grid;
   justify-items: start;
   align-content: start;
-  gap: clamp(.65rem, 1.4vw, 1.2rem);
+  gap: clamp(.85rem, 1.5vw, 1.35rem);
   min-width: 0;
 }
 
-html[data-theme="drone"] body.drone-home :is(.drone-chapter-copy, .drone-rooms-heading, .drone-room-info, .drone-stay) p {
-  max-width: 46ch;
+html[data-theme="drone"] body.drone-home :is(.drone-chapter-copy, .drone-offers) p {
+  max-width: 45ch;
   text-wrap: pretty;
 }
 
-html[data-theme="drone"] body.drone-home :is(.drone-chapter-links, .drone-location-contacts) {
+html[data-theme="drone"] body.drone-home .drone-chapter-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 clamp(1rem, 2.2vw, 2rem);
+  gap: .3rem clamp(1rem, 2.2vw, 2rem);
 }
 
 html[data-theme="drone"] body.drone-home .drone-chapter .text-link:hover {
@@ -46,15 +46,53 @@ html[data-theme="drone"] body.drone-home .drone-chapter :focus-visible {
   outline-color: var(--chapter-highlight);
 }
 
-html[data-theme="drone"] body.drone-home :is(.drone-heritage-layout, .drone-terrace > .drone-chapter-wrap, .drone-dining > .drone-chapter-wrap, .drone-location > .drone-chapter-wrap) {
+html[data-theme="drone"] body.drone-home .drone-chapter figure {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--stone);
+}
+
+html[data-theme="drone"] body.drone-home .drone-chapter figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html[data-theme="drone"] body.drone-home :is(.drone-heritage-layout, .drone-dining > .drone-chapter-wrap, .drone-family, .drone-location > .drone-chapter-wrap) {
   display: grid;
   align-items: center;
-  gap: clamp(1.35rem, 5vw, 5rem);
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  gap: clamp(1.5rem, 5.4vw, 5.4rem);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
 }
 
 html[data-theme="drone"] body.drone-home .drone-heritage {
-  padding-block-start: clamp(3.55rem, 7vw, 7rem);
+  padding-block: clamp(4rem, 8.3vw, 7.6rem) clamp(3.5rem, 7.2vw, 6.5rem);
+}
+
+html[data-theme="drone"] body.drone-home .drone-heritage-photos {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  padding-block-end: 1.2rem;
+}
+
+html[data-theme="drone"] body.drone-home .drone-heritage-facade {
+  grid-area: 1 / 1 / 2 / 11;
+  aspect-ratio: 1.2;
+  border-start-start-radius: 50% 30%;
+  border-start-end-radius: 50% 30%;
+}
+
+html[data-theme="drone"] body.drone-home .drone-heritage-facade img {
+  object-position: 50% 37%;
+}
+
+html[data-theme="drone"] body.drone-home .drone-heritage-archive {
+  grid-area: 1 / 9 / 2 / 13;
+  z-index: 1;
+  aspect-ratio: 922 / 936;
+  margin-block-end: -1.2rem;
+  border: clamp(4px, .55vw, 8px) solid var(--paper);
 }
 
 html[data-theme="drone"] body.drone-home .drone-heritage-services {
@@ -64,107 +102,97 @@ html[data-theme="drone"] body.drone-home .drone-heritage-services {
   font-size: .9rem;
 }
 
-html[data-theme="drone"] body.drone-home .drone-heritage-photos {
-  display: grid;
-  grid-template-columns: minmax(0, 1.42fr) minmax(0, .85fr);
-  align-items: end;
-  gap: clamp(.55rem, 1.5vw, 1.5rem);
-}
-
-html[data-theme="drone"] body.drone-home .drone-heritage-facade {
-  aspect-ratio: 1.1;
-  overflow: hidden;
-  border-start-start-radius: 48% 34%;
-  border-start-end-radius: 48% 34%;
-}
-
-html[data-theme="drone"] body.drone-home .drone-heritage-archive {
-  aspect-ratio: 1;
-  margin-block-end: clamp(.75rem, 3.6vw, 3.4rem);
-}
-
-html[data-theme="drone"] body.drone-home :is(.drone-heritage-facade, .drone-heritage-archive, .drone-chapter-image) {
-  width: 100%;
-  min-width: 0;
-  background: #eeebe0;
-}
-
-html[data-theme="drone"] body.drone-home :is(.drone-heritage-facade, .drone-heritage-archive, .drone-chapter-image) img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+html[data-theme="drone"] body.drone-home .drone-rooms {
+  padding-block: clamp(3rem, 6.2vw, 5.75rem);
+  background: #f0ece1;
 }
 
 html[data-theme="drone"] body.drone-home .drone-rooms-heading {
-  margin-block-end: clamp(1.15rem, 2.7vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: .35rem 1.5rem;
+  margin-block-end: clamp(1.2rem, 2.5vw, 2.25rem);
+}
+
+html[data-theme="drone"] body.drone-home .drone-room-layout,
+html[data-theme="drone"] body.drone-home .drone-room-panel:not([hidden]) {
+  display: grid;
+  min-width: 0;
+}
+
+html[data-theme="drone"] body.drone-home .drone-room-layout {
+  gap: 1.5rem clamp(1.5rem, 4.25vw, 4.25rem);
+}
+
+html[data-theme="drone"] body.drone-home .drone-room-panel:not([hidden]) {
+  align-content: start;
+  gap: clamp(.95rem, 1.8vw, 1.6rem);
+}
+
+html[data-theme="drone"] body.drone-home .drone-room-panel .room-photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
 }
 
 html[data-theme="drone"] body.drone-home .drone-room-options > ul {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin-block-end: clamp(1.2rem, 2.4vw, 2.25rem);
-  border-block: 1px solid var(--rule);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block-start: 1px solid var(--rule);
 }
 
 html[data-theme="drone"] body.drone-home .drone-room-options li {
   min-width: 0;
+  border-block-end: 1px solid var(--rule);
 }
 
-html[data-theme="drone"] body.drone-home .drone-room-options :is(a, button) {
+html[data-theme="drone"] body.drone-home .drone-room-options li:last-child {
+  grid-column: 1 / -1;
+}
+
+html[data-theme="drone"] body.drone-home .drone-room-options a {
   display: flex;
   align-items: center;
   min-height: 52px;
   height: 100%;
-  padding: .65rem .8rem;
-  border: 0;
-  border-block-end: 2px solid transparent;
-  color: inherit;
-  background: transparent;
+  padding: .6rem .75rem;
+  border-inline-start: 2px solid transparent;
   font: 600 .9rem/1.3 var(--sans);
-  text-align: start;
   overflow-wrap: anywhere;
   transition: background-color var(--motion-feedback) ease, border-color var(--motion-feedback) ease;
 }
 
-html[data-theme="drone"] body.drone-home .drone-room-options :is(a, button):hover {
-  background: #eeebe0;
+html[data-theme="drone"] body.drone-home .drone-room-options a:hover {
+  background: var(--paper);
 }
 
 html[data-theme="drone"] body.drone-home .drone-room-options [aria-selected="true"] {
-  border-block-end-color: var(--chapter-highlight);
+  border-inline-start-color: var(--chapter-highlight);
   color: var(--chapter-highlight);
-  background: #eeebe0;
+  background: var(--paper);
 }
 
 html[data-theme="drone"] body.drone-home .drone-room-options :focus-visible {
   outline-offset: -3px;
 }
 
-html[data-theme="drone"] body.drone-home .drone-room-panel:not([hidden]) {
+html[data-theme="drone"] body.drone-home .drone-room-info {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr);
-  align-items: center;
-  gap: clamp(1.25rem, 5vw, 5rem);
-}
-
-html[data-theme="drone"] body.drone-home .drone-room-panel[hidden] {
-  display: none;
-}
-
-html[data-theme="drone"] body.drone-home .drone-room-panel .room-photo {
-  width: 100%;
-  aspect-ratio: 1.6;
+  justify-items: start;
+  min-width: 0;
+  gap: .65rem;
 }
 
 html[data-theme="drone"] body.drone-home .drone-room-info h3 {
-  font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+  font-size: clamp(2.15rem, 3.55vw, 3.7rem);
   text-wrap: balance;
 }
 
 html[data-theme="drone"] body.drone-home .drone-room-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: .45rem .8rem;
+  gap: .4rem .8rem;
   font-size: .9rem;
   font-weight: 600;
 }
@@ -174,24 +202,36 @@ html[data-theme="drone"] body.drone-home .drone-room-facts li {
   border-inline-start: 1px solid var(--chapter-highlight);
 }
 
+html[data-theme="drone"] body.drone-home .drone-terrace {
+  padding-block: clamp(3.75rem, 7.2vw, 6.75rem);
+}
+
 html[data-theme="drone"] body.drone-home .drone-terrace .drone-chapter-image {
-  aspect-ratio: 1.7;
+  aspect-ratio: 2.45;
+}
+
+html[data-theme="drone"] body.drone-home .drone-terrace .drone-chapter-image img {
+  object-position: 50% 62%;
+}
+
+html[data-theme="drone"] body.drone-home .drone-terrace-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 4vw, 4rem);
+  margin-block-start: clamp(1.35rem, 3vw, 2.9rem);
 }
 
 html[data-theme="drone"] body.drone-home .drone-dining {
   --chapter-highlight: var(--gold);
-  padding-block: clamp(3.5rem, 6.5vw, 6rem);
+  padding-block: clamp(3.5rem, 6.25vw, 6rem);
   color: var(--paper);
   background: var(--pine);
 }
 
-html[data-theme="drone"] body.drone-home .drone-dining > .drone-chapter-wrap {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
-}
-
 html[data-theme="drone"] body.drone-home .drone-dining .drone-chapter-image {
   grid-area: 1 / 1;
-  aspect-ratio: 1.48;
+  aspect-ratio: 1000 / 666;
   background: #25473d;
 }
 
@@ -199,81 +239,208 @@ html[data-theme="drone"] body.drone-home .drone-dining .drone-chapter-copy {
   grid-column: 2;
 }
 
+html[data-theme="drone"] body.drone-home .drone-dining-links {
+  width: min(100%, 28rem);
+  border-block-start: 1px solid #f8f6ef65;
+}
+
+html[data-theme="drone"] body.drone-home .drone-dining-links .text-link {
+  justify-content: space-between;
+  width: 100%;
+  border-block-end: 1px solid #f8f6ef65;
+}
+
+html[data-theme="drone"] body.drone-home .drone-dining-links .text-link::after {
+  display: none;
+}
+
 html[data-theme="drone"] body.drone-home .drone-stays {
-  padding-block-start: clamp(3.5rem, 7vw, 6.5rem);
+  padding-block: clamp(3.65rem, 7.25vw, 7rem) clamp(3rem, 5vw, 4.9rem);
 }
 
-html[data-theme="drone"] body.drone-home .drone-stays-layout {
+html[data-theme="drone"] body.drone-home .drone-family .drone-chapter-image {
+  aspect-ratio: 1.75;
+}
+
+html[data-theme="drone"] body.drone-home .drone-family .drone-chapter-image img {
+  object-position: center 56%;
+}
+
+html[data-theme="drone"] body.drone-home .drone-offers {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr) max-content;
   align-items: center;
-  gap: clamp(1.5rem, 6vw, 6rem);
+  gap: clamp(.55rem, 2.7vw, 2.6rem);
+  margin-block-start: clamp(2.25rem, 5vw, 4.75rem);
+  padding-block: clamp(1rem, 2.3vw, 2rem);
+  border-block: 1px solid var(--rule);
 }
 
-html[data-theme="drone"] body.drone-home .drone-stay .drone-chapter-image {
-  aspect-ratio: 1.85;
-}
-
-html[data-theme="drone"] body.drone-home .drone-stay + .drone-stay {
-  padding-inline-start: clamp(1.5rem, 4vw, 3.8rem);
-  border-inline-start: 1px solid var(--rule);
+html[data-theme="drone"] body.drone-home .drone-offers h2 {
+  font-size: clamp(2.15rem, 3.65vw, 3.8rem);
+  text-wrap: wrap;
 }
 
 html[data-theme="drone"] body.drone-home .drone-location {
-  padding-block-end: clamp(3.5rem, 7vw, 7rem);
+  padding-block: clamp(3.5rem, 7vw, 7rem);
 }
 
-html[data-theme="drone"] body.drone-home .drone-location .drone-chapter-image {
-  aspect-ratio: 870 / 478;
+html[data-theme="drone"] body.drone-home .drone-location > .drone-chapter-wrap {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+html[data-theme="drone"] body.drone-home .drone-location .drone-location-map {
+  overflow: visible;
+  background: transparent;
+}
+
+html[data-theme="drone"] body.drone-home .drone-location-map img {
+  height: auto;
+}
+
+html[data-theme="drone"] body.drone-home .drone-location-map figcaption {
+  margin-block-start: .45rem;
+  color: var(--subtle);
+  font-size: .82rem;
+}
+
+html[data-theme="drone"] body.drone-home .drone-location-map a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 html[data-theme="drone"] body.drone-home .drone-location address {
   font-weight: 600;
 }
 
+html[data-theme="drone"] body.drone-home .drone-location-contacts {
+  display: grid;
+  justify-items: start;
+}
+
 html[data-theme="drone"] body.drone-home .drone-location-contacts .text-link {
   overflow-wrap: anywhere;
 }
 
+@media (min-width: 900px) {
+  html[data-theme="drone"] body.drone-home .drone-heritage-layout .drone-chapter-copy {
+    grid-column: 2;
+  }
+
+  html[data-theme="drone"] body.drone-home .drone-heritage-photos {
+    grid-area: 1 / 1;
+  }
+
+  html[data-theme="drone"] body.drone-home .drone-room-layout {
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+  }
+
+  html[data-theme="drone"] body.drone-home .drone-room-options {
+    grid-area: 1 / 2;
+  }
+
+  html[data-theme="drone"] body.drone-home .drone-room-options > ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="drone"] body.drone-home .drone-room-options a {
+    min-height: 60px;
+    padding: .8rem 1.05rem;
+    font: 500 1.6rem/1.08 var(--serif);
+  }
+
+  html[data-theme="drone"] body.drone-home .drone-room-panel:not([hidden]) {
+    grid-area: 1 / 1;
+  }
+}
+
+@media (max-width: 899px) {
+  html[data-theme="drone"] body.drone-home :is(.drone-heritage-layout, .drone-dining > .drone-chapter-wrap, .drone-family, .drone-location > .drone-chapter-wrap) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="drone"] body.drone-home .drone-offers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="drone"] body.drone-home .drone-terrace .drone-chapter-image {
+    aspect-ratio: 1.6;
+  }
+
+  html[data-theme="drone"] body.drone-home .drone-dining .drone-chapter-copy {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  html[data-theme="drone"] body.drone-home .drone-terrace-caption {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="drone"] body.drone-home .drone-room-panel:not([hidden]) .room-photo img {
+    animation: drone-room-image-in 240ms ease-out;
+  }
+
+  @keyframes drone-room-image-in {
+    from { opacity: .8; }
+  }
+}
+
 html[data-theme="drone"] body.drone-home .drone-reviews[data-drone-reviews-manual] {
   border-block: 1px solid var(--rule);
-  background: #f0eee4;
+  background: #f2efe5;
+}
+
+html[data-theme="drone"] body.drone-home .drone-reviews[data-drone-reviews-manual] h2 {
+  font-size: clamp(2.5rem, 4.4vw, 4.25rem);
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-intro p {
-  max-width: 46ch;
+  max-width: 38ch;
   margin-block-start: .8rem;
+  color: var(--subtle);
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-track {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 100%;
-  gap: .75rem;
+  gap: 1rem;
   min-width: 0;
-  margin-block: .85rem .65rem;
-  padding-block-end: .4rem;
+  margin-block: .9rem .65rem;
+  padding-block: 1rem .4rem;
+  border-block-start: 1px solid var(--rule);
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scroll-snap-type: x mandatory;
 }
 
+html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-track:focus-visible {
+  outline-offset: -2px;
+}
+
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
-  padding: clamp(1rem, 2.65vw, 2.55rem);
-  border: 1px solid var(--rule);
-  color: var(--pine);
-  background: var(--paper);
+  padding: .3rem 4px .7rem;
   scroll-snap-align: start;
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-meta {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) min(39%, 8.75rem);
-  gap: .75rem;
-  padding-block-end: .65rem;
-  margin-block-end: .8rem;
-  border-block-end: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  order: 1;
+  width: 100%;
+  margin-block-start: clamp(.85rem, 2vw, 1.35rem);
+  padding-block-start: .7rem;
+  border-block-start: 1px solid var(--rule);
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-author {
@@ -288,24 +455,47 @@ html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] :is(.drone-
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-language {
-  display: grid;
-  align-content: start;
-  gap: .1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .4rem;
   overflow-wrap: anywhere;
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-translation {
-  margin-block-end: .4rem;
+  margin-block-end: .45rem;
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] :is(blockquote, .drone-review-summary) {
+  max-width: 35ch;
   margin: 0;
-  font: 500 clamp(1.55rem, 3vw, 2.4rem)/1.15 var(--serif);
+  font: 500 clamp(1.7rem, 3vw, 2.6rem)/1.12 var(--serif);
   overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] blockquote {
+  position: relative;
+  padding-inline-start: clamp(1.9rem, 3.2vw, 2.8rem);
+}
+
+html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] blockquote::before {
+  position: absolute;
+  inset: -.12em auto auto 0;
+  color: var(--accent);
+  font-size: 1.9em;
+  content: var(--review-opening-mark, "“") / "";
+}
+
+html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] blockquote:is(:lang(fr), :lang(ru)) {
+  --review-opening-mark: "«";
+}
+
+html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] blockquote q {
+  quotes: none;
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-original {
-  margin-block-start: .55rem;
+  order: 2;
   font-size: .9rem;
 }
 
@@ -317,6 +507,10 @@ html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] :is(.drone-
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: .22em;
+}
+
+html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-card :focus-visible {
+  outline-offset: 1px;
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-original:not([open]) summary span:nth-child(2),
@@ -351,8 +545,8 @@ html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-revi
   place-items: center;
   border: 1px solid var(--rule);
   color: var(--pine);
-  background: var(--paper);
-  font: 600 1.05rem/1.2 var(--sans);
+  background: transparent;
+  font: 600 1.15rem/1.2 var(--sans);
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-controls button:hover {
@@ -362,6 +556,7 @@ html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-revi
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] [data-drone-review-position] {
   min-width: 2.75rem;
+  font-variant-numeric: tabular-nums;
   font-size: .85rem;
   text-align: center;
 }
@@ -369,7 +564,7 @@ html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] [data-drone
 @media (min-width: 900px) {
   html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] > .wrap {
     display: grid;
-    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
     align-items: start;
     gap: 0 clamp(2rem, 5vw, 5rem);
   }
@@ -380,35 +575,7 @@ html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] [data-drone
 
   html[data-theme="drone"] body.drone-home [data-drone-reviews-manual] .drone-review-track {
     margin-block-start: 0;
-  }
-}
-
-@media (max-width: 760px) {
-  html[data-theme="drone"] body.drone-home :is(.drone-heritage-layout, .drone-terrace > .drone-chapter-wrap, .drone-dining > .drone-chapter-wrap, .drone-location > .drone-chapter-wrap, .drone-room-panel:not([hidden]), .drone-stays-layout) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  html[data-theme="drone"] body.drone-home .drone-room-options > ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  html[data-theme="drone"] body.drone-home .drone-room-options li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  html[data-theme="drone"] body.drone-home .drone-room-options li:not(:last-child) {
-    border-block-end: 1px solid var(--rule);
-  }
-
-  html[data-theme="drone"] body.drone-home .drone-dining .drone-chapter-image,
-  html[data-theme="drone"] body.drone-home .drone-dining .drone-chapter-copy {
-    grid-area: auto;
-  }
-
-  html[data-theme="drone"] body.drone-home .drone-stay + .drone-stay {
-    padding-block-start: 1.6rem;
-    padding-inline-start: 0;
-    border-block-start: 1px solid var(--rule);
-    border-inline-start: 0;
+    padding-block-start: 0;
+    border-block-start: 0;
   }
 }

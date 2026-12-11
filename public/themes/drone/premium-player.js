@@ -6,7 +6,8 @@ function attachPremiumFilm(media) {
   const compact = matchMedia('(max-width: 600px)');
   const connection = navigator.connection;
   const pauseKey = 'lolli-drone-paused';
-  const threshold = 0.25;
+  const startThreshold = 0.25;
+  const stopThreshold = 0.12;
   let manuallyPaused = false;
   let triedAutoplay = false;
   let visible = false;
@@ -89,14 +90,14 @@ function attachPremiumFilm(media) {
   });
 
   function updateVisibility(ratio) {
-    visible = ratio >= threshold;
-    if (ratio === 0 && !film.paused) pause();
+    visible = ratio >= startThreshold;
+    if (ratio < stopThreshold && !film.paused) pause();
     else maybeAutoplay();
   }
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => updateVisibility(entry.intersectionRatio), {
-      threshold: [0, threshold],
+      threshold: [stopThreshold, startThreshold],
     });
     observer.observe(media);
   } else {

@@ -115,7 +115,7 @@ function photo(m, name, alt, extra = '') {
   return `<div class="photo ${extra}" data-reveal>${m.image({ file: name + '.webp' }, { alt })}</div>`;
 }
 
-function roomPhoto(m, language, index, detailsPage) {
+function roomPhoto(m, language, index, detailsPage, sizes = '(min-width: 1000px) 45vw, (min-width: 701px) 45vw, 92vw') {
   const group = roomPhotos[index];
   const [cover, ...others] = group;
   const { gallery } = pageText[language];
@@ -126,7 +126,7 @@ function roomPhoto(m, language, index, detailsPage) {
 
   return `<div class="room-gallery">
     <div class="photo room-photo">
-      ${m.image(cover, { alt: cover.alt[language], sizes: '(min-width: 1000px) 45vw, (min-width: 701px) 45vw, 92vw' })}
+      ${m.image(cover, { alt: cover.alt[language], sizes })}
       ${open(cover, 0, 'photo-trigger', icon('expand'))}
     </div>
     ${detailsPage ? `<div class="room-thumbnails">
@@ -212,7 +212,7 @@ function premiumHome(language, m, routes) {
   return `${renderPremiumHero(language, m)}
   ${previewAvailability(language, undefined, reception)}
   ${renderDronePremiumContent(language, m, routes, {
-    roomPhoto: index => roomPhoto(m, language, index, false),
+    roomPhoto: index => roomPhoto(m, language, index, false, '(min-width: 1480px) 884px, (min-width: 900px) 60vw, 89vw'),
     link,
   })}`;
 }
@@ -324,12 +324,12 @@ function homePage(language, m, routes, theme, { archive = false } = {}) {
   ${desktopArchive ? previewAvailability(language) : ''}`;
 }
 
-function roomsPage(language, m, routes, theme) {
+function roomsPage(language, m, routes, theme, { premiumDrone = false } = {}) {
   const t = locales[language];
   const l = pageText[language];
   const d = details[language];
   return `${intro(l.seo.rooms, t.rooms.description, t.rooms.eyebrow)}
-  ${theme ? '' : `<div class="wrap dedicated-booking">
+  ${premiumDrone ? previewAvailability(language, l.roomBooking) : theme ? '' : `<div class="wrap dedicated-booking">
     ${renderBooking(language)}
     <p>${escape(l.roomBooking)}</p>
   </div>`}
@@ -348,7 +348,7 @@ function roomsPage(language, m, routes, theme) {
       </div>
     </article>`).join('')}
   </div>
-  ${theme ? previewAvailability(language, l.roomBooking) : ''}
+  ${theme && !premiumDrone ? previewAvailability(language, l.roomBooking) : ''}
   <section class="section detail-information"><div class="wrap information-grid">
     <div>
       <h2>${escape(l.roomAmenities)}</h2>
@@ -388,7 +388,7 @@ function experienceCards(language, m, routes, pages, related = false) {
   </section>`;
 }
 
-function experiencePage(language, m, routes, page, photos, cover = photos[0]) {
+function experiencePage(language, m, routes, page, photos, { cover = photos[0], premiumDrone = false } = {}) {
   const copy = experienceCopy[language];
   const item = copy.pages[page];
   const phone = 'tel:' + hotel.tel;
@@ -397,7 +397,7 @@ function experiencePage(language, m, routes, page, photos, cover = photos[0]) {
   const heroSizes = dining
     ? '(min-width: 1440px) 735px, (min-width: 761px) 53vw, (min-width: 580px) and (max-height: 520px) and (orientation: landscape) 44vw, 92vw'
     : '(min-width: 900px) 58vw, 92vw';
-  return `<section class="experience-hero${dining ? ' experience-hero--dining' : ''}">
+  return `<section class="experience-hero${dining ? ' experience-hero--dining' : ''}${premiumDrone && page === 'restaurant' ? ' experience-hero--drone-restaurant' : ''}">
     <div class="wrap experience-hero-grid">
       <div class="experience-copy">
         <p class="eyebrow">${escape(item.eyebrow)}</p>
@@ -424,7 +424,7 @@ function experiencePage(language, m, routes, page, photos, cover = photos[0]) {
     </div>
   </section>
   ${photos.length > 1 ? experienceGallery(language, m, page, photos, dining) : ''}
-  ${page === 'offers' ? `<section class="section" id="availability" tabindex="-1" aria-labelledby="availability-title">
+  ${page === 'offers' ? premiumDrone ? previewAvailability(language) : `<section class="section" id="availability" tabindex="-1" aria-labelledby="availability-title">
     <div class="wrap dedicated-booking">
       <h2 id="availability-title">${escape(locales[language].booking.heading)}</h2>
       ${renderBooking(language, { anchor: false })}
@@ -603,7 +603,7 @@ function libertyMenu(language) {
   </section>`;
 }
 
-function detailPage(language, m, routes, page, localizedPath, detail, delivery) {
+function detailPage(language, m, routes, page, localizedPath, detail, delivery, premiumDrone) {
   const t = locales[language];
   const l = pageText[language];
   const { related: relatedTitle, gallery, call, email } = detailLabels[language];
@@ -672,7 +672,7 @@ function detailPage(language, m, routes, page, localizedPath, detail, delivery) 
         <ul>${relatedLinks.map(({ href, label }) => `<li>${link(href, label)}</li>`).join('')}</ul>
       </aside>
     </div>
-    ${page === 'contact' ? `<section class="section" id="availability" tabindex="-1" aria-labelledby="availability-title">
+    ${page === 'contact' ? premiumDrone ? previewAvailability(language) : `<section class="section" id="availability" tabindex="-1" aria-labelledby="availability-title">
       <div class="wrap dedicated-booking">
         <h2 id="availability-title">${escape(t.booking.heading)}</h2>
         ${renderBooking(language, { anchor: false })}
@@ -800,7 +800,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   if (theme || sharedHome) themeStyles.push('/themes/availability.css');
   if (theme && !premiumDrone) themeStyles.push(theme.film?.stylesheet ?? `/themes/${theme.key}.css`);
   if (sharedHome) themeStyles.push('/themes/home-layout.css');
-  if (premiumDrone) themeStyles.push(dronePremium.navigationStyles, dronePremium.searchStyles);
+  if (premiumDrone) themeStyles.push(dronePremium.navigationStyles, dronePremium.searchStyles, dronePremium.footerStyles);
   if (premiumDroneHome) themeStyles.push(premiumHero.stylesheet, dronePremium.chaptersStyles);
   const localizedPath = (code, pane) => {
     const route = routeFor(code, pane);
@@ -930,13 +930,31 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
       </div>`}
     </div>
   </header>
-  <main id="main" tabindex="-1">${isDetail ? detailPage(language, m, r, page, localizedPath, detail, delivery)
+  <main id="main" tabindex="-1">${isDetail ? detailPage(language, m, r, page, localizedPath, detail, delivery, premiumDrone)
     : page === 'privacy' ? privacyPage(language, context)
-    : isExperience ? experiencePage(language, m, r, page, photos, premiumSolarium ? solarium : undefined)
-      : premiumDroneHome ? premiumHome(language, m, r) : panes[page](language, m, r, theme, { archive })}</main>
+    : isExperience ? experiencePage(language, m, r, page, photos, { cover: premiumSolarium ? solarium : undefined, premiumDrone })
+      : premiumDroneHome ? premiumHome(language, m, r) : panes[page](language, m, r, theme, { archive, premiumDrone })}</main>
   <footer id="contact" class="site-footer">
     <div class="wrap">
-      <div class="footer-top">
+      <div class="footer-top">${premiumDrone ? `
+        <div class="drone-footer-identity">
+          ${wordmark(r.home)}
+          <p>${escape(t.footer.tagline)}</p>
+        </div>
+        <div class="drone-footer-stay">
+          <h2>${escape(t.booking.heading)}</h2>
+          ${link(booking, t.booking.action, 'button drone-footer-book', hasBookingForm ? 'up' : 'arrow')}
+        </div>
+        <div class="drone-footer-contact">
+          <h2>${escape(t.footer.contact)}</h2>
+          ${streetAddress(l)}
+          <div class="drone-footer-contact-links">
+            <a href="tel:${hotel.tel}">${escape(hotel.phone)}</a>
+            <a href="mailto:${hotel.email}">${escape(hotel.email)}</a>
+            ${page === 'contact' ? '' : link(r.contact, t.footer.contact)}
+          </div>
+          ${renderSocialLinks(language)}
+        </div>` : `
         <div>
           ${wordmark(r.home)}
           <p>${escape(t.footer.tagline)}</p>
@@ -951,7 +969,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
         </div>
         <div class="footer-reservation">
           ${link(booking, t.booking.action, 'button button-gold')}
-        </div>
+        </div>`}
       </div>
       <div class="footer-bottom">
         <p>© ${hotel.name} · ${escape(hotel.legalName)} · P. IVA ${hotel.vat} · CIN ${hotel.cin} · CITR ${hotel.citr}</p>

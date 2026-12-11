@@ -48,16 +48,14 @@ export function renderPremiumHero(language, m) {
         sizes: '(max-width: 600px) 133vw, 100vw',
       })}
       <video id="hero-film" class="premium-hero-film" data-film-source="${m.url(film)}" data-film-compact="${m.url(compactFilm)}" muted playsinline preload="none" aria-hidden="true"></video>
-      <div class="premium-film-actions">
-        <a class="premium-film-original" href="${m.url(droneProposal.film.file)}" target="_blank" rel="noopener">${original}${controlIcon('M4 12 12 4M5 4h7v7')}</a>
-        <button type="button" class="premium-film-toggle" data-film-toggle aria-controls="hero-film" aria-label="${play}" title="${play}" data-play="${play}" data-pause="${pause}" data-replay="${replay}" hidden>
-          ${controlIcon('m6 3.5 7 4.5-7 4.5z', 'premium-film-play-icon')}${controlIcon('M6 4v8m4-8v8', 'premium-film-pause-icon')}
-        </button>
-      </div>
+      <button type="button" class="premium-film-toggle" data-film-toggle aria-controls="hero-film" aria-label="${play}" title="${play}" data-play="${play}" data-pause="${pause}" data-replay="${replay}" hidden>
+        ${controlIcon('m6 3.5 7 4.5-7 4.5z', 'premium-film-play-icon')}${controlIcon('M6 4v8m4-8v8', 'premium-film-pause-icon')}
+      </button>
     </div>
     <div class="wrap premium-hero-copy">
       <h1 id="hero-title">${city} <em>${view}</em></h1>
       <p>${welcome}</p>
+      <a class="premium-film-original" href="${m.url(droneProposal.film.file)}" target="_blank" rel="noopener">${original}${controlIcon('M4 12 12 4M5 4h7v7')}</a>
     </div>
   </section>`;
 }
