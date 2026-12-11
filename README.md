@@ -30,6 +30,8 @@ I percorsi indicati aprono l’italiano. Aggiungi `en/`, `fr/` o `ru/` per aprir
 
 **Arrivo dal mare** apre con una ripresa continua ricavata dagli ultimi secondi del filmato del repository. Il visitatore può aprire l’estratto originale di 23,32 secondi dal link «Guarda il volo completo». Le risorse si trovano in `public/themes/drone/`. Il video breve parte una volta senza audio e il comando permette di riprodurlo o metterlo in pausa. La foto di copertina resta visibile con movimento ridotto, risparmio dati o riproduzione automatica bloccata. Il tema Drone standalone mantiene la stessa home e le stesse pagine interne, senza barra di confronto. La build ordinaria esclude i video Drone.
 
+La pagina Solarium di Arrivo dal mare usa la copertina e le sette foto distinte della [galleria ufficiale del Lolli Palace Hotel](https://www.lollihotel.it/solarium-lolli-hotel-sanremo/).
+
 - `src/content.mjs`, `src/hotel.mjs` e `src/privacy.mjs` contengono i testi localizzati, i dati dell’hotel e l’informativa.
 - `src/room-photos.mjs` associa le foto ufficiali alle camere, con testi alternativi in quattro lingue. La facciata in testata proviene dall’[originale del sito ufficiale](https://www.lollihotel.it/wp-content/uploads/2016/07/facciata-lolli-hotel-sanremo.jpg). Le gallerie delle camere provengono dalle schede ufficiali elencate in `src/hotel.mjs`. La mappa usa dati [OpenStreetMap](https://www.openstreetmap.org/copyright).
 - Le proposte usano la facciata, le camere e la [foto ufficiale del solarium](https://www.lollihotel.it/wp-content/uploads/2016/05/solarium-inizio.jpg). Le palette e le animazioni risiedono in `public/themes/`.

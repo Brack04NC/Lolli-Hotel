@@ -70,3 +70,15 @@ export const experiencePhotos = {
     photo('offer-riviera', 'Una coppia sorridente con il mare sullo sfondo', 'A couple smiling with the sea behind them', 'Un couple souriant avec la mer en arrière-plan', 'Улыбающаяся пара на фоне моря'),
   ],
 };
+
+const [solariumTerrace, solariumSunbeds, solariumSunset] = experiencePhotos.solarium;
+
+export const droneSolariumPhotos = [
+  solariumTerrace,
+  photo('solarium-seating', 'Sedute e lettini sul mare, con una panca bianca in primo piano', 'Seaside seating and loungers with a white bench in the foreground', 'Sièges et transats face à la mer, avec un banc blanc au premier plan', 'Кресла и шезлонги у моря, на переднем плане белая скамья'),
+  photo('solarium-walkway', 'Il vialetto tra il prato e le sedute del solarium, con la costa sulla destra', 'The path between the lawn and the sun terrace seating, with the coast to the right', 'L’allée entre la pelouse et les sièges du solarium, avec le littoral à droite', 'Дорожка между газоном и креслами солярия, справа побережье'),
+  photo('solarium-lounge', 'Il divanetto lungo il vialetto e i lettini affacciati sul mare', 'A sofa beside the path and loungers overlooking the sea', 'Un canapé le long de l’allée et des transats face à la mer', 'Диван у дорожки и шезлонги с видом на море'),
+  solariumSunset,
+  solariumSunbeds,
+  photo('solarium-city-view', 'Fioriere di cactus e lettini con i tetti di Sanremo sullo sfondo', 'Cactus planters and loungers with the rooftops of Sanremo behind them', 'Jardinières de cactus et transats avec les toits de Sanremo en arrière-plan', 'Кадки с кактусами и шезлонги на фоне крыш Сан-Ремо'),
+];

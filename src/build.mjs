@@ -8,7 +8,7 @@ import { validateSite } from './check-build.mjs';
 import { locales, pageText } from './content.mjs';
 import { detailLabels, detailPages, detailRelations, noIndexPages, offerPages, roomPages } from './detail-content.mjs';
 import { experienceCopy } from './experiences-content.mjs';
-import { diningPhotos, experiencePhotos } from './experience-photos.mjs';
+import { diningPhotos, droneSolariumPhotos, experiencePhotos } from './experience-photos.mjs';
 import { enquiryConfirmationFor, enquiryDelivery, renderEnquiry } from './enquiry.mjs';
 import { guidePhotos } from './guide-photos.mjs';
 import { renderDroneAmenities } from './drone-amenities.mjs';
@@ -20,7 +20,7 @@ import { libertyMenuCopy } from './liberty-menu-copy.mjs';
 import { libertyWines } from './liberty-wines.mjs';
 import { localizedSeo } from './localized-seo.mjs';
 import { cookiesFor, privacyFor, privacyTexts } from './privacy.mjs';
-import { archivePath, baselineProposal, dronePremium, droneProposal, droneV1Path, proposalPath, proposals } from './proposals.mjs';
+import { archivePath, baselineProposal, dronePremium, droneProposal, droneV1Path, proposalPath, proposals, solarium } from './proposals.mjs';
 import { droneDesktopLink, renderReview, renderReviewBar, reviewNavigationLabel } from './review.mjs';
 import { heroPhotos, roomPhotos, roomSocialPath } from './room-photos.mjs';
 import { paths, routeFor } from './routes.mjs';
@@ -139,11 +139,11 @@ function roomPhoto(m, language, index, detailsPage) {
   </div>`;
 }
 
-function galleryMarkup(m, language, experience, roomIndex) {
+function galleryMarkup(m, language, experience, roomIndex, photos) {
   const t = locales[language];
   const { gallery } = pageText[language];
   const groups = experience ? [{
-    key: experience, title: experienceCopy[language].pages[experience].title, photos: experiencePhotos[experience],
+    key: experience, title: experienceCopy[language].pages[experience].title, photos,
   }] : roomPhotos.flatMap((photos, index) => roomIndex === undefined || roomIndex === index
     ? [{ key: roomIds[index], title: t.rooms.items[index].name, photos }]
     : []);
@@ -387,10 +387,9 @@ function experienceCards(language, m, routes, pages, related = false) {
   </section>`;
 }
 
-function experiencePage(language, m, routes, page) {
+function experiencePage(language, m, routes, page, photos, cover = photos[0]) {
   const copy = experienceCopy[language];
   const item = copy.pages[page];
-  const photos = experiencePhotos[page];
   const phone = 'tel:' + hotel.tel;
   const action = page === 'offers' ? '#availability' : page === 'family' ? 'mailto:' + hotel.email : phone;
   const dining = item.gallery;
@@ -408,7 +407,7 @@ function experiencePage(language, m, routes, page) {
           ${link('#experience-gallery', dining.action, 'text-link', 'down')}
         </div>` : ''}
       </div>
-      <div class="experience-hero-media">${m.image(photos[0], { alt: photos[0].alt[language], eager: true, sizes: heroSizes })}</div>
+      <div class="experience-hero-media">${m.image(cover, { alt: cover.alt[language], eager: true, sizes: heroSizes })}</div>
     </div>
   </section>
   <section class="wrap experience-main" aria-labelledby="experience-title">
@@ -804,9 +803,11 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
     : premiumDrone ? r[offerPages.includes(page) || page === 'lastMinute' ? 'offers' : 'rooms'] + '#availability'
       : bookingHref(language);
   const isExperience = Object.hasOwn(experiencePhotos, page);
+  const premiumSolarium = premiumDrone && page === 'solarium';
+  const photos = premiumSolarium ? droneSolariumPhotos : experiencePhotos[page];
   const isDetail = Object.hasOwn(detailPages[language], page);
   const roomIndex = roomPages.indexOf(page);
-  const hasGallery = page === 'home' || page === 'rooms' || roomIndex !== -1 || (isExperience && experiencePhotos[page].length > 1);
+  const hasGallery = page === 'home' || page === 'rooms' || roomIndex !== -1 || photos?.length > 1;
   const panes = { home: homePage, rooms: roomsPage, location: locationPage, notFound: notFoundPage };
   const navigationItems = [
     [r.overview, t.nav.hotel, 'overview'], [r.rooms, t.nav.rooms, 'rooms'],
@@ -914,7 +915,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   </header>
   <main id="main" tabindex="-1">${isDetail ? detailPage(language, m, r, page, localizedPath, detail, delivery)
     : page === 'privacy' ? privacyPage(language, context)
-    : isExperience ? experiencePage(language, m, r, page)
+    : isExperience ? experiencePage(language, m, r, page, photos, premiumSolarium ? solarium : undefined)
       : premiumDroneHome ? premiumHome(language, m, r) : panes[page](language, m, r, theme, { archive })}</main>
   <footer id="contact" class="site-footer">
     <div class="wrap">
@@ -945,7 +946,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
       </div>
     </div>
   </footer>
-  ${hasGallery ? galleryMarkup(m, language, isExperience ? page : undefined, roomIndex >= 0 ? roomIndex : undefined) : ''}
+  ${hasGallery ? galleryMarkup(m, language, isExperience ? page : undefined, roomIndex >= 0 ? roomIndex : undefined, photos) : ''}
 </body>
 </html>`;
 }
