@@ -40,7 +40,3 @@
     outline-offset: -2px;
   }
 }
-
-@media (max-width: 899px) {
-  .standard-drone-hero .premium-film-original { margin-inline-end: 1.15rem; }
-}

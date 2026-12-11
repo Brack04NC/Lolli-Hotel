@@ -81,36 +81,17 @@
   text-wrap: balance;
 }
 
-:where(html[data-theme="drone"] body.drone-home) :is(.premium-film-original, .premium-film-toggle) {
+:where(html[data-theme="drone"] body.drone-home) .premium-film-toggle {
+  position: absolute;
+  z-index: 3;
+  right: var(--film-gutter);
+  bottom: var(--film-control-bottom);
   display: inline-flex;
   min-width: 44px;
   min-height: 44px;
   align-items: center;
   justify-content: center;
   color: inherit;
-}
-
-:where(html[data-theme="drone"] body.drone-home) .premium-film-original {
-  position: absolute;
-  right: calc(var(--film-gutter) + 56px);
-  bottom: var(--film-control-bottom);
-  gap: .4rem;
-  padding-inline: .55rem;
-  border-radius: .12rem;
-  background: #17241de8;
-  font: 500 .8125rem/1.2 var(--sans);
-  text-decoration: underline;
-  text-decoration-color: #f8f6ef88;
-  text-underline-offset: .24em;
-  pointer-events: auto;
-  transition: text-decoration-color 160ms ease-out;
-}
-
-:where(html[data-theme="drone"] body.drone-home) .premium-film-toggle {
-  position: absolute;
-  z-index: 3;
-  right: var(--film-gutter);
-  bottom: var(--film-control-bottom);
   padding: 0;
   border: 1px solid #f8f6ef80;
   border-radius: 50%;
@@ -131,11 +112,7 @@
   background: #17241d;
 }
 
-:where(html[data-theme="drone"] body.drone-home) .premium-film-original:hover {
-  text-decoration-color: currentColor;
-}
-
-:where(html[data-theme="drone"] body.drone-home) :is(.premium-film-original, .premium-film-toggle):focus-visible {
+:where(html[data-theme="drone"] body.drone-home) .premium-film-toggle:focus-visible {
   outline: 2px solid #f8f6ef;
   outline-offset: 3px;
   box-shadow: 0 0 0 7px #1c3b32;
@@ -189,19 +166,6 @@
   :where(html[data-theme="drone"] body.drone-home) .premium-film-toggle {
     right: max(.75rem, var(--safe-inline));
     bottom: .75rem;
-  }
-
-  :where(html[data-theme="drone"] body.drone-home) .premium-film-original {
-    position: static;
-    padding-inline: 0;
-    color: #1c3b32;
-    background: none;
-    text-decoration-color: #983f30;
-  }
-
-  :where(html[data-theme="drone"] body.drone-home) .premium-film-original:focus-visible {
-    outline-color: #983f30;
-    box-shadow: none;
   }
 }
 

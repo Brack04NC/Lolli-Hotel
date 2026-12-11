@@ -15,22 +15,18 @@ const copy = {
   it: {
     city: 'Sanremo,', view: 'vista dal Lolli.',
     welcome: 'Una villa Liberty a 50 metri dal mare. La famiglia Lolli ti accoglie dal 1938.',
-    original: 'Guarda il volo completo',
   },
   en: {
     city: 'Sanremo,', view: 'from the Lolli.',
     welcome: 'An Art Nouveau villa 50 metres from the sea. The Lolli family has been welcoming guests since 1938.',
-    original: 'Watch the full flight',
   },
   fr: {
     city: 'Sanremo,', view: 'vue du Lolli.',
     welcome: 'Une villa Art nouveau à 50 mètres de la mer. La famille Lolli vous accueille depuis 1938.',
-    original: 'Voir le vol complet',
   },
   ru: {
     city: 'Сан-Ремо,', view: 'вид из Lolli.',
     welcome: 'Вилла в стиле модерн в 50 метрах от моря. Семья Лолли принимает гостей с 1938 года.',
-    original: 'Смотреть весь полёт',
   },
 };
 
@@ -39,7 +35,7 @@ function controlIcon(path, className = '') {
 }
 
 export function renderPremiumHero(language, m, standard) {
-  const { city, view, welcome, original } = copy[language];
+  const { city, view, welcome } = copy[language];
   const { heading = [city, view], intro = welcome, location = '', discover = '' } = standard ?? {};
   const { play, pause, replay } = droneProposal.film.controls[language];
   return `<section class="premium-hero${standard ? ' standard-drone-hero' : ''}" aria-labelledby="hero-title">
@@ -55,8 +51,7 @@ export function renderPremiumHero(language, m, standard) {
     </div>
     <div class="wrap premium-hero-copy">
       ${location ? `<p class="eyebrow standard-drone-location">${location}</p>\n      ` : ''}<h1 id="hero-title">${heading[0]} <em>${heading[1]}</em></h1>
-      <p>${intro}</p>
-      <a class="premium-film-original" href="${m.url(droneProposal.film.file)}" target="_blank" rel="noopener">${original}${controlIcon('M4 12 12 4M5 4h7v7')}</a>${discover ? '\n      ' + discover : ''}
+      <p>${intro}</p>${discover ? '\n      ' + discover : ''}
     </div>
   </section>`;
 }
