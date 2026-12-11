@@ -10,7 +10,7 @@ const copy = {
     language: 'Lingua originale', translation: 'Traduzione automatica', original: 'Mostra l’estratto originale',
     hideOriginal: 'Nascondi l’estratto originale',
     previous: 'Recensione precedente', next: 'Recensione successiva',
-    pause: 'Pausa', play: 'Riprendi', position: 'Recensione {current} di {total}',
+    pause: 'Pausa', play: 'Riprendi', position: 'Recensione {current} di {total}', fiveStars: '5 stelle su 5',
   },
   en: {
     heading: 'Guest reviews',
@@ -21,7 +21,7 @@ const copy = {
     language: 'Original language', translation: 'Machine translation', original: 'Show the original excerpt',
     hideOriginal: 'Hide the original excerpt',
     previous: 'Previous review', next: 'Next review',
-    pause: 'Pause', play: 'Resume', position: 'Review {current} of {total}',
+    pause: 'Pause', play: 'Resume', position: 'Review {current} of {total}', fiveStars: '5 out of 5 stars',
   },
   fr: {
     heading: 'Les avis des clients',
@@ -32,7 +32,7 @@ const copy = {
     language: 'Langue d’origine', translation: 'Traduction automatique', original: 'Afficher l’extrait original',
     hideOriginal: 'Masquer l’extrait original',
     previous: 'Avis précédent', next: 'Avis suivant',
-    pause: 'Pause', play: 'Reprendre', position: 'Avis {current} sur {total}',
+    pause: 'Pause', play: 'Reprendre', position: 'Avis {current} sur {total}', fiveStars: '5 étoiles sur 5',
   },
   ru: {
     heading: 'Отзывы гостей',
@@ -43,7 +43,7 @@ const copy = {
     language: 'Язык оригинала', translation: 'Автоматический перевод', original: 'Показать отрывок в оригинале',
     hideOriginal: 'Скрыть отрывок в оригинале',
     previous: 'Предыдущий отзыв', next: 'Следующий отзыв',
-    pause: 'Пауза', play: 'Продолжить', position: 'Отзыв {current} из {total}',
+    pause: 'Пауза', play: 'Продолжить', position: 'Отзыв {current} из {total}', fiveStars: '5 звёзд из 5',
   },
 };
 
@@ -53,13 +53,16 @@ function escape(value) {
   })[char]);
 }
 
-function renderCard(review, language, labels, languageNames, dates) {
+function renderCard(review, language, labels, languageNames, dates, showRating) {
   const { author, original, originalLanguage, translations, summaries, source, url, date } = review;
   const translated = !summaries && language !== originalLanguage;
   const text = summaries ? summaries[language] : translated ? translations[language] : original;
   if (!text) throw new Error(`Missing ${language} review text for ${url}`);
   const dateMarkup = date ? ` · <time datetime="${date}">${dates.format(new Date(date))}</time>` : '';
-  return `<li class="drone-review-card">
+  const stars = showRating && review.rating === 5
+    ? `\n    <p class="drone-review-rating" role="img" aria-label="${labels.fiveStars}"><span aria-hidden="true">★★★★★</span></p>`
+    : '';
+  return `<li class="drone-review-card">${stars}
     <div class="drone-review-meta">
       <div>
         <p class="drone-review-author">${escape(author)}</p>
@@ -80,6 +83,8 @@ function renderCard(review, language, labels, languageNames, dates) {
 export function renderDroneReviews(language, { auto = false } = {}) {
   const labels = copy[language];
   const guestReviews = currentGuestReviews();
+  const firstFiveStarReview = auto ? guestReviews.findIndex(review => review.rating === 5) : -1;
+  if (firstFiveStarReview > 0) guestReviews.unshift(guestReviews.splice(firstFiveStarReview, 1)[0]);
   const sourceLinks = `<ul class="drone-review-sources" aria-label="${labels.sources}">
     ${Object.entries(guestReviewSources).map(([source, href]) =>
       `<li><a href="${escape(href)}" aria-label="${escape(labels.all.replace('{source}', source))}">${escape(source)}</a></li>`).join('')}
@@ -90,7 +95,7 @@ export function renderDroneReviews(language, { auto = false } = {}) {
   const languageNames = new Intl.DisplayNames(language, { type: 'language' });
   const dates = new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const track = `<ul class="drone-review-track" id="drone-review-track" data-drone-review-track${auto ? '' : ' tabindex="0"'} role="list" aria-labelledby="drone-reviews-title">
-        ${guestReviews.map(review => renderCard(review, language, labels, languageNames, dates)).join('\n      ')}
+        ${guestReviews.map(review => renderCard(review, language, labels, languageNames, dates, auto)).join('\n      ')}
       </ul>`;
   const status = `<span class="visually-hidden" role="status" data-drone-review-status="${labels.position}"></span>`;
   const controls = auto ? status : `<div class="drone-review-controls" data-drone-review-controls hidden>

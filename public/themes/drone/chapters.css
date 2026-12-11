@@ -413,27 +413,8 @@ html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  min-width: 0;
-  padding: clamp(1.25rem, 3.6vw, 3.75rem);
   border: 1px solid var(--rule);
   background: var(--paper);
-}
-
-html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 1.5rem;
-  order: 1;
-  width: 100%;
-  margin-block-start: clamp(1rem, 2vw, 1.35rem);
-  padding-block-start: .7rem;
-  border-block-start: 1px solid var(--rule);
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-author {
@@ -460,22 +441,24 @@ html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] :is(blockquote, .drone-review-summary) {
   max-width: 35ch;
-  margin: 0;
-  font: 500 clamp(1.8rem, 3.15vw, 2.9rem)/1.12 var(--serif);
+  margin-inline: 0;
+  margin-block-start: 0;
+  font-family: var(--serif);
+  font-weight: 500;
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] blockquote {
   position: relative;
-  padding-inline-start: clamp(1.9rem, 3.2vw, 2.8rem);
+  padding-inline-start: 1.6rem;
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] blockquote::before {
   position: absolute;
   inset: -.12em auto auto 0;
   color: var(--accent);
-  font-size: 1.9em;
+  font-size: 1.6em;
   content: var(--review-opening-mark, "“") / "";
 }
 
@@ -488,7 +471,6 @@ html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] blockquote q 
 }
 
 html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-original {
-  order: 2;
   font-size: .9rem;
 }
 
@@ -539,29 +521,6 @@ html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review
 
   html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-intro p {
     margin-block-start: 0;
-  }
-
-  html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-card {
-    display: grid;
-    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-    grid-template-rows: repeat(3, auto);
-    column-gap: clamp(1.5rem, 4.5vw, 4.5rem);
-    align-items: start;
-    align-content: center;
-  }
-
-  html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-meta {
-    grid-area: 1 / 2 / span 3;
-    flex-direction: column;
-    gap: .45rem;
-    margin: 0;
-    padding: .3rem 0 .3rem clamp(1rem, 2vw, 2rem);
-    border-block-start: 0;
-    border-inline-start: 1px solid var(--rule);
-  }
-
-  html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] :is(.drone-review-translation, blockquote, .drone-review-summary, .drone-review-original) {
-    grid-column: 1;
   }
 
   html[data-theme="drone"] body.drone-home [data-drone-reviews-auto] .drone-review-original {

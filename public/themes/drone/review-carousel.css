@@ -1,17 +1,56 @@
 [data-drone-reviews-auto] .drone-review-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 100%;
+  grid-auto-columns: min(93%, clamp(20rem, 27vw, 22rem));
   min-width: 0;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scroll-behavior: auto;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: none;
 }
 
 [data-drone-reviews-auto] .drone-review-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  scroll-snap-align: start;
+  min-block-size: clamp(18.5rem, 27vw, 22.5rem);
+  padding: clamp(1.05rem, 2vw, 1.65rem);
+}
+
+[data-drone-reviews-auto] .drone-review-rating {
+  order: -1;
+  margin-block-end: .8rem;
+  color: #8c510d;
+  font: 600 clamp(1.35rem, 2vw, 1.65rem)/1 system-ui, sans-serif;
+  letter-spacing: .13em;
+  text-shadow:
+    0 0 .1em #ffe6a1,
+    0 0 .28em rgb(255 179 36 / .76),
+    0 0 .62em rgb(243 157 27 / .45);
+  white-space: nowrap;
+}
+
+[data-drone-reviews-auto] .drone-review-card :is(blockquote, .drone-review-summary) {
+  margin-block-end: auto;
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  line-height: 1.18;
+}
+
+[data-drone-reviews-auto] .drone-review-card .drone-review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .35rem .85rem;
+  order: 1;
+  margin: .95rem 0 0;
+  padding: .65rem 0 0;
+  border: 0;
+  border-block-start: 1px solid var(--drone-rule, var(--rule));
+}
+
+[data-drone-reviews-auto] .drone-review-original {
+  order: 2;
 }
 
 [data-drone-reviews-auto][data-drone-reviews-ready] .drone-review-track {
@@ -28,5 +67,8 @@
   grid-auto-columns: auto;
   grid-template-columns: minmax(0, 1fr);
   overflow: visible;
-  scroll-snap-type: none;
+}
+
+[data-drone-reviews-auto]:is([data-reviews-static], :not([data-drone-reviews-ready])) .drone-review-card {
+  min-block-size: auto;
 }

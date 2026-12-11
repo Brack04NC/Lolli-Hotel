@@ -12,10 +12,12 @@ function tripadvisor(domain, reviewId) {
 }
 
 // Each excerpt or editorial summary records its public source and original language.
+// Ratings record scores out of five confirmed by the public source.
 export const guestReviews = [
   {
     ...tripadvisor('it', 1077544873),
     author: 'Davide A',
+    rating: 4,
     date: '2026-09-13',
     originalLanguage: 'it',
     original: 'Ottima vista dal rooftop con rilassanti sedute.',
@@ -29,6 +31,7 @@ export const guestReviews = [
     source: 'Google',
     url: guestReviewSources.Google,
     author: 'Valter Ravesio',
+    rating: 5,
     date: '2025-08-14',
     originalLanguage: 'it',
     summaries: {
@@ -41,6 +44,7 @@ export const guestReviews = [
   {
     ...tripadvisor('com', 1061337472),
     author: 'Diane W',
+    rating: 5,
     date: '2026-05-23',
     originalLanguage: 'en',
     original: 'We had a sea view room that was spacious and had a comfortable bed. The room was spotless.',
@@ -53,6 +57,7 @@ export const guestReviews = [
   {
     ...tripadvisor('fr', 1078575575),
     author: 'Audrey b',
+    rating: 5,
     date: '2026-09-20',
     originalLanguage: 'fr',
     original: 'L’emplacement est parfait, le personnel très agréable',
@@ -78,6 +83,7 @@ export const guestReviews = [
   {
     ...tripadvisor('ru', 589481709),
     author: 'Mikhail_M',
+    rating: 5,
     date: '2018-06',
     originalLanguage: 'ru',
     original: 'Отличный вид на море, рядом неплохой пляж.',
@@ -90,6 +96,7 @@ export const guestReviews = [
   {
     ...tripadvisor('de', 1062313767),
     author: 'MissFernweh',
+    rating: 5,
     date: '2026-05-30',
     originalLanguage: 'de',
     original: 'Zu Fuss ist man sehr schnell in der Altstadt sowie am Strand.',
@@ -103,6 +110,7 @@ export const guestReviews = [
   {
     ...tripadvisor('it', 1032049403),
     author: 'clelia g',
+    rating: 5,
     date: '2025-09',
     originalLanguage: 'it',
     original: 'la colazione si può fare anche su un bellissimo balcone vista mare.',
@@ -128,6 +136,7 @@ export const guestReviews = [
   {
     ...tripadvisor('se', 1056202756),
     author: 'Lina L',
+    rating: 5,
     date: '2026-04-11',
     originalLanguage: 'sv',
     original: 'Bara att blicka ut över horisonten var ett rent nöje.',
@@ -141,6 +150,7 @@ export const guestReviews = [
   {
     ...tripadvisor('com', 978288838),
     author: 'Tyler',
+    rating: 5,
     date: '2024-11',
     originalLanguage: 'en',
     original: 'Check in and check out was quick and smooth.',
@@ -153,6 +163,7 @@ export const guestReviews = [
   {
     ...tripadvisor('fr', 1057842070),
     author: 'Christian Oudaille-Laneyrie',
+    rating: 5,
     date: '2026-04-25',
     originalLanguage: 'fr',
     original: 'Nous reviendrons avec plaisir',
@@ -165,6 +176,7 @@ export const guestReviews = [
   {
     ...tripadvisor('it', 1052041010),
     author: 'Diego e',
+    rating: 4,
     date: '2026-03',
     originalLanguage: 'it',
     original: 'ottima accoglienza e assistenza del personale alla reception al nostro arrivo',
@@ -178,6 +190,7 @@ export const guestReviews = [
     source: 'Google',
     url: guestReviewSources.Google,
     author: 'Isabella Ferro',
+    rating: 5,
     date: '2023-03-14',
     originalLanguage: 'it',
     summaries: {
@@ -190,6 +203,7 @@ export const guestReviews = [
   {
     ...tripadvisor('es', 716581704),
     author: 'MALAGA',
+    rating: 5,
     date: '2019-10',
     originalLanguage: 'es',
     original: 'En la parte de arriba tiene una terraza con vistas expectaculares.',
@@ -203,6 +217,7 @@ export const guestReviews = [
   {
     ...tripadvisor('ru', 619642251),
     author: 'Alexander',
+    rating: 5,
     date: '2018-09',
     originalLanguage: 'ru',
     original: 'Очень чисто, пляж напротив',
