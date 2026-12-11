@@ -2,7 +2,7 @@ import { parse } from 'parse5';
 import { archivePath, baselineProposal, droneProposal, droneV1Path, proposalPath, proposals } from './proposals.mjs';
 import { paths } from './routes.mjs';
 
-const linkAttributes = new Set(['href', 'src', 'action', 'poster', 'data-film-source', 'data-film-compact']);
+const linkAttributes = new Set(['href', 'src', 'action', 'poster', 'data-film-source', 'data-film-compact', 'data-drone-search']);
 
 function elements(root) {
   return [root, ...[...(root.childNodes ?? []), ...(root.content ? [root.content] : [])].flatMap(elements)];

@@ -15,6 +15,7 @@ import { renderDroneAmenities } from './drone-amenities.mjs';
 import { renderDronePremiumContent } from './drone-premium-content.mjs';
 import { premiumHero, renderPremiumHero } from './drone-premium-hero.mjs';
 import { renderDroneReviews } from './drone-reviews.mjs';
+import { droneSearchIndex, renderDroneSearch } from './drone-search.mjs';
 import { details, hotel } from './hotel.mjs';
 import { libertyMenuCopy } from './liberty-menu-copy.mjs';
 import { libertyWines } from './liberty-wines.mjs';
@@ -767,6 +768,22 @@ function isIndexable(page) {
   return page !== 'notFound' && !noIndexPages.has(page);
 }
 
+function searchEntries(language, review) {
+  return Object.entries(paths[language]).filter(([page]) => isIndexable(page)).map(([page, route]) => {
+    const detail = detailPages[language][page];
+    const experience = experienceCopy[language].pages[page];
+    const { title, description } = metadata(language, page, detail);
+    const sections = detail?.sections?.flatMap(({ heading, paragraphs = [], items = [] }) =>
+      [heading, ...paragraphs, ...items]) ?? [];
+    return {
+      href: review ? proposalPath(droneProposal, route) : route,
+      title: page === 'home' ? hotel.name : pageLabel(language, page) ?? title,
+      description,
+      text: [...sections, ...(experience?.body ?? []), ...(experience?.highlights ?? []).flatMap(({ label, text }) => [label, text])].join(' '),
+    };
+  });
+}
+
 function render(language, page, m, { review = false, reviewThemes = [], proposal, archive = false, droneV1 = false } = {}) {
   const t = locales[language];
   const l = pageText[language];
@@ -783,7 +800,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   if (theme || sharedHome) themeStyles.push('/themes/availability.css');
   if (theme && !premiumDrone) themeStyles.push(theme.film?.stylesheet ?? `/themes/${theme.key}.css`);
   if (sharedHome) themeStyles.push('/themes/home-layout.css');
-  if (premiumDrone) themeStyles.push(dronePremium.navigationStyles);
+  if (premiumDrone) themeStyles.push(dronePremium.navigationStyles, dronePremium.searchStyles);
   if (premiumDroneHome) themeStyles.push(premiumHero.stylesheet, dronePremium.chaptersStyles);
   const localizedPath = (code, pane) => {
     const route = routeFor(code, pane);
@@ -844,7 +861,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
     : '';
   const mobileMenu = `<details class="mobile-menu" data-disclosure>
           <summary aria-label="${escape(t.ui.menu)}">${icon('menu')}${icon('close')}</summary>
-          <nav aria-label="${escape(t.ui.menu)}">
+          <nav aria-label="${escape(t.ui.menu)}">${premiumDrone ? `\n            ${renderDroneSearch(language, r.home)}` : ''}
             ${navigation}${link(r.contact, t.footer.contact)}
             ${review ? link('#confronto', reviewNavigationLabel(language), 'text-link review-return', 'arrow') : ''}
           </nav>
@@ -890,7 +907,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   <script src="${m.url('/themes/review.js')}" defer></script>` : ''}
   ${themeStyles.map(path => `<link rel="stylesheet" href="${m.url(path)}">`).join('\n  ')}
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>` : ''}
-  <script src="${m.url('/site.js')}" defer></script>
+  <script src="${m.url('/site.js')}" defer></script>${premiumDrone ? `\n  <script src="${m.url(dronePremium.searchScript)}" defer></script>` : ''}
   ${hasBookingForm ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${premiumDrone && hasBookingForm ? `\n  <script src="${m.url(dronePremium.bookingScript)}" defer></script>` : ''}${premiumDroneHome ? `\n  <script src="${m.url(premiumHero.script)}" defer></script>
   <script src="${m.url(dronePremium.chaptersScript)}" defer></script>` : page === 'home' && theme?.film ? `\n  <script src="${m.url(theme.film.script)}" defer></script>` : ''}${currentHome && !premiumDroneHome ? `\n  <script src="${m.url(droneProposal.reviewsScript)}" defer></script>` : ''}
 </head>
@@ -1002,8 +1019,13 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
   ] : [];
   const documents = new Map();
   const indexedPages = new Map();
+  const searchIndexes = new Map();
   for (const language of languages) {
     const home = routeFor(language, 'home');
+    if (theme === droneProposal || reviewThemes.includes(droneProposal)) {
+      const localHome = review ? proposalPath(droneProposal, home) : home;
+      searchIndexes.set(droneSearchIndex(localHome), searchEntries(language, review));
+    }
     for (const proposal of reviewThemes) {
       const archive = { review, reviewThemes, proposal, archive: true };
       const archivedHome = archivePath(proposal, home);
@@ -1036,12 +1058,14 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
     }
   }
   if (review) documents.set('/proposte/', renderReview(m, reviewThemes));
-  await validateSite(documents, new Set([...Object.values(assets.urls), '/api/enquiry']), review ? 'http://localhost' : hotel.site, { indexedPages, review });
+  await validateSite(documents, new Set([...Object.values(assets.urls), ...searchIndexes.keys(), '/api/enquiry']), review ? 'http://localhost' : hotel.site, { indexedPages, review });
   await Promise.all([...documents].map(async ([route, html]) => {
     const filename = join(directory, route, route.endsWith('/') ? 'index.html' : '');
     await mkdir(dirname(filename), { recursive: true });
     await writeFile(filename, html);
   }));
+  await Promise.all([...searchIndexes].map(([route, entries]) =>
+    writeFile(join(directory, route), JSON.stringify(entries) + '\n')));
   if (review) {
     await writeFile(join(directory, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   } else {

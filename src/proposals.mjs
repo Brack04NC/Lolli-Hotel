@@ -102,6 +102,8 @@ export const droneDesktopPath = '/proposte/drone/desktop';
 export const droneV1Path = '/proposte/drone/v1';
 
 export const dronePremium = {
+  searchStyles: '/themes/drone/search.css',
+  searchScript: '/themes/drone/search.js',
   navigationStyles: '/themes/drone/premium-navigation.css',
   bookingScript: '/themes/drone/premium-booking.js',
   chaptersStyles: '/themes/drone/chapters.css',
