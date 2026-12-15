@@ -1,4 +1,4 @@
-const pressableControls = '.button, .header-actions summary, .standard-search button, .premium-film-toggle, .gallery-control, .photo-trigger';
+const pressableControls = '.button, .drone-mobile-call, .header-actions summary, .standard-search button, .premium-film-toggle, .gallery-control, .photo-trigger';
 let pressedControl;
 let pressedPointer;
 

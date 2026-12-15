@@ -41,6 +41,12 @@ const premiumLabels = {
   fr: { book: 'Réserver', reception: 'Réception', v1: 'Arrivée par la mer · version précédente' },
   ru: { book: 'Бронь', reception: 'Стойка регистрации', v1: 'С моря · предыдущая версия' },
 };
+const mobileActionLabels = {
+  it: { call: 'Chiama', navigation: 'Azioni rapide' },
+  en: { call: 'Call', navigation: 'Quick actions' },
+  fr: { call: 'Appeler', navigation: 'Actions rapides' },
+  ru: { call: 'Позвонить', navigation: 'Быстрые действия' },
+};
 const experienceDirectory = ['breakfast', 'solarium', 'family', 'offers'];
 const relatedExperiences = {
   restaurant: ['breakfast', 'solarium'],
@@ -79,6 +85,14 @@ function escape(value) {
 
 function link(href, label, style = 'text-link', glyph = 'arrow') {
   return `<a class="${style}" href="${escape(href)}">${escape(label)}${icon(glyph)}</a>`;
+}
+
+function standardMobileActions(language, booking) {
+  const { call, navigation } = mobileActionLabels[language];
+  return `<nav class="drone-mobile-actions" aria-label="${escape(navigation)}">
+    <a class="drone-mobile-call" href="tel:${hotel.tel}" aria-label="${escape(detailLabels[language].call)}">${icon('phone')}<span>${escape(call)}</span></a>
+    <a class="button drone-mobile-book" href="${escape(booking)}">${icon(booking.startsWith('#') ? 'down' : 'arrow')}<span>${escape(premiumLabels[language].book)}</span></a>
+  </nav>`;
 }
 
 function wordmark(home) {
@@ -975,7 +989,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
         ${mobileMenu}
       </div>`}
     </div>
-  </header>
+  </header>${standardDrone ? `\n  ${standardMobileActions(language, booking)}` : ''}
   <main id="main" tabindex="-1">${breadcrumbs ? `\n  ${breadcrumbNavigation(language, breadcrumbs)}\n  ` : ''}${isDetail ? detailPage(language, m, r, page, localizedPath, detail, { delivery, premiumDrone, breadcrumbs })
     : page === 'privacy' ? privacyPage(language, context)
     : isExperience ? experiencePage(language, m, r, page, photos, { cover: premiumSolarium ? solarium : undefined, premiumDrone })

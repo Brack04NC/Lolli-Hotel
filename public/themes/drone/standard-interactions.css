@@ -3,12 +3,12 @@
   --press-shadow: inset 0 2px 6px #00000036;
 }
 
-.drone-standard :is(.button, .header-actions summary, .standard-search button, .premium-film-toggle, .gallery-control, .photo-trigger) {
+.drone-standard :is(.button, .header-actions summary, .standard-search button, .premium-film-toggle, .gallery-control, .photo-trigger, .drone-mobile-call) {
   transform: none;
   transition: background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out;
 }
 
-.drone-standard :is(.gallery-control, .photo-trigger, .header-actions summary) {
+.drone-standard :is(.gallery-control, .photo-trigger, .header-actions summary, .drone-mobile-call) {
   --press-surface: #dae3d8;
   --press-shadow: inset 0 2px 5px #1c3b3226;
 }
@@ -30,14 +30,14 @@
   background-color: #e8eee5;
 }
 
-.drone-standard :is(.button, .header-actions summary, .standard-search button, .premium-film-toggle, .gallery-control, .photo-trigger):is(:active, [data-touch-pressed]):not(:disabled, [aria-disabled="true"]) {
+.drone-standard :is(.button, .header-actions summary, .standard-search button, .premium-film-toggle, .gallery-control, .photo-trigger, .drone-mobile-call):is(:active, [data-touch-pressed]):not(:disabled, [aria-disabled="true"]) {
   transform: none;
   background-color: var(--press-surface);
   box-shadow: var(--press-shadow);
   transition-duration: 70ms;
 }
 
-.drone-standard :is(.header-actions summary, .gallery-control, .photo-trigger):is(:active, [data-touch-pressed]) {
+.drone-standard :is(.header-actions summary, .gallery-control, .photo-trigger, .drone-mobile-call):is(:active, [data-touch-pressed]) {
   color: var(--pine);
 }
 
@@ -49,19 +49,105 @@
   outline-offset: 2px;
 }
 
+.drone-standard > .drone-mobile-actions {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  html:has(> .drone-standard > .drone-mobile-actions) {
+    --mobile-actions-control: max(48px, 3rem);
+    --mobile-actions-gutter: .5rem;
+    --mobile-actions-safe: env(safe-area-inset-bottom, 0px);
+    --mobile-actions-height: calc(var(--mobile-actions-control) + 2 * var(--mobile-actions-gutter) + var(--mobile-actions-safe) + 1px);
+    scroll-padding-block-end: calc(var(--mobile-actions-height) + .75rem);
+  }
+
+  .drone-standard:has(> .drone-mobile-actions) > .site-header .header-book {
+    display: none;
+  }
+
+  .drone-standard:has(> .drone-mobile-actions) > .site-footer {
+    padding-block-end: calc(var(--mobile-actions-height) + .75rem);
+  }
+
+  .drone-standard > .drone-mobile-actions {
+    position: fixed;
+    z-index: 4;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    column-gap: min(var(--mobile-actions-gutter), 2vw);
+    padding-block: var(--mobile-actions-gutter) calc(var(--mobile-actions-gutter) + var(--mobile-actions-safe));
+    padding-inline: max(clamp(10px, 3.5vw, 14px), var(--safe-inline), calc((100% - 34rem) / 2));
+    background: var(--paper);
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .drone-standard:has(> .site-header details[open], > dialog[open], main :is(textarea, input:not([type]), input[type="text"], input[type="email"], input[type="tel"]):focus) > .drone-mobile-actions {
+    display: none;
+  }
+
+  .drone-standard .drone-mobile-actions > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: min(.45rem, 1.8vw);
+    width: auto;
+    min-width: 0;
+    min-block-size: var(--mobile-actions-control);
+    padding: .4rem min(.5rem, 2vw);
+    border: 1px solid var(--pine);
+    border-radius: .2rem;
+    font: 600 .875rem/1.15 var(--sans);
+    text-align: center;
+    text-wrap: balance;
+    touch-action: manipulation;
+    overflow-wrap: anywhere;
+  }
+
+  .drone-standard .drone-mobile-call {
+    color: var(--pine);
+    background: var(--paper);
+  }
+
+  .drone-standard .drone-mobile-actions .icon {
+    width: clamp(16px, 1.12rem, 20px);
+    height: clamp(16px, 1.12rem, 20px);
+  }
+
+  .drone-standard .drone-mobile-actions a:focus-visible {
+    outline-offset: 2px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 960px) {
+  html:has(> .drone-standard > .drone-mobile-actions) {
+    --mobile-actions-control: max(44px, 2.875rem);
+    --mobile-actions-gutter: .3rem;
+  }
+
+  .drone-standard .standard-drone-hero .premium-film-toggle {
+    inset-block: .75rem auto;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .drone-standard .header-actions details:not([open]) > summary:hover:not(:active, [data-touch-pressed]) {
     color: var(--pine);
     background-color: #eef1e8;
   }
+
+  .drone-standard .drone-mobile-call:hover:not(:active, [data-touch-pressed]) {
+    background: #eef1e8;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .drone-standard :is(.header-actions summary, .premium-film-toggle, .gallery-control, .photo-trigger) .icon {
+  .drone-standard :is(.header-actions summary, .premium-film-toggle, .gallery-control, .photo-trigger, .drone-mobile-actions > a) .icon {
     transition: scale 140ms ease-out, transform var(--motion-feedback) var(--motion-out);
   }
 
-  .drone-standard :is(.header-actions summary, .premium-film-toggle, .gallery-control, .photo-trigger):is(:active, [data-touch-pressed]) .icon {
+  .drone-standard :is(.header-actions summary, .premium-film-toggle, .gallery-control, .photo-trigger, .drone-mobile-actions > a):is(:active, [data-touch-pressed]) .icon {
     scale: .88;
     transition-duration: 70ms;
   }
