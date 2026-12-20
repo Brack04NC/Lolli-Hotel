@@ -101,6 +101,8 @@ export const baselineProposal = {
 export const droneDesktopPath = '/proposte/drone/desktop';
 export const droneV1Path = '/proposte/drone/v1';
 export const droneV2Path = '/proposte/drone/v2';
+export const droneV3Path = '/proposte/drone/v3';
+export const droneVersionPaths = [droneV1Path, droneV2Path, droneV3Path];
 
 export const droneAutoReviews = {
   stylesheet: '/themes/drone/review-carousel.css',

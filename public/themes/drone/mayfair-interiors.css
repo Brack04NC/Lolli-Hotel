@@ -1,0 +1,424 @@
+/* The inner pages share an editorial measure. The home keeps its own rhythm. */
+.drone-mayfair:not(.drone-home) {
+  --interior-space: clamp(3rem, 6.6vw, 6.75rem);
+  --interior-gap: clamp(2rem, 6vw, 6rem);
+  --detail-hero-tint: var(--paper);
+  --detail-hero-link: var(--ink);
+  --detail-hero-rule: var(--rule);
+}
+
+.drone-mayfair .breadcrumbs {
+  background: var(--paper);
+  border: 0;
+  padding-block: .22rem;
+}
+.drone-mayfair .breadcrumbs-list {
+  gap: 0 .7rem;
+  font-size: .8125rem;
+}
+.drone-mayfair .breadcrumbs-list > li { gap: .7rem; }
+.drone-mayfair .breadcrumbs-list a {
+  color: var(--subtle);
+  text-decoration: none;
+}
+.drone-mayfair .breadcrumbs-list a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.drone-mayfair .breadcrumb-separator { color: var(--gold-ink); }
+
+.drone-mayfair :is(.page-intro, .detail-hero-inner, .experience-hero-grid) {
+  padding-block: clamp(1.75rem, 4vw, 4.25rem) var(--interior-space);
+}
+.drone-mayfair :is(.page-intro-inner, .detail-hero:not(.detail-hero--photo) .detail-copy) {
+  justify-items: center;
+  text-align: center;
+}
+.drone-mayfair :is(.page-intro, .detail-hero, .experience-hero) h1 {
+  font-size: clamp(2.55rem, 5.4vw, 5.5rem);
+  letter-spacing: -.033em;
+  line-height: 1.01;
+  text-wrap: balance;
+}
+.drone-mayfair :is(.page-intro-inner, .detail-hero:not(.detail-hero--photo)) h1 {
+  max-width: 22ch;
+  font-size: clamp(2.65rem, 6.2vw, 6.25rem);
+}
+.drone-mayfair :is(.detail-copy, .experience-copy, .page-intro-inner) > p:not(.eyebrow) {
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.drone-mayfair .detail-hero:not(.detail-hero--photo) .detail-actions { justify-content: center; }
+.drone-mayfair :is(.detail-image, .experience-hero-media) {
+  border: 0;
+  aspect-ratio: 3 / 2;
+}
+.drone-mayfair .detail-image--archive {
+  aspect-ratio: auto;
+  width: min(100%, 29rem);
+  justify-self: center;
+}
+.drone-mayfair :is(.detail-body, .experience-main) {
+  gap: var(--interior-gap);
+  padding-block: var(--interior-space);
+}
+.drone-mayfair :is(.detail-content, .experience-content, .prose) {
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+.drone-mayfair :is(.detail-section, .experience-content, .experience-gallery, .experiences-directory--related, .information-grid, .prose) h2 {
+  font-size: clamp(2rem, 3.8vw, 3.85rem);
+  line-height: 1.07;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.drone-mayfair :is(.detail-aside, .experience-details, .enquiry-notice) {
+  background: var(--stone);
+  border: 0;
+  border-top: 1px solid var(--mayfair-ornament);
+  padding: clamp(1.25rem, 3vw, 3rem);
+}
+.drone-mayfair :is(.detail-aside, .detail-directory) li a {
+  min-height: 52px;
+  color: var(--ink);
+}
+.drone-mayfair .detail-directory li a {
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  padding-inline: 0;
+}
+.drone-mayfair .fact-list li::before {
+  width: .62rem;
+  height: 1px;
+  background: var(--mayfair-ornament);
+}
+
+/* Rooms — a quiet index and alternating photographic spreads. */
+.drone-mayfair[data-page="rooms"] .page-intro {
+  padding-block: clamp(1rem, 3vw, 3rem) clamp(2rem, 4vw, 4rem);
+}
+.drone-mayfair[data-page="rooms"] .page-intro h1 {
+  font-size: clamp(2.4rem, 5.2vw, 5rem);
+  max-width: 29ch;
+}
+.drone-mayfair .room-index {
+  justify-content: center;
+  column-gap: clamp(1.25rem, 3vw, 3rem);
+  padding-block: .65rem;
+}
+.drone-mayfair .room-index a { text-align: center; }
+.drone-mayfair .detail-rooms {
+  padding-block: var(--interior-space);
+  gap: var(--interior-space);
+}
+.drone-mayfair .room-detail {
+  gap: var(--interior-gap);
+  align-items: center;
+}
+.drone-mayfair .room-detail + .room-detail {
+  border: 0;
+  padding-top: 0;
+}
+.drone-mayfair .room-detail .section-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+}
+.drone-mayfair .room-detail .section-copy > :not(a) { flex-basis: 100%; }
+.drone-mayfair .room-detail h2 {
+  font-size: clamp(2.3rem, 4.3vw, 4.6rem);
+  text-wrap: balance;
+  line-height: 1.04;
+  letter-spacing: -.028em;
+}
+.drone-mayfair .room-detail .fact-list {
+  padding-block: 1.25rem;
+  margin-bottom: .4rem;
+  border-block: 1px solid var(--rule);
+  font-size: .95rem;
+}
+.drone-mayfair .room-detail .room-photo { aspect-ratio: 3 / 2; }
+.drone-mayfair .room-thumbnails { gap: .65rem; margin-top: .65rem; }
+.drone-mayfair .detail-information { padding-block: var(--interior-space); }
+.drone-mayfair :is(.faq-list, .liberty-wine-category) summary {
+  min-height: 56px;
+  padding-block: .8rem;
+}
+.drone-mayfair :is(.faq-list, .liberty-wine-category) summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+/* Daylight on the rooftop, a darker evening setting for Liberty. */
+.drone-mayfair[data-page="solarium"] .experience-hero-media {
+  aspect-ratio: 4 / 3;
+}
+.drone-mayfair[data-page="restaurant"] .experience-hero {
+  background: var(--pine);
+  color: var(--paper);
+  border: 0;
+}
+.drone-mayfair[data-page="restaurant"] .experience-hero-grid {
+  padding-block: clamp(2rem, 5vw, 5.5rem);
+}
+.drone-mayfair[data-page="restaurant"] .experience-copy > p { color: var(--paper); }
+.drone-mayfair[data-page="restaurant"] .experience-copy .eyebrow { color: var(--gold); }
+.drone-mayfair[data-page="restaurant"] .experience-hero a:focus-visible { outline-color: var(--paper); }
+.drone-mayfair :is(.experience-hero-actions, .detail-actions) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.drone-mayfair .experience-gallery {
+  background: var(--paper);
+  border-block: 1px solid var(--rule);
+  padding-block: var(--interior-space);
+}
+.drone-mayfair .experience-gallery h2 {
+  text-align: center;
+  margin-bottom: clamp(1.75rem, 4vw, 4rem);
+}
+.drone-mayfair .experience-photo-grid { gap: clamp(.5rem, 1.25vw, 1.25rem); }
+.drone-mayfair .experience-photo-grid figure > a { aspect-ratio: 4 / 3; }
+.drone-mayfair .experience-photo-grid--featured figure:first-child > a { aspect-ratio: 3 / 2; }
+.drone-mayfair :is(.experience-photo-icon, .photo-trigger) {
+  background: #162f29dc;
+  border: 1px solid #f8f6ef88;
+  color: var(--paper);
+  border-radius: 50%;
+}
+.drone-mayfair .experience-gallery-group h3 {
+  margin-bottom: clamp(1rem, 2vw, 1.75rem);
+  border: 0;
+  padding: 0;
+}
+.drone-mayfair .experiences-directory--related {
+  padding-block: var(--interior-space);
+  background: var(--stone);
+  border: 0;
+}
+.drone-mayfair .experiences-directory--related .experience-card-grid {
+  max-width: none;
+  --experience-gap: clamp(1.7rem, 4vw, 4rem);
+}
+.drone-mayfair .experiences-directory--related .experience-card {
+  border: 0;
+  background: transparent;
+}
+.drone-mayfair .experiences-directory--related .experience-card-copy {
+  position: relative;
+  padding: 1.3rem 3.25rem 0 0;
+}
+.drone-mayfair .experiences-directory--related .experience-card-action {
+  position: absolute;
+  inset: 1.3rem 0 auto auto;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-color: var(--mayfair-ornament);
+}
+
+/* Menu and cellar. Keep the current menu distinct from the archive. */
+.drone-mayfair .liberty-menu-body { max-width: 58rem; }
+.drone-mayfair .liberty-menu-body .detail-section { gap: 1.3rem; }
+.drone-mayfair .liberty-menu-body .detail-section + .detail-section {
+  margin-top: var(--interior-space);
+  padding-top: var(--interior-space);
+}
+.drone-mayfair .liberty-set-menu {
+  border: 0;
+  border-block: 1px solid var(--mayfair-ornament);
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+}
+.drone-mayfair .liberty-dinner:first-child .liberty-set-menu { background: var(--pine); }
+.drone-mayfair .liberty-dinner:first-child .liberty-set-menu > * { color: var(--paper); }
+.drone-mayfair .liberty-courses { gap: var(--interior-gap); }
+.drone-mayfair .liberty-course,
+.drone-mayfair .liberty-wine-category {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.drone-mayfair .liberty-wine-category {
+  border-bottom: 1px solid var(--rule);
+}
+.drone-mayfair .liberty-wine-category > summary,
+.drone-mayfair .liberty-wine-regions { padding-inline: 0; }
+.drone-mayfair .liberty-wine-regions { gap: 2rem 3.5rem; }
+.drone-mayfair .liberty-wine-region h3 { font-size: 1.85rem; }
+
+/* Directions and reception. */
+.drone-mayfair .page-feature {
+  padding-block: var(--interior-space);
+  border-block-start: 1px solid var(--rule);
+}
+.drone-mayfair .local-map a { display: inline-block; }
+.drone-mayfair .arrival {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25rem;
+}
+.drone-mayfair .arrival h3 { margin-bottom: .5rem; }
+.drone-mayfair .nearby-section { padding-block: var(--interior-space); }
+.drone-mayfair .distances div { border-color: var(--mayfair-ornament); }
+.drone-mayfair .distances dd { margin-top: .65rem; }
+.drone-mayfair .enquiry-field :is(input, textarea) {
+  border: 1px solid #7d8277;
+  background: var(--white);
+}
+.drone-mayfair .enquiry-field :is(input, textarea):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Shared lightbox and closing signature, including the home. */
+.drone-mayfair .gallery-dialog {
+  width: min(64rem, 100% - 2 * max(.75rem, var(--safe-inline)));
+  color: var(--paper);
+  background: var(--pine);
+  border: 0;
+}
+.drone-mayfair .gallery-dialog::backdrop { background: #0c211ef2; }
+.drone-mayfair .gallery-dialog .gallery-image {
+  background: transparent;
+  object-fit: scale-down;
+}
+.drone-mayfair .gallery-toolbar h2 {
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+  overflow-wrap: anywhere;
+}
+.drone-mayfair .gallery-control {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid #f8f6ef88;
+  border-radius: 50%;
+}
+.drone-mayfair .gallery-control:hover { background: var(--paper); color: var(--ink); }
+.drone-mayfair .gallery-control:focus-visible { outline-color: var(--paper); }
+.drone-mayfair .site-footer {
+  background: var(--pine);
+  color: var(--paper);
+  padding-block-start: clamp(3.35rem, 7vw, 7.5rem);
+  border-top: 1px solid var(--mayfair-ornament);
+  overflow-wrap: anywhere;
+}
+.drone-mayfair .footer-top {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 5.25rem);
+  padding-block-end: clamp(2.4rem, 5.5vw, 5.75rem);
+}
+.drone-mayfair .footer-top .brand { margin-block-end: .5rem; }
+.drone-mayfair .footer-top p { max-width: 29ch; text-wrap: balance; }
+.drone-mayfair .footer-top h2 {
+  color: inherit;
+  margin-bottom: 1.25rem;
+  line-height: 1.06;
+}
+.drone-mayfair .footer-top address { margin-bottom: .6rem; }
+.drone-mayfair .footer-top .text-link { display: flex; }
+.drone-mayfair .footer-reservation {
+  justify-self: stretch;
+  padding-inline-start: clamp(1.75rem, 4vw, 4rem);
+  border-inline-start: 1px solid #ad895580;
+}
+.drone-mayfair .footer-reservation h2 {
+  font-size: clamp(2.1rem, 3.35vw, 3.7rem);
+  max-width: 14ch;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.drone-mayfair .footer-reservation .button,
+.drone-mayfair[data-page="restaurant"] .experience-hero .button {
+  background: var(--paper);
+  color: var(--pine);
+  --press-surface: #dbc8ac;
+}
+.drone-mayfair .footer-reservation .button:hover,
+.drone-mayfair[data-page="restaurant"] .experience-hero .button:hover {
+  background: #e8dccb;
+}
+.drone-mayfair .footer-bottom {
+  color: #e0e3db;
+  padding-block: 1.1rem;
+  border-color: #ad895580;
+}
+.drone-mayfair .footer-policies { column-gap: 1.45rem; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .drone-mayfair :is(.experience-card-image, .experience-photo-grid a, .room-thumbnail, .room-photo) img {
+    transition: transform 620ms var(--motion-out);
+  }
+  .drone-mayfair :is(.experience-card, .experience-photo-grid a, .room-thumbnail, .room-photo):hover img {
+    transform: scale(1.025);
+  }
+}
+
+@media (min-width: 791px) {
+  .drone-mayfair .room-detail:nth-child(even) {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  }
+  .drone-mayfair .room-detail:nth-child(even) .room-gallery { order: 2; }
+  .drone-mayfair[data-page^="room"] .detail-hero-inner,
+  .drone-mayfair[data-page="solarium"] .experience-hero-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr);
+    gap: var(--interior-gap);
+  }
+  .drone-mayfair[data-page^="room"] .detail-image,
+  .drone-mayfair[data-page="solarium"] .experience-hero-media { order: -1; }
+}
+
+@media (min-width: 560px) {
+  .drone-mayfair[data-page="solarium"] .experience-photo-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 76rem;
+    margin-inline: auto;
+  }
+  .drone-mayfair[data-page="solarium"] .experience-photo-grid figure { grid-column: span 2; }
+  .drone-mayfair[data-page="solarium"] .experience-photo-grid figure:is(:nth-child(-n+2), :nth-last-child(-n+2)) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 960px) {
+  .drone-mayfair .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drone-mayfair .footer-reservation {
+    grid-column: 1 / -1;
+    border: 0;
+    border-top: 1px solid #ad895580;
+    padding: 2rem 0 0;
+  }
+}
+
+@media (max-width: 790px) {
+  .drone-mayfair .room-detail,
+  .drone-mayfair .information-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drone-mayfair .room-detail + .room-detail {
+    padding-top: var(--interior-space);
+    border-top: 1px solid var(--rule);
+  }
+  .drone-mayfair .room-index { gap: 0 1.2rem; }
+  .drone-mayfair .room-index a { font-size: .825rem; }
+}
+
+@media (max-width: 559px) {
+  .drone-mayfair .breadcrumbs-list,
+  .drone-mayfair .breadcrumbs-list > li { gap: 0 .45rem; }
+  .drone-mayfair .breadcrumbs-list { font-size: .78rem; }
+  .drone-mayfair .detail-hero--photo .detail-image,
+  .drone-mayfair .experience-hero-media { order: -1; }
+  .drone-mayfair .detail-hero--photo .detail-hero-inner,
+  .drone-mayfair .experience-hero-grid { padding-top: .8rem; gap: 1.75rem; }
+  .drone-mayfair[data-page="restaurant"] .experience-hero-grid { padding-top: 1.35rem; }
+  .drone-mayfair .detail-image--archive { max-width: 16rem; }
+  .drone-mayfair .room-detail .section-copy { gap: .8rem 1rem; }
+  .drone-mayfair .room-detail .section-copy .text-link { margin: 0; }
+  .drone-mayfair .footer-top { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .drone-mayfair .footer-top > div + div {
+    border-top: 1px solid #ad895580;
+    padding-top: 2.2rem;
+  }
+  .drone-mayfair .footer-policies { column-gap: 1rem; }
+}

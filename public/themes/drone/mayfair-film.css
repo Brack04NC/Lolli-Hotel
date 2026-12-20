@@ -1,0 +1,131 @@
+.drone-mayfair .premium-hero {
+  --film-height: clamp(23rem, 67svh, 44rem);
+  --film-control-bottom: clamp(1.1rem, 3.3svh, 2.2rem);
+  --film-shadow-width: 42%;
+  color: #f8f6ef;
+  background: #f8f6ef;
+}
+
+.drone-mayfair .premium-hero-media {
+  background: #28352f;
+}
+
+.drone-mayfair .premium-hero-media::after {
+  background:
+    radial-gradient(ellipse var(--film-shadow-width) 72% at calc(var(--film-gutter) + 4rem) 99%, #171914eb, #171914c4 33%, #17191480 72%, transparent),
+    linear-gradient(to top, #17191478, transparent 26%);
+}
+
+.drone-mayfair :is(.premium-hero-poster, .premium-hero-film) {
+  filter: brightness(1.045) saturate(1.045);
+}
+
+.drone-mayfair .premium-hero-copy {
+  padding-block-end: clamp(2.2rem, 5.85svh, 3.8rem);
+}
+
+.drone-mayfair .premium-hero-copy h1 {
+  font-size: clamp(3.55rem, 5.85vw, 6.1rem);
+  line-height: .96;
+  letter-spacing: -.042em;
+  text-shadow: 0 2px 22px #171914c9, 0 1px 5px #17191488;
+}
+
+.drone-mayfair .premium-hero-copy > p:not(.eyebrow) {
+  max-width: 42ch;
+  margin-top: .9rem;
+  font-size: clamp(.97rem, 1.14vw, 1.08rem);
+  line-height: 1.55;
+  text-shadow: 0 1px 6px #171914;
+}
+
+.drone-mayfair .premium-hero-copy > .eyebrow {
+  margin-block: 0 .7rem;
+}
+
+.drone-mayfair .premium-hero-copy > .eyebrow::before {
+  width: 25px;
+  background: #d3b68b;
+}
+
+.drone-mayfair .premium-film-toggle {
+  border-color: #f8f6ef96;
+  background: #162f29d9;
+}
+
+.drone-mayfair .premium-film-toggle:hover {
+  background: #162f29;
+}
+
+.drone-mayfair .premium-film-toggle:focus-visible {
+  box-shadow: 0 0 0 7px #162f29;
+}
+
+@media (min-width: 90rem) {
+  .drone-mayfair .premium-hero { --film-shadow-width: 36rem; }
+}
+
+@media (max-width: 960px) {
+  .drone-mayfair .premium-hero {
+    grid-template-areas: 'hero' 'copy';
+  }
+
+  .drone-mayfair .premium-hero-media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .drone-mayfair .premium-hero-media::after {
+    content: none;
+  }
+
+  .drone-mayfair :is(.premium-hero-poster, .premium-hero-film) {
+    object-position: center;
+  }
+
+  .drone-mayfair .premium-hero-copy {
+    grid-area: copy;
+    padding-block: clamp(1.4rem, 5.7vw, 2rem) clamp(1.45rem, 5.8vw, 2.15rem);
+    color: #162f29;
+    pointer-events: auto;
+  }
+
+  .drone-mayfair .premium-hero-copy h1 {
+    font-size: clamp(2.65rem, 11.6vw, 4.65rem);
+    text-shadow: none;
+  }
+
+  .drone-mayfair .premium-hero-copy > p:not(.eyebrow) {
+    margin-top: .7rem;
+    text-shadow: none;
+    text-wrap: pretty;
+  }
+
+  .drone-mayfair .premium-hero-copy > .eyebrow::before {
+    background: #ad8955;
+  }
+
+  .drone-mayfair .premium-film-toggle {
+    right: max(.85rem, var(--safe-inline));
+    bottom: .85rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .drone-mayfair .premium-hero-media { aspect-ratio: 4 / 3; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 960px) {
+  .drone-mayfair .premium-hero-media {
+    height: clamp(10rem, 53svh, 18rem);
+    aspect-ratio: auto;
+  }
+
+  .drone-mayfair .premium-hero-copy { padding-block: 1rem 1.35rem; }
+
+  .drone-mayfair .premium-hero-copy h1 {
+    font-size: clamp(2rem, 4.7vw, 3rem);
+  }
+
+  .drone-mayfair .premium-hero-copy em { display: inline; }
+}

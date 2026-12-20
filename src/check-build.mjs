@@ -1,8 +1,8 @@
 import { parse } from 'parse5';
-import { archivePath, baselineProposal, droneProposal, droneV1Path, droneV2Path, proposalPath, proposals } from './proposals.mjs';
+import { archivePath, baselineProposal, droneProposal, droneVersionPaths, proposalPath, proposals } from './proposals.mjs';
 import { paths } from './routes.mjs';
 
-const linkAttributes = new Set(['href', 'src', 'action', 'poster', 'data-film-source', 'data-film-compact', 'data-drone-search']);
+const linkAttributes = new Set(['href', 'src', 'action', 'poster', 'data-film-source', 'data-film-compact', 'data-drone-search', 'data-success-url']);
 
 function elements(root) {
   return [root, ...[...(root.childNodes ?? []), ...(root.content ? [root.content] : [])].flatMap(elements)];
@@ -84,7 +84,7 @@ export async function validateSite(documents, assets, origin, { indexedPages, re
     const footerLinks = footer ? elements(footer).filter(node => node.tagName === 'a').map(node => attributes(node).href) : [];
     const theme = review && [...proposals, droneProposal].find(proposal =>
       path.startsWith(proposalPath(proposal, '/')) || path.startsWith(archivePath(proposal, '/')));
-    const droneVersionPath = review && [droneV1Path, droneV2Path].find(prefix => path.startsWith(prefix + '/'));
+    const droneVersionPath = review && droneVersionPaths.find(prefix => path.startsWith(prefix + '/'));
     if (paths[lang]) {
       for (const page of ['legal', 'privacy', 'cookies']) {
         const target = droneVersionPath

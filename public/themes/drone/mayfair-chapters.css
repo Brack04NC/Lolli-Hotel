@@ -1,0 +1,504 @@
+.drone-mayfair .mayfair-chapters {
+  --mayfair-paper: #f8f6ef;
+  --mayfair-pine: #162f29;
+  --mayfair-bronze: #ad8955;
+  --mayfair-link: #755522;
+  --mayfair-muted: #4a5850;
+  --mayfair-rule: #d7cebe;
+  --mayfair-space: clamp(2.15rem, 4.2vw, 4.25rem);
+  color: var(--mayfair-pine);
+  background: var(--mayfair-paper);
+}
+
+.drone-mayfair .mayfair-section {
+  padding-block: var(--mayfair-space);
+}
+
+.drone-mayfair .mayfair-chapters :is(.mayfair-wrap, .drone-reviews > .wrap) {
+  width: min(100% - 2 * max(var(--edge), var(--safe-inline)), 1312px);
+  margin-inline: auto;
+}
+
+.drone-mayfair .mayfair-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.05rem, 2.2vw, 2rem);
+}
+
+.drone-mayfair .mayfair-grid > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.drone-mayfair .mayfair-chapters h2 {
+  color: inherit;
+  font: 500 clamp(2.8rem, 5.4vw, 5.6rem)/.97 var(--serif);
+  letter-spacing: -.038em;
+  text-wrap: balance;
+}
+
+.drone-mayfair .mayfair-chapters :is(h3, .mayfair-experience-notes h2) {
+  font: 500 clamp(2.15rem, 3.25vw, 3.4rem)/1.02 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.drone-mayfair .mayfair-copy {
+  display: grid;
+  justify-items: start;
+  gap: .9rem;
+  min-width: 0;
+}
+
+.drone-mayfair .mayfair-copy p {
+  max-width: 42ch;
+  text-wrap: pretty;
+}
+
+.drone-mayfair .mayfair-chapters .text-link:hover {
+  color: var(--mayfair-link);
+}
+
+.drone-mayfair .mayfair-chapters :focus-visible {
+  outline-color: var(--mayfair-link);
+}
+
+.drone-mayfair .mayfair-chapters figcaption {
+  color: var(--mayfair-muted);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.drone-mayfair .mayfair-chapters .mayfair-kicker {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--mayfair-link);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.drone-mayfair .mayfair-kicker::before {
+  width: 1.45rem;
+  height: 1px;
+  flex: 0 0 auto;
+  background: var(--mayfair-bronze);
+  content: '';
+}
+
+.drone-mayfair .mayfair-palazzo {
+  padding-block-start: clamp(3.75rem, 7.2vw, 7rem);
+}
+
+.drone-mayfair .mayfair-facade {
+  aspect-ratio: 1.29;
+  overflow: hidden;
+  border-start-start-radius: 48% 23%;
+  border-start-end-radius: 48% 23%;
+  background: var(--stone);
+}
+
+.drone-mayfair .mayfair-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.drone-mayfair .mayfair-archive {
+  grid-column: 7 / -1;
+  position: relative;
+  width: min(100%, 13rem);
+  margin-block-start: -2.35rem;
+  padding: .38rem;
+  justify-self: end;
+  border: 1px solid var(--mayfair-rule);
+  background: var(--mayfair-paper);
+}
+
+.drone-mayfair .mayfair-archive img {
+  width: 100%;
+  height: auto;
+}
+
+.drone-mayfair .mayfair-archive figcaption {
+  padding: .45rem .25rem .25rem;
+}
+
+.drone-mayfair .mayfair-rooms {
+  border-block: 1px solid var(--mayfair-rule);
+  background: #f0ebdf;
+}
+
+.drone-mayfair .mayfair-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  margin-block-end: clamp(1rem, 2.7vw, 2.4rem);
+}
+
+.drone-mayfair .mayfair-room-picker .drone-room-options ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block-start: 1px solid var(--mayfair-rule);
+}
+
+.drone-mayfair .mayfair-room-picker .drone-room-options li {
+  min-width: 0;
+  border-block-end: 1px solid var(--mayfair-rule);
+}
+
+.drone-mayfair .mayfair-room-picker .drone-room-options li:last-child {
+  grid-column: 1 / -1;
+}
+
+.drone-mayfair .mayfair-room-picker .drone-room-options a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 50px;
+  padding: .68rem .72rem;
+  border-inline-start: 2px solid transparent;
+  font: 600 .88rem/1.35 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+.drone-mayfair .mayfair-room-picker .drone-room-options a:is(:hover, [aria-selected="true"]) {
+  background: var(--mayfair-paper);
+}
+
+.drone-mayfair .mayfair-room-picker .drone-room-options a[aria-selected="true"] {
+  border-inline-start-color: var(--mayfair-bronze);
+  color: var(--mayfair-link);
+}
+
+.drone-mayfair .mayfair-room-picker .drone-room-options a:focus-visible {
+  outline-offset: -3px;
+}
+
+.drone-mayfair .mayfair-room-picker .drone-room-panel[hidden] {
+  display: none;
+}
+
+.drone-mayfair .mayfair-room-picker .room-photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+
+.drone-mayfair .mayfair-room-picker .photo-trigger {
+  color: var(--mayfair-pine);
+  background: var(--mayfair-paper);
+  border-color: var(--mayfair-rule);
+}
+
+.drone-mayfair .mayfair-room-picker .photo-trigger:hover {
+  color: var(--mayfair-paper);
+  background: var(--mayfair-pine);
+}
+
+.drone-mayfair .mayfair-room-detail {
+  display: grid;
+  justify-items: start;
+  gap: .7rem;
+  padding-block-start: 1rem;
+}
+
+.drone-mayfair .mayfair-room-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  font-size: .87rem;
+  font-weight: 600;
+}
+
+.drone-mayfair .mayfair-room-facts li {
+  padding-inline-start: .55rem;
+  border-inline-start: 1px solid var(--mayfair-bronze);
+}
+
+.drone-mayfair .mayfair-terrace-image {
+  aspect-ratio: 1.53;
+  overflow: hidden;
+}
+
+.drone-mayfair .mayfair-terrace-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.drone-mayfair .mayfair-dining {
+  --mayfair-link: #efd6ab;
+  color: var(--mayfair-paper);
+  background: var(--mayfair-pine);
+}
+
+.drone-mayfair .mayfair-dining-image {
+  grid-row: 1;
+}
+
+.drone-mayfair .mayfair-dining-image img,
+.drone-mayfair .mayfair-map img {
+  width: 100%;
+  height: auto;
+}
+
+.drone-mayfair .mayfair-dining-links {
+  width: 100%;
+  margin-block-start: .3rem;
+  border-block-start: 1px solid #ad895571;
+}
+
+.drone-mayfair .mayfair-dining-links .text-link {
+  justify-content: space-between;
+  width: 100%;
+  border-block-end: 1px solid #ad895571;
+}
+
+.drone-mayfair .mayfair-dining-links .text-link::after {
+  content: none;
+}
+
+.drone-mayfair .mayfair-family figure {
+  aspect-ratio: 1.7;
+  margin-block-end: clamp(1rem, 2vw, 1.7rem);
+  overflow: hidden;
+}
+
+.drone-mayfair .mayfair-family figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+}
+
+.drone-mayfair .mayfair-experience-notes {
+  display: grid;
+  align-content: start;
+}
+
+.drone-mayfair .mayfair-experience-notes > article {
+  padding-block: clamp(1.25rem, 2.7vw, 2.25rem);
+  border-block-start: 1px solid var(--mayfair-rule);
+}
+
+.drone-mayfair .mayfair-experience-notes > article:last-child {
+  padding-block-end: 0;
+}
+
+.drone-mayfair .mayfair-chapters .drone-reviews {
+  --drone-rule: var(--mayfair-rule);
+  --drone-ink: var(--mayfair-pine);
+  --drone-accent: var(--mayfair-link);
+  padding-block: var(--mayfair-space);
+  border-block: 1px solid var(--mayfair-rule);
+  color: var(--mayfair-pine);
+  background: #f1ede4;
+}
+
+.drone-mayfair .mayfair-chapters .drone-reviews > .wrap {
+  display: block;
+}
+
+.drone-mayfair .mayfair-chapters .drone-review-intro p {
+  max-width: 46ch;
+  margin-block-start: .65rem;
+  color: var(--mayfair-muted);
+}
+
+.drone-mayfair .mayfair-chapters .drone-review-viewport {
+  margin-block-start: 1rem;
+}
+
+.drone-mayfair .mayfair-chapters .drone-review-track {
+  gap: 1rem;
+}
+
+.drone-mayfair .mayfair-chapters .drone-review-card {
+  padding: clamp(1.15rem, 2vw, 1.65rem);
+  border: 1px solid var(--mayfair-rule);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--mayfair-paper);
+  color: var(--mayfair-pine);
+}
+
+.drone-mayfair .mayfair-chapters .drone-review-card :is(blockquote, .drone-review-summary) {
+  font: 500 clamp(1.55rem, 2.1vw, 1.9rem)/1.15 var(--serif);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.drone-mayfair .mayfair-chapters .drone-review-language {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .35rem;
+  padding: 0;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+
+.drone-mayfair .mayfair-chapters :is(.drone-review-source a, .drone-review-original summary, .drone-review-sources a) {
+  color: var(--mayfair-link);
+}
+
+.drone-mayfair .mayfair-chapters .drone-review-viewport:focus-visible {
+  outline-offset: -2px;
+}
+
+.drone-mayfair .mayfair-location {
+  padding-block-end: clamp(3rem, 6vw, 5.8rem);
+}
+
+.drone-mayfair .mayfair-location .mayfair-grid {
+  align-items: center;
+}
+
+.drone-mayfair .mayfair-location address {
+  font-weight: 600;
+}
+
+.drone-mayfair .mayfair-location-contacts,
+.drone-mayfair .mayfair-location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .95rem;
+}
+
+.drone-mayfair .mayfair-location-contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  overflow-wrap: anywhere;
+}
+
+.drone-mayfair .mayfair-location-actions .button {
+  background: var(--mayfair-pine);
+  color: var(--mayfair-paper);
+}
+
+.drone-mayfair .mayfair-location-actions .button:hover {
+  background: #294438;
+}
+
+.drone-mayfair .mayfair-map figcaption {
+  padding-block-start: .5rem;
+}
+
+.drone-mayfair .mayfair-map figcaption a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (min-width: 760px) {
+  .drone-mayfair .mayfair-terrace h2 {
+    grid-column: 1 / 8;
+  }
+
+  .drone-mayfair .mayfair-terrace-copy {
+    grid-column: 8 / -1;
+  }
+
+  .drone-mayfair .mayfair-terrace-image {
+    aspect-ratio: 2.48;
+  }
+
+  .drone-mayfair .mayfair-chapters .drone-review-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 0 clamp(1.6rem, 5vw, 4.75rem);
+  }
+
+  .drone-mayfair .mayfair-chapters .drone-review-intro h2 {
+    grid-row: span 2;
+  }
+
+  .drone-mayfair .mayfair-chapters .drone-review-intro p {
+    margin-block-start: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .drone-mayfair .mayfair-palazzo-copy {
+    grid-area: 1 / 1 / 2 / 6;
+  }
+
+  .drone-mayfair .mayfair-facade {
+    grid-area: 1 / 6 / 3 / -1;
+    align-self: center;
+  }
+
+  .drone-mayfair .mayfair-archive {
+    grid-area: 2 / 2 / 3 / 6;
+    margin: 0;
+    justify-self: start;
+  }
+
+  .drone-mayfair .mayfair-room-picker .drone-room-options {
+    grid-area: 1 / 1 / 2 / 5;
+  }
+
+  .drone-mayfair .mayfair-room-picker .drone-room-options ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .drone-mayfair .mayfair-room-picker .drone-room-options a {
+    min-height: 60px;
+    padding: .8rem 1rem;
+    font: 500 clamp(1.4rem, 1.85vw, 1.75rem)/1.1 var(--serif);
+  }
+
+  .drone-mayfair .mayfair-room-picker .drone-room-panel {
+    grid-area: 1 / 5 / 2 / -1;
+  }
+
+  .drone-mayfair .mayfair-room-detail {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: start;
+  }
+
+  .drone-mayfair .mayfair-room-detail > :is(h3, ul) {
+    grid-column: 1;
+  }
+
+  .drone-mayfair .mayfair-room-detail > a {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+  }
+
+  .drone-mayfair .mayfair-dining-image {
+    grid-area: 1 / 1 / 2 / 8;
+    align-self: center;
+  }
+
+  .drone-mayfair .mayfair-dining-copy {
+    grid-area: 1 / 9 / 2 / -1;
+    align-self: center;
+  }
+
+  .drone-mayfair .mayfair-family {
+    grid-column: 1 / 8;
+  }
+
+  .drone-mayfair .mayfair-experience-notes {
+    grid-column: 9 / -1;
+    align-self: center;
+  }
+
+  .drone-mayfair .mayfair-location-copy {
+    grid-column: 1 / 6;
+  }
+
+  .drone-mayfair .mayfair-map {
+    grid-column: 6 / -1;
+  }
+}

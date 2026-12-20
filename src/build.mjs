@@ -12,17 +12,18 @@ import { diningPhotos, droneSolariumPhotos, experiencePhotos } from './experienc
 import { enquiryConfirmationFor, enquiryDelivery, renderEnquiry } from './enquiry.mjs';
 import { guidePhotos } from './guide-photos.mjs';
 import { renderDroneAmenities } from './drone-amenities.mjs';
+import { renderMayfairContent } from './drone-mayfair-content.mjs';
 import { renderDronePremiumContent } from './drone-premium-content.mjs';
 import { premiumHero, renderPremiumHero } from './drone-premium-hero.mjs';
 import { renderDroneReviews } from './drone-reviews.mjs';
-import { droneSearchIndex, renderDroneSearch, renderDroneSearchDisclosure } from './drone-search.mjs';
+import { droneSearchIndex, droneSearchLabel, renderDroneSearch, renderDroneSearchDisclosure } from './drone-search.mjs';
 import { details, hotel } from './hotel.mjs';
 import { hotelPhotoAlts } from './hotel-photos.mjs';
 import { libertyMenuCopy } from './liberty-menu-copy.mjs';
 import { libertyWines } from './liberty-wines.mjs';
 import { localizedSeo } from './localized-seo.mjs';
 import { cookiesFor, privacyFor, privacyTexts } from './privacy.mjs';
-import { archivePath, baselineProposal, droneAutoReviews, dronePremium, droneProposal, droneV1Path, droneV2Path, proposalPath, proposals, solarium } from './proposals.mjs';
+import { archivePath, baselineProposal, droneAutoReviews, dronePremium, droneProposal, droneV1Path, droneV2Path, droneV3Path, droneVersionPaths, proposalPath, proposals, solarium } from './proposals.mjs';
 import { droneDesktopLink, renderReview, renderReviewBar, reviewNavigationLabel } from './review.mjs';
 import { heroPhotos, roomPhotos, roomSocialPath } from './room-photos.mjs';
 import { paths, routeFor } from './routes.mjs';
@@ -46,6 +47,16 @@ const mobileActionLabels = {
   en: { call: 'Call', navigation: 'Quick actions' },
   fr: { call: 'Appeler', navigation: 'Actions rapides' },
   ru: { call: 'Позвонить', navigation: 'Быстрые действия' },
+};
+const comparisonLabels = {
+  it: { all: 'Tutte le proposte', previous: 'Standard precedente', desktop: 'Archivio desktop' },
+  en: { all: 'All proposals', previous: 'Previous standard', desktop: 'Desktop archive' },
+  fr: { all: 'Toutes les propositions', previous: 'Version standard précédente', desktop: 'Archive ordinateur' },
+  ru: { all: 'Все варианты', previous: 'Предыдущая основная версия', desktop: 'Архив для компьютеров' },
+};
+const quickNavigationLabels = {
+  it: 'Camere e ristorante', en: 'Rooms and dining',
+  fr: 'Chambres et restaurant', ru: 'Номера и ресторан',
 };
 const experienceDirectory = ['breakfast', 'solarium', 'family', 'offers'];
 const relatedExperiences = {
@@ -232,6 +243,15 @@ function premiumHome(language, m, routes) {
   ${previewAvailability(language, undefined, reception)}
   ${renderDronePremiumContent(language, m, routes, {
     roomPhoto: index => roomPhoto(m, language, index, false, '(min-width: 1480px) 884px, (min-width: 900px) 60vw, 89vw'),
+    link,
+  })}`;
+}
+
+function mayfairHome(language, m, routes) {
+  return `${renderPremiumHero(language, m, {})}
+  ${previewAvailability(language)}
+  ${renderMayfairContent(language, m, routes, {
+    roomPhoto: index => roomPhoto(m, language, index, false, '(min-width: 1440px) 825px, (min-width: 900px) 61vw, 92vw'),
     link,
   })}`;
 }
@@ -832,6 +852,25 @@ function searchEntries(language, prefix) {
   });
 }
 
+function mayfairComparison(language, comparisons, page) {
+  const { all, previous, desktop } = comparisonLabels[language];
+  const route = routeFor(language, page === 'notFound' ? 'home' : page);
+  const variants = [
+    { href: droneV1Path + route, name: 'Drone v1' },
+    { href: droneV2Path + route, name: 'Drone v2' },
+    { href: droneV3Path + route, name: `Drone v3 · ${previous}` },
+    { href: archivePath(droneProposal, routeFor(language, 'home')), name: desktop },
+  ];
+  const listLinks = items => items.map(({ href, name, current }) =>
+    `<li><a href="${escape(href)}"${current ? ' aria-current="page"' : ''}>${escape(name)}</a></li>`).join('');
+  return `<section class="mayfair-comparison" aria-labelledby="mayfair-comparison-title">
+    <h2 id="mayfair-comparison-title">${escape(reviewNavigationLabel(language))}</h2>
+    <a class="mayfair-comparison-hub" href="/proposte/" hreflang="it">${escape(all)} ${icon('arrow')}</a>
+    <ul>${listLinks(comparisons)}</ul>
+    <ul>${listLinks(variants)}</ul>
+  </section>`;
+}
+
 function render(language, page, m, { review = false, reviewThemes = [], proposal, archive = false, droneVersionPath } = {}) {
   const t = locales[language];
   const l = pageText[language];
@@ -842,7 +881,9 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   const autoReviews = immersiveDrone && droneVersionPath !== droneV1Path;
   const premiumDrone = drone && !archive && (!review || droneVersionPath === droneV2Path);
   const premiumDroneHome = currentHome && premiumDrone;
-  const standardDrone = drone && review && !archive && !droneVersionPath;
+  // v3 retains the full standard experience from a413c3e, including search and mobile actions.
+  const currentDrone = drone && review && !archive && !droneVersionPath;
+  const standardDrone = currentDrone || droneVersionPath === droneV3Path;
   const standardDroneHome = currentHome && standardDrone;
   const filmScript = premiumDroneHome || standardDroneHome ? premiumHero.script : page === 'home' && theme?.film?.script;
   const sharedHome = currentHome && !drone;
@@ -856,7 +897,8 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   if (premiumDrone) themeStyles.push(dronePremium.navigationStyles, dronePremium.searchStyles, dronePremium.footerStyles);
   if (standardDrone) themeStyles.push('/themes/drone/standard-search.css');
   if (premiumDroneHome) themeStyles.push(premiumHero.stylesheet, dronePremium.chaptersStyles);
-  if (standardDroneHome) themeStyles.push(premiumHero.stylesheet, '/themes/drone/standard-film.css');
+  if (standardDroneHome) themeStyles.push(premiumHero.stylesheet);
+  if (standardDroneHome && !currentDrone) themeStyles.push('/themes/drone/standard-film.css');
   if (standardDrone) themeStyles.push('/themes/drone/standard-interactions.css');
   const localizedPath = (code, pane) => {
     const route = routeFor(code, pane);
@@ -868,6 +910,10 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   const breadcrumbs = isIndexable(page) && page !== 'home' && (!review || standardDrone || premiumDrone)
     ? breadcrumbTrail(language, page, r) : null;
   if (breadcrumbs) themeStyles.push('/themes/breadcrumbs.css');
+  if (currentDrone) {
+    themeStyles.push('/themes/drone/mayfair-navigation.css', '/themes/drone/mayfair-interiors.css');
+    if (currentHome) themeStyles.push('/themes/drone/mayfair-film.css', '/themes/drone/mayfair-chapters.css');
+  }
   const delivery = enquiryDelivery({ review, useResend: review && !theme });
   const context = { review, delivery };
   const detail = page === 'cookies' ? cookiesFor(language, context)
@@ -876,10 +922,10 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   const canonical = !review && isIndexable(page) && hotel.site + r[page];
   const hasBookingForm = ['home', 'rooms', 'offers', 'contact'].includes(page);
   const booking = hasBookingForm ? '#availability'
-    : premiumDrone ? r[offerPages.includes(page) || page === 'lastMinute' ? 'offers' : 'rooms'] + '#availability'
+    : premiumDrone || currentDrone ? r[offerPages.includes(page) || page === 'lastMinute' ? 'offers' : 'rooms'] + '#availability'
       : bookingHref(language);
   const isExperience = Object.hasOwn(experiencePhotos, page);
-  const premiumSolarium = premiumDrone && page === 'solarium';
+  const premiumSolarium = (premiumDrone || currentDrone) && page === 'solarium';
   const photos = premiumSolarium ? droneSolariumPhotos : experiencePhotos[page];
   const isDetail = Object.hasOwn(detailPages[language], page);
   const roomIndex = roomPages.indexOf(page);
@@ -915,16 +961,17 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   const schema = canonical && (breadcrumbs ? breadcrumbSchema(breadcrumbs) : hotelSchema(m, language, meta.description));
   const bodyClass = [
     immersiveDrone && 'drone-home', premiumDrone && 'drone-premium',
-    standardDrone && 'drone-standard', sharedHome && 'home-layout',
+    standardDrone && 'drone-standard', sharedHome && 'home-layout', currentDrone && 'drone-mayfair',
   ].filter(Boolean).join(' ');
   const archiveLink = review && premiumDroneHome
     ? `\n          <a href="${droneV1Path + routeFor(language, 'home')}">${escape(premiumLabels[language].v1)}</a>`
     : '';
   const mobileMenu = `<details class="mobile-menu" data-disclosure>
-          <summary aria-label="${escape(t.ui.menu)}">${icon('menu')}${icon('close')}</summary>
+          <summary aria-label="${escape(t.ui.menu)}">${icon('menu')}${icon('close')}${currentDrone ? `<span>${escape(t.ui.menu)}</span>` : ''}</summary>
           <nav aria-label="${escape(t.ui.menu)}">${premiumDrone ? `\n            ${renderDroneSearch(language, r.home)}` : ''}
             ${navigation}${link(r.contact, t.footer.contact)}
-            ${review ? link('#confronto', reviewNavigationLabel(language), 'text-link review-return', 'arrow') : ''}
+            ${currentDrone ? `<button class="mayfair-menu-search" type="button" hidden>${escape(droneSearchLabel(language))}</button>
+            ${mayfairComparison(language, comparisons, page)}` : review ? link('#confronto', reviewNavigationLabel(language), 'text-link review-return', 'arrow') : ''}
           </nav>
         </details>`;
 
@@ -935,7 +982,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${escape(review && theme ? `${theme.name} · ${meta.title}` : meta.title)}</title>
   <meta name="description" content="${escape(meta.description)}">
-  <meta name="theme-color" content="${premiumDrone ? '#f8f6ef' : theme?.palette[2] ?? '#f8f6ef'}">
+  <meta name="theme-color" content="${premiumDrone || currentDrone ? '#f8f6ef' : theme?.palette[2] ?? '#f8f6ef'}">
   ${canonical ? `<link rel="canonical" href="${canonical}">
   ${languageAlternates(page).map(([code, url]) => `<link rel="alternate" hreflang="${code}" href="${url}">`).join('\n  ')}` : `<meta name="robots" content="${review ? 'noindex, nofollow' : 'noindex'}">`}
   <meta property="og:type" content="website">
@@ -964,18 +1011,28 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
   <script src="${m.url('/enquiry.js')}" defer></script>` : ''}
   ${page === 'home' || isExperience ? `<link rel="stylesheet" href="${m.url('/experiences.css')}">` : ''}
   ${isDetail || page === 'location' ? `<link rel="stylesheet" href="${m.url('/details.css')}">` : ''}
-  ${review ? `<link rel="stylesheet" href="${m.url('/themes/review.css')}">
+  ${review && !currentDrone ? `<link rel="stylesheet" href="${m.url('/themes/review.css')}">
   <script src="${m.url('/themes/review.js')}" defer></script>` : ''}
   ${themeStyles.map(path => `<link rel="stylesheet" href="${m.url(path)}">`).join('\n  ')}
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>` : ''}
-  <script src="${m.url('/site.js')}" defer></script>${premiumDrone || standardDrone ? `\n  <script src="${m.url(dronePremium.searchScript)}" defer></script>` : ''}${standardDrone ? `\n  <script src="${m.url('/themes/drone/standard-interactions.js')}" defer></script>` : ''}
-  ${hasBookingForm ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${premiumDrone && hasBookingForm ? `\n  <script src="${m.url(dronePremium.bookingScript)}" defer></script>` : ''}${filmScript ? `\n  <script src="${m.url(filmScript)}" defer></script>` : ''}${premiumDroneHome ? `\n  <script src="${m.url(dronePremium.chaptersScript)}" defer></script>` : ''}${autoReviews ? `\n  <script src="${m.url(droneAutoReviews.script)}" defer></script>` : currentHome ? `\n  <script src="${m.url(droneProposal.reviewsScript)}" defer></script>` : ''}
+  <script src="${m.url('/site.js')}" defer></script>${premiumDrone || standardDrone ? `\n  <script src="${m.url(dronePremium.searchScript)}" defer></script>` : ''}${standardDrone ? `\n  <script src="${m.url('/themes/drone/standard-interactions.js')}" defer></script>` : ''}${currentDrone ? `\n  <script src="${m.url('/themes/drone/mayfair-navigation.js')}" defer></script>` : ''}
+  ${hasBookingForm ? `<script src="${m.url('/booking.js')}" defer></script>` : ''}${(premiumDrone || currentDrone) && hasBookingForm ? `\n  <script src="${m.url(dronePremium.bookingScript)}" defer></script>` : ''}${filmScript ? `\n  <script src="${m.url(filmScript)}" defer></script>` : ''}${premiumDroneHome || (currentDrone && currentHome) ? `\n  <script src="${m.url(dronePremium.chaptersScript)}" defer></script>` : ''}${autoReviews ? `\n  <script src="${m.url(droneAutoReviews.script)}" defer></script>` : currentHome ? `\n  <script src="${m.url(droneProposal.reviewsScript)}" defer></script>` : ''}
 </head>
-<body${bodyClass ? ` class="${bodyClass}"` : ''}>
+<body${bodyClass ? ` class="${bodyClass}"` : ''}${currentDrone ? ` data-page="${page}"` : ''}>
   <a class="skip" href="#main">${escape(t.ui.skip)}</a>
-  ${review ? renderReviewBar(proposal, comparisons, language) : ''}
+  ${review && !currentDrone ? renderReviewBar(proposal, comparisons, language) : ''}
   <header class="site-header">
-    <div class="wrap header-inner">${premiumDrone ? `
+    <div class="wrap header-inner">${currentDrone ? `
+      <div class="mayfair-navigation-left">
+        ${mobileMenu}
+        <nav class="desktop-nav mayfair-quick-links" aria-label="${escape(quickNavigationLabels[language])}">${navigationItems.slice(1, 3).map(navigationLink).join('')}</nav>
+      </div>
+      ${wordmark(r.home)}
+      <div class="header-actions">
+        ${renderDroneSearchDisclosure(language, r.home)}
+        ${languageMenu}
+        ${link(booking, premiumLabels[language].book, 'button header-book', hasBookingForm ? 'down' : 'arrow')}
+      </div>` : premiumDrone ? `
       ${mobileMenu}
       <nav class="desktop-nav" aria-label="${escape(t.ui.menu)}">${navigationItems.slice(1, 3).map(navigationLink).join('')}</nav>
       ${languageMenu}
@@ -990,10 +1047,11 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
       </div>`}
     </div>
   </header>${standardDrone ? `\n  ${standardMobileActions(language, booking)}` : ''}
-  <main id="main" tabindex="-1">${breadcrumbs ? `\n  ${breadcrumbNavigation(language, breadcrumbs)}\n  ` : ''}${isDetail ? detailPage(language, m, r, page, localizedPath, detail, { delivery, premiumDrone, breadcrumbs })
+  <main id="main" tabindex="-1">${breadcrumbs ? `\n  ${breadcrumbNavigation(language, breadcrumbs)}\n  ` : ''}${isDetail ? detailPage(language, m, r, page, localizedPath, detail, { delivery, premiumDrone: premiumDrone || currentDrone, breadcrumbs })
     : page === 'privacy' ? privacyPage(language, context)
-    : isExperience ? experiencePage(language, m, r, page, photos, { cover: premiumSolarium ? solarium : undefined, premiumDrone })
-      : premiumDroneHome ? premiumHome(language, m, r) : panes[page](language, m, r, theme, { archive, premiumDrone, autoReviews, standardDroneHome })}</main>
+    : isExperience ? experiencePage(language, m, r, page, photos, { cover: premiumSolarium ? solarium : undefined, premiumDrone: premiumDrone || currentDrone })
+      : currentDrone && currentHome ? mayfairHome(language, m, r) : premiumDroneHome ? premiumHome(language, m, r)
+        : panes[page](language, m, r, theme, { archive, premiumDrone, autoReviews, standardDroneHome })}</main>
   <footer id="contact" class="site-footer">
     <div class="wrap">
       <div class="footer-top">${premiumDrone ? `
@@ -1027,7 +1085,7 @@ function render(language, page, m, { review = false, reviewThemes = [], proposal
           <a href="mailto:${hotel.email}">${escape(hotel.email)}</a>
           ${page === 'contact' ? '' : link(r.contact, t.footer.contact)}
         </div>
-        <div class="footer-reservation">
+        <div class="footer-reservation">${currentDrone ? `\n          <h2>${escape(t.booking.heading)}</h2>` : ''}
           ${link(booking, t.booking.action, 'button button-gold')}
         </div>`}
       </div>
@@ -1092,7 +1150,7 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
   const indexedPages = new Map();
   const searchIndexes = new Map();
   const searchPrefixes = theme === droneProposal ? [''] : reviewThemes.includes(droneProposal)
-    ? [proposalPath(droneProposal, ''), droneV2Path] : [];
+    ? [proposalPath(droneProposal, ''), droneV2Path, droneV3Path] : [];
   for (const language of languages) {
     const hotelMedia = media(assets, language);
     const home = routeFor(language, 'home');
@@ -1111,8 +1169,8 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
           const currentMedia = proposal === droneProposal ? hotelMedia : m;
           documents.set(proposalPath(proposal, route), render(language, page, currentMedia, { review, reviewThemes, proposal }));
           if (proposal === droneProposal) {
-            for (const droneVersionPath of [droneV1Path, droneV2Path]) {
-              const versionMedia = droneVersionPath === droneV2Path ? hotelMedia : m;
+            for (const droneVersionPath of droneVersionPaths) {
+              const versionMedia = droneVersionPath === droneV1Path ? m : hotelMedia;
               documents.set(droneVersionPath + route, render(language, page, versionMedia, { review, reviewThemes, proposal, droneVersionPath }));
             }
           }
@@ -1127,7 +1185,7 @@ export async function build({ review = false, themeKey = baselineProposal.key, d
       for (const proposal of reviewThemes) {
         documents.set(proposalPath(proposal, home) + '404.html', render(language, 'notFound', m, { review, reviewThemes, proposal }));
         if (proposal === droneProposal) {
-          for (const droneVersionPath of [droneV1Path, droneV2Path]) {
+          for (const droneVersionPath of droneVersionPaths) {
             documents.set(droneVersionPath + home + '404.html', render(language, 'notFound', m, { review, reviewThemes, proposal, droneVersionPath }));
           }
         }

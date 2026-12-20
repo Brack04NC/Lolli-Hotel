@@ -25,8 +25,12 @@ export function droneSearchIndex(home) {
   return home + 'search-index.json';
 }
 
+export function droneSearchLabel(language) {
+  return copy[language].label;
+}
+
 export function renderDroneSearchDisclosure(language, home) {
-  const { label } = copy[language];
+  const label = droneSearchLabel(language);
   return `<details class="standard-search" data-disclosure>
           <summary aria-label="${label}">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>

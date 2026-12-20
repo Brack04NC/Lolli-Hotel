@@ -1,0 +1,397 @@
+html:has(> body.drone-mayfair) {
+  --header: 76px;
+  scroll-padding-block-start: calc(var(--header) + env(safe-area-inset-top, 0px) + 12px);
+}
+
+body.drone-mayfair {
+  --paper: #f8f6ef;
+  --ink: #162f29;
+  --pine: #162f29;
+  --rule: #d7cebe;
+  --mayfair-ornament: #ad8955;
+  --mayfair-field-rule: #948a78;
+  --mayfair-header-edge: max(var(--edge), var(--safe-inline), calc((100% - 1312px) / 2));
+}
+
+.drone-mayfair > .site-header {
+  padding-block-start: env(safe-area-inset-top, 0px);
+  color: var(--ink);
+  background: var(--paper);
+  border-block-end-color: var(--rule);
+}
+
+.drone-mayfair .site-header .header-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  gap: clamp(.35rem, 1.4vw, 1.3rem);
+}
+
+.drone-mayfair .mayfair-navigation-left {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: clamp(.5rem, 1vw, 1rem);
+}
+
+.drone-mayfair .mayfair-quick-links {
+  align-items: center;
+  gap: clamp(.7rem, 1.8vw, 1.8rem);
+}
+
+.drone-mayfair .mayfair-quick-links a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+.drone-mayfair .mayfair-quick-links a:is(:hover, [aria-current]) {
+  text-decoration: underline;
+  text-decoration-color: var(--mayfair-ornament);
+  text-underline-offset: .27em;
+}
+
+.drone-mayfair .header-inner > .brand {
+  justify-self: center;
+  gap: .6rem;
+}
+
+.drone-mayfair .header-inner .brand-mark {
+  width: 34px;
+  height: 38px;
+  border-color: var(--mayfair-ornament);
+  font-size: 1.4rem;
+}
+
+.drone-mayfair .header-inner .brand-wordmark {
+  font-size: clamp(1.45rem, 2.15vw, 1.85rem);
+  letter-spacing: .025em;
+}
+
+.drone-mayfair .header-inner .brand-wordmark span {
+  font-size: .51rem;
+  letter-spacing: .22em;
+}
+
+.drone-mayfair .header-inner > .header-actions {
+  justify-self: end;
+  gap: clamp(.2rem, .75vw, .65rem);
+}
+
+.drone-mayfair .site-header .header-book {
+  min-width: 6rem;
+  min-height: 44px;
+  padding: .5rem .85rem;
+}
+
+.drone-mayfair .site-header .header-book .icon {
+  display: none;
+}
+
+.drone-mayfair .mayfair-navigation-left .mobile-menu {
+  display: block;
+}
+
+.drone-mayfair .mobile-menu > summary .icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.drone-mayfair :is(.mobile-menu:not([open]) > summary .icon + .icon, .mobile-menu[open] > summary .icon:first-child) {
+  display: none;
+}
+
+.drone-mayfair .mayfair-navigation-left .mobile-menu > summary {
+  transition: background-color var(--motion-feedback) ease-out;
+}
+
+.drone-mayfair .mayfair-navigation-left .mobile-menu > summary:is(:active, [data-touch-pressed]) {
+  background: #dfe6dc;
+  box-shadow: inset 0 2px 5px #162f2926;
+}
+
+.drone-mayfair .site-header details[open] > summary:not(:active, [data-touch-pressed]) {
+  background: #eee9dd;
+}
+
+.drone-mayfair .site-header .mayfair-navigation-left .mobile-menu[open] > nav {
+  position: absolute;
+  inset: 100% auto auto var(--mayfair-header-edge);
+  z-index: 4;
+  display: grid;
+  gap: 0;
+  width: min(28rem, 100% - 2 * var(--mayfair-header-edge));
+  max-height: var(--menu-space, 60dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .55rem 1.25rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 24px #162f2915;
+}
+
+.drone-mayfair .site-header .mayfair-navigation-left .mobile-menu[open] > nav > :is(a, .mayfair-menu-search:not([hidden])) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding-block: .2rem;
+  border-block-end: 1px solid var(--rule);
+  font: 500 1.55rem/1.1 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.drone-mayfair .mobile-menu > nav > :is(a, .mayfair-menu-search):is(:hover, :focus-visible, [aria-current]) {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.drone-mayfair .mobile-menu > nav > .text-link::after {
+  display: none;
+}
+
+.drone-mayfair .mayfair-menu-search {
+  gap: .55rem;
+  padding-inline: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: start;
+}
+
+.drone-mayfair .mayfair-menu-search .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.drone-mayfair .mayfair-comparison {
+  margin-block-start: 1.05rem;
+  padding-block-start: .95rem;
+  border-block-start: 1px solid var(--mayfair-ornament);
+}
+
+.drone-mayfair .mayfair-comparison :is(h2, h3) {
+  margin-block-end: .35rem;
+  font: 600 .76rem/1.35 var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.drone-mayfair .mayfair-comparison ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: .7rem;
+}
+
+.drone-mayfair .mayfair-comparison ul + ul {
+  margin-block-start: .35rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.drone-mayfair .mayfair-comparison a {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .35rem .2rem;
+  font: 500 .85rem/1.3 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+.drone-mayfair .mayfair-comparison a:is(:hover, :focus-visible, [aria-current]) {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.drone-mayfair .mayfair-comparison [aria-current] {
+  font-weight: 600;
+}
+
+.drone-mayfair .site-header :is(.standard-search-panel, .language ul) {
+  background: var(--paper);
+  border-color: var(--rule);
+  box-shadow: 0 12px 24px #162f2915;
+}
+
+.drone-mayfair .standard-search input {
+  border-color: var(--mayfair-field-rule);
+}
+
+.drone-mayfair :is(.site-header, .drone-mobile-actions, .preview-availability) :focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 3px;
+}
+
+body.drone-mayfair .preview-availability {
+  padding-block: clamp(1.2rem, 2.3vw, 2rem) clamp(.9rem, 1.5vw, 1.4rem);
+  background: var(--paper);
+  border-block: 1px solid var(--rule);
+}
+
+body.drone-mayfair .preview-availability-inner {
+  grid-template-columns: minmax(9rem, .66fr) minmax(0, 2.45fr);
+  align-items: start;
+  gap: .4rem clamp(1.2rem, 3vw, 2.85rem);
+}
+
+body.drone-mayfair .preview-availability h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.7rem, 2.7vw, 2.6rem);
+  line-height: .98;
+  letter-spacing: -.03em;
+}
+
+body.drone-mayfair .preview-availability .booking-widget {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+body.drone-mayfair .preview-availability .booking-form {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .66fr) minmax(9.5rem, 1.35fr);
+  gap: .65rem;
+}
+
+body.drone-mayfair .preview-availability .booking-field :is(input, select) {
+  min-height: 46px;
+  border-color: var(--mayfair-field-rule);
+  background: var(--white);
+}
+
+.drone-mayfair .booking-field input::-webkit-date-and-time-value {
+  text-align: start;
+}
+
+body.drone-mayfair .preview-availability .booking-submit {
+  background: var(--pine);
+}
+
+body.drone-mayfair .preview-availability .booking-submit:hover:not(:active, [data-touch-pressed]) {
+  background: #28443a;
+}
+
+.drone-mayfair .preview-availability-inner > :is(p, .drone-reception) {
+  grid-column: 2;
+}
+
+.drone-mayfair .drone-reception {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .5rem;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (min-width: 961px) {
+  .drone-mayfair .site-header .header-inner .mayfair-navigation-left > .mayfair-quick-links {
+    display: flex;
+  }
+}
+
+@media (max-width: 960px) {
+  html:has(> body.drone-mayfair) {
+    --header: 60px;
+  }
+
+  .drone-mayfair .mayfair-quick-links {
+    display: none;
+  }
+
+  .drone-mayfair .header-inner .brand-mark {
+    width: 27px;
+    height: 31px;
+    font-size: 1.18rem;
+  }
+
+  .drone-mayfair .header-inner .brand-wordmark {
+    font-size: clamp(1.12rem, 4.65vw, 1.55rem);
+  }
+
+  .drone-mayfair .site-header .mayfair-navigation-left .mobile-menu[open] > nav {
+    inset-inline: 0;
+    width: 100%;
+    padding-inline: max(var(--edge), var(--safe-inline));
+  }
+
+  body.drone-mayfair .preview-availability-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .drone-mayfair .preview-availability-inner > :is(p, .drone-reception) {
+    grid-column: 1;
+  }
+
+  .drone-mayfair > .drone-mobile-actions {
+    border-block-start-color: var(--rule);
+  }
+
+  .drone-mayfair .drone-mobile-actions > a {
+    border-radius: 0;
+  }
+
+  .drone-mayfair .drone-mobile-actions > .drone-mobile-call {
+    border-color: var(--mayfair-field-rule);
+  }
+}
+
+@media (max-width: 600px) {
+  .drone-mayfair.drone-home main > .preview-availability {
+    padding-block-start: .85rem;
+  }
+
+  .drone-mayfair.drone-home .preview-availability-inner {
+    row-gap: .55rem;
+  }
+
+  body.drone-mayfair .preview-availability .booking-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .drone-mayfair.drone-home .preview-availability .booking-form {
+    row-gap: .48rem;
+  }
+
+  body.drone-mayfair .preview-availability :is(.booking-field:has(select), .booking-submit) {
+    grid-column: 1 / -1;
+  }
+
+  body.drone-mayfair .preview-availability .booking-field:has(select) {
+    grid-template-columns: minmax(0, 1fr) min(7rem, 45%);
+    align-items: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .drone-mayfair .header-inner > .brand {
+    gap: .38rem;
+  }
+
+  .drone-mayfair .header-inner .brand-mark {
+    display: grid;
+    width: 23px;
+    height: 27px;
+    font-size: 1.03rem;
+  }
+
+  .drone-mayfair .header-inner .brand-wordmark span {
+    font-size: .45rem;
+    letter-spacing: .18em;
+  }
+}
+
+@media (max-width: 350px) {
+  .drone-mayfair .header-inner .brand-mark {
+    display: none;
+  }
+
+  .drone-mayfair .header-inner .brand-wordmark {
+    font-size: 1.06rem;
+  }
+}
